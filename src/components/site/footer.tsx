@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 
 import { Logo } from "@/components/site/logo"
@@ -19,6 +20,19 @@ export function Footer() {
             {site.name} ist ein Angebot von {site.parent}, {site.city}.
           </p>
           <ContactLinks className="mt-4 text-muted-foreground" />
+          <a
+            href="https://scorebadge.com/site/praxis-digital-gemacht.de"
+            className="mt-4 inline-block"
+          >
+            <Image
+              src="https://scorebadge.com/badge/praxis-digital-gemacht.de.svg"
+              alt="praxis-digital-gemacht.de website score on scorebadge"
+              width={148}
+              height={22}
+              unoptimized
+              loading="lazy"
+            />
+          </a>
         </div>
         <nav aria-label="Für Ihre Praxis">
           <p className="font-medium">Für Ihre Praxis</p>
