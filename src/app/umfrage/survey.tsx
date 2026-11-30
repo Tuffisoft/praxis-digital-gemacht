@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel, FieldTitle } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { campaignOpen } from "@/content/campaign"
 import {
   Questionnaire,
   QuestionnaireActions,
@@ -27,6 +28,7 @@ import {
 } from "@/components/ui/questionnaire"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Spinner } from "@/components/ui/spinner"
+import { DrawForm } from "./draw-form"
 import { sendSurvey, type SurveyState } from "./actions"
 import { fachrichtungOptions, groesseOptions, sorgenOptions, zeitOptions } from "./questions"
 
@@ -80,13 +82,19 @@ export function Survey() {
           Ihre Antworten helfen uns sehr. Wir lesen jede einzelne und schauen, wie wir Praxen wie Ihrer den Alltag leichter
           machen können. Wenn Sie Ihre E-Mail-Adresse angegeben haben, melden wir uns mit den Ergebnissen bei Ihnen.
         </p>
-        <p className="mt-6 text-lg">
-          Bis dahin finden Sie Antworten auf häufige Fragen{" "}
-          <Link href="/faq" className="font-medium text-primary underline underline-offset-4">
-            hier
-          </Link>
-          .
-        </p>
+        {campaignOpen() ? (
+          <div className="mt-8">
+            <DrawForm />
+          </div>
+        ) : (
+          <p className="mt-6 text-lg">
+            Bis dahin finden Sie Antworten auf häufige Fragen{" "}
+            <Link href="/faq" className="font-medium text-primary underline underline-offset-4">
+              hier
+            </Link>
+            .
+          </p>
+        )}
       </div>
     )
   }
