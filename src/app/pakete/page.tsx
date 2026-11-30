@@ -34,7 +34,7 @@ const advantages = [
   {
     icon: WrenchIcon,
     title: "Wir kümmern uns",
-    text: "Updates, Sicherheit und kleine Änderungen sind im Monatspreis enthalten. Sie müssen sich um nichts Technisches kümmern.",
+    text: "Updates, Sicherheit und eine kleine Änderung im Monat sind im Preis enthalten. Sie müssen sich um nichts Technisches kümmern.",
   },
   {
     icon: Volume2Icon,
@@ -49,9 +49,9 @@ const advantages = [
 ]
 
 const growth = [
-  { step: "Heute", title: "Schaufenster", text: "Ihre Praxis ist gut zu finden. Patientinnen und Patienten fragen Termine online an." },
+  { step: "Heute", title: "Schaufenster", text: "Ihre Praxis ist gut zu finden. Patientinnen und Patienten fragen Termine online an. Der E-Rechnungs-Eingang ist eingerichtet." },
   { step: "Wenn das Telefon zu oft klingelt", title: "Praxis", text: "Termine für ganze Behandlungsserien, Warteliste und Erinnerungen kommen dazu." },
-  { step: "Wenn Sie alles bündeln möchten", title: "Komplett", text: "Auch Ihr Praxisbüro zieht mit ein: E-Rechnungen, Team und Stellen, Einführung fürs Team." },
+  { step: "Wenn Sie alles bündeln möchten", title: "Komplett", text: "Auch Ihr Team zieht mit ein: eine Seite für Team und Stellen und eine Einführung am Empfang." },
 ]
 
 const faqs: Faq[] = [
@@ -59,13 +59,46 @@ const faqs: Faq[] = [
     id: "wechseln",
     topic: "allgemein",
     question: "Kann ich später in ein größeres Paket wechseln?",
-    answer: ["Ja, jederzeit. Ihre Website bleibt dieselbe, wir schalten die neuen Bereiche einfach dazu."],
+    answer: [
+      "Ja. Sie können in ein größeres oder kleineres Paket wechseln, der Wechsel gilt innerhalb eines Monats. Ihre Website bleibt dieselbe, wir schalten Bereiche dazu oder ab.",
+    ],
   },
   {
     id: "technik-pakete",
     topic: "allgemein",
     question: "Muss ich mich mit Technik auskennen?",
     answer: ["Nein. Wir richten alles ein, erklären es in Ruhe und sind danach für Sie da."],
+  },
+  {
+    id: "einrichtung",
+    topic: "allgemein",
+    question: "Was ist in der Einrichtung enthalten?",
+    answer: [
+      "Wir schreiben die Texte für Ihre Website. Sie geben uns dafür die Angaben zu Ihrer Praxis. Die Fotos stellen Sie bereit.",
+      "Wir legen so viele Seiten an, wie Ihre Praxis braucht, dazu Impressum und Datenschutz. Haben Sie schon eine Website, übernehmen wir die Inhalte und Ihre bestehende Domain.",
+    ],
+  },
+  {
+    id: "monatlich",
+    topic: "allgemein",
+    question: "Was ist im Monatspreis enthalten?",
+    answer: [
+      "Hosting, Updates und Sicherheit. Dazu machen wir eine kleine Änderung im Monat für Sie, zum Beispiel einen neuen Text oder ein neues Bild.",
+    ],
+  },
+  {
+    id: "bezahlen",
+    topic: "allgemein",
+    question: "Wie bezahle ich?",
+    answer: ["Sie bekommen jeden Monat eine Rechnung von Studio Fi. Auf Wunsch buchen wir den Betrag per Lastschrift ab."],
+  },
+  {
+    id: "kuendigen",
+    topic: "allgemein",
+    question: "Was passiert, wenn ich kündige?",
+    answer: [
+      "Ihre Website mit allen Texten und Bildern bekommen Sie als ZIP-Datei. Sie gehört Ihnen. Ihre Domain übertragen wir auf Wunsch für einmalig 60 € an Sie oder Ihren neuen Anbieter.",
+    ],
   },
   {
     id: "mwst",

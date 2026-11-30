@@ -1,6 +1,7 @@
 import Link from "next/link"
 
 import { Logo } from "@/components/site/logo"
+import { ContactLinks } from "@/components/site/contact-links"
 import { ReadAloud } from "@/components/site/read-aloud"
 import { ThemeToggle } from "@/components/site/theme-toggle"
 import { legalNav, mainNav, professionNav, site } from "@/lib/site"
@@ -17,6 +18,7 @@ export function Footer() {
           <p className="mt-2 text-sm text-muted-foreground">
             {site.name} ist ein Angebot von {site.parent}, {site.city}.
           </p>
+          <ContactLinks className="mt-4 text-muted-foreground" />
         </div>
         <nav aria-label="Für Ihre Praxis">
           <p className="font-medium">Für Ihre Praxis</p>
