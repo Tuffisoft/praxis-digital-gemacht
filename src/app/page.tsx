@@ -2,17 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckIcon } from "lucide-react";
 
-import { Card, CardContent } from "@/components/ui/card";
 import {
   Container,
   CtaSection,
-  Eyebrow,
   PrimaryLink,
   SecondaryLink,
   Section,
   SectionTitle,
 } from "@/components/site/blocks";
 import { FaqList } from "@/components/site/faq-list";
+import { DemoPreview } from "@/components/site/demo-preview";
+import { HomeHero } from "@/components/site/home-hero";
 import { MeetFi } from "@/components/site/meet-fi";
 import { PatientsOverview } from "@/components/site/patients";
 import { Services, Steps } from "@/components/site/services";
@@ -44,11 +44,8 @@ export default function HomePage() {
   return (
     <>
       <div className="border-b bg-muted/40">
-        <Container className="grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.25fr_1fr]">
-          <div>
-            <Eyebrow>
-              Für Ergotherapie, Logopädie, Physiotherapie und Podologie
-            </Eyebrow>
+        <Container className="py-14 sm:py-20">
+          <HomeHero>
             <h1 className="font-heading text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
               Ihre Praxis,{" "}
               <span className="text-primary">digital gemacht.</span>
@@ -58,41 +55,25 @@ export default function HomePage() {
               Vorlesefunktion und Terminanfrage. Und wir richten ein, was in
               Ihrer Praxis sonst digital anfällt. Sie behandeln weiter.
             </p>
+            <ul className="mt-6 grid max-w-2xl gap-x-6 gap-y-2 sm:grid-cols-2">
+              {highlights.map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <span className="mt-1 flex size-5 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                    <CheckIcon className="size-3.5" aria-hidden />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
             <div className="mt-8 flex flex-wrap gap-3">
               <PrimaryLink href="/kontakt">Erstgespräch anfragen</PrimaryLink>
-              <SecondaryLink href="#leistungen">Was wir machen</SecondaryLink>
+              <SecondaryLink href="/beispielpraxis">Beispielpraxis ansehen</SecondaryLink>
             </div>
             <p className="mt-4 max-w-xl text-sm text-muted-foreground">
-              Schreiben Sie kurz, worum es geht. Wir melden uns{" "}
-              {site.replyTime} und hören erst einmal zu.
-            </p>
-            <p className="mt-6 text-sm text-muted-foreground">
+              Wir melden uns {site.replyTime} und hören erst einmal zu.
               Ein Angebot von Studio Fi aus Lage.
             </p>
-          </div>
-          <div>
-            <Card className="shadow-lg">
-              <CardContent className="p-6 sm:p-8">
-                <p className="text-sm font-medium text-muted-foreground">
-                  Ihre Website mit uns
-                </p>
-                <ul className="mt-4 space-y-4">
-                  {highlights.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-lg">
-                      <span className="mt-1 flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                        <CheckIcon className="size-4" aria-hidden />
-                      </span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-6 rounded-lg bg-muted p-4 text-base">
-                  Probieren Sie es aus: Unten auf jeder Seite finden Sie den
-                  Knopf <strong>„Vorlesen“</strong>.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
+          </HomeHero>
         </Container>
       </div>
 
@@ -148,18 +129,22 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <Section aria-labelledby="ablauf" className="bg-muted/40">
+      <Section aria-labelledby="beispiel" className="bg-muted/40">
+        <DemoPreview />
+      </Section>
+
+      <Section aria-labelledby="ablauf">
         <SectionTitle id="ablauf">So läuft es ab</SectionTitle>
         <div className="mt-10">
           <Steps />
         </div>
       </Section>
 
-      <Section aria-labelledby="wer-wir-sind">
+      <Section aria-labelledby="wer-wir-sind" className="bg-muted/40">
         <MeetFi />
       </Section>
 
-      <Section aria-labelledby="fragen" className="bg-muted/40">
+      <Section aria-labelledby="fragen">
         <div className="mb-8 flex max-w-3xl flex-wrap items-end justify-between gap-4">
           <SectionTitle id="fragen">Häufige Fragen</SectionTitle>
           <Link
