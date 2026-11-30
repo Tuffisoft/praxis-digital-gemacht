@@ -1,6 +1,7 @@
 ---
 title: "Beispiel: E-Rechnung empfangen – so geht es in Ihrer Praxis"
 date: 2026-11-26
+last_modified: 2026-11-26
 author: Studio Fi
 description: "Seit 2025 müssen Praxen E-Rechnungen empfangen können. Was das konkret bedeutet und was Sie dafür brauchen."
 draft: true

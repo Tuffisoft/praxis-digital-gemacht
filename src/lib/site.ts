@@ -1,10 +1,16 @@
+const configuredSiteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.praxis-digital-gemacht.de";
+const parsedSiteUrl = new URL(configuredSiteUrl);
+
+if (parsedSiteUrl.hostname === "praxis-digital-gemacht.de") {
+  parsedSiteUrl.hostname = "www.praxis-digital-gemacht.de";
+}
+
 export const site = {
   name: "Praxis digital gemacht",
   parent: "Studio Fi",
   city: "Lage",
-  url: (
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://praxis-digital-gemacht.de"
-  ).replace(/\/$/, ""),
+  url: parsedSiteUrl.toString().replace(/\/$/, ""),
   tagline: "Ihre Praxis, digital gemacht.",
   email: "fi@studio-fi.com",
   phone: "+49 157 51053590",
@@ -12,7 +18,7 @@ export const site = {
   whatsappHref: "https://wa.me/4915751053590",
   replyTime: "innerhalb von 24 Stunden",
   description:
-    "Websites für Heilmittelpraxen: gut lesbar, mit Vorlesefunktion und Terminanfrage. Dazu richten wir ein, was in Ihrer Praxis sonst digital anfällt. Ein Angebot von Studio Fi aus Lage.",
+    "Websites für Heilmittelpraxen: gut lesbar, mit Vorlesefunktion und Terminanfrage. Studio Fi aus Lage richtet auch E-Rechnung und mehr für Ihre Praxis ein.",
 } as const;
 
 export type NavItem = { href: string; label: string; description?: string };

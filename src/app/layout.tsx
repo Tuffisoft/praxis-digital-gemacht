@@ -3,7 +3,6 @@ import { Lora, Plus_Jakarta_Sans } from "next/font/google"
 
 import { Footer } from "@/components/site/footer"
 import { Header } from "@/components/site/header"
-import { JsonLd } from "@/components/site/json-ld"
 import { Providers } from "@/components/site/providers"
 import { SiteChrome } from "@/components/site/site-chrome"
 import { site } from "@/lib/site"
@@ -37,19 +36,6 @@ export const viewport: Viewport = {
   ],
 }
 
-const organization = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: site.name,
-  url: site.url,
-  description: site.description,
-  areaServed: { "@type": "Country", name: "Deutschland" },
-  address: { "@type": "PostalAddress", streetAddress: "Grabbestr. 3", postalCode: "32791", addressLocality: site.city, addressCountry: "DE" },
-  telephone: site.phone,
-  email: site.email,
-  parentOrganization: { "@type": "Organization", name: site.parent },
-}
-
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="de" suppressHydrationWarning>
@@ -68,7 +54,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <Footer />
           </SiteChrome>
         </Providers>
-        <JsonLd data={organization} />
       </body>
     </html>
   )

@@ -4,26 +4,35 @@ import { getGuides, getPosts } from "@/lib/content"
 import { site } from "@/lib/site"
 
 const staticRoutes = [
-  "",
-  "/ergotherapie",
-  "/logopaedie",
-  "/physiotherapie",
-  "/podologie",
-  "/e-rechnung",
-  "/barrierefreiheit",
-  "/ratgeber",
-  "/blog",
-  "/pakete",
-  "/faq",
-  "/kontakt",
-  "/barrierefreiheitserklaerung",
+  { path: "", lastModified: "2026-11-30" },
+  { path: "/ergotherapie", lastModified: "2026-11-30" },
+  { path: "/logopaedie", lastModified: "2026-11-30" },
+  { path: "/physiotherapie", lastModified: "2026-11-30" },
+  { path: "/podologie", lastModified: "2026-11-30" },
+  { path: "/e-rechnung", lastModified: "2026-11-30" },
+  { path: "/barrierefreiheit", lastModified: "2026-11-26" },
+  { path: "/ratgeber", lastModified: "2026-11-26" },
+  { path: "/blog", lastModified: "2026-11-26" },
+  { path: "/pakete", lastModified: "2026-11-30" },
+  { path: "/faq", lastModified: "2026-11-27" },
+  { path: "/kontakt", lastModified: "2026-11-30" },
+  { path: "/barrierefreiheitserklaerung", lastModified: "2026-11-26" },
 ]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [posts, guides] = await Promise.all([getPosts(), getGuides()])
   return [
-    ...staticRoutes.map((path) => ({ url: `${site.url}${path}` })),
-    ...posts.map((p) => ({ url: `${site.url}/blog/${p.slug}`, lastModified: p.date })),
-    ...guides.map((g) => ({ url: `${site.url}/ratgeber/${g.slug}` })),
+    ...staticRoutes.map(({ path, lastModified }) => ({
+      url: `${site.url}${path}`,
+      lastModified,
+    })),
+    ...posts.map((post) => ({
+      url: `${site.url}/blog/${post.slug}`,
+      lastModified: post.lastModified,
+    })),
+    ...guides.map((guide) => ({
+      url: `${site.url}/ratgeber/${guide.slug}`,
+      lastModified: guide.lastModified,
+    })),
   ]
 }

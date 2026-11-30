@@ -20,6 +20,7 @@ import { PatientsOverview } from "@/components/site/patients";
 import { Services, Steps } from "@/components/site/services";
 import { faqsById } from "@/content/faq";
 import { PersonaCard } from "@/components/site/persona";
+import { JsonLd } from "@/components/site/json-ld";
 import { personas } from "@/content/personas";
 import { professionNav, site } from "@/lib/site";
 
@@ -27,6 +28,35 @@ export const metadata: Metadata = {
   title: { absolute: `${site.name} – Websites für Heilmittelpraxen` },
   description: site.description,
   alternates: { canonical: "/" },
+};
+
+const homepageStructuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      name: site.name,
+      url: site.url,
+      description: site.description,
+      areaServed: { "@type": "Country", name: "Deutschland" },
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Grabbestr. 3",
+        postalCode: "32791",
+        addressLocality: site.city,
+        addressCountry: "DE",
+      },
+      telephone: site.phone,
+      email: site.email,
+      parentOrganization: { "@type": "Organization", name: site.parent },
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${site.url}/#webpage`,
+      url: `${site.url}/`,
+      dateModified: "2026-11-30",
+    },
+  ],
 };
 
 const highlights = [
@@ -45,6 +75,7 @@ export default function HomePage() {
 
   return (
     <>
+      <JsonLd data={homepageStructuredData} />
       <div className="border-b bg-muted/40">
         <Container className="py-14 sm:py-20">
           <HomeHero>

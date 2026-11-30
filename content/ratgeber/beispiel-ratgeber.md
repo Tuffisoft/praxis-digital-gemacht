@@ -1,5 +1,6 @@
 ---
 title: Beispiel-Ratgeber
+last_modified: 2026-11-30
 description: Dieser Eintrag zeigt, wie ein Ratgeber aufgebaut ist. Prüfen und
   anpassen oder löschen.
 pdf: /uploads/ratgeber/beispiel-ratgeber.pdf

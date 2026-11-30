@@ -16,6 +16,7 @@ export type PostSummary = {
   slug: string
   title: string
   date: string
+  lastModified: string
   author?: string
   description?: string
   image?: string
@@ -27,6 +28,7 @@ export type Post = PostSummary & { body: string }
 export type GuideSummary = {
   slug: string
   title: string
+  lastModified: string
   description?: string
   cover?: string
   pdf?: string
@@ -71,10 +73,15 @@ function toPost({ slug, data, body }: { slug: string; data: Frontmatter; body: s
   const title = str(data.title)
   const date = toIsoDate(data.date)
   if (!title || !date || data.draft === true) return null
+  const lastModified = toIsoDate(data.last_modified)
+  if (!lastModified) {
+    throw new Error(`Published blog post "${slug}" must have a valid last_modified date`)
+  }
   return {
     slug,
     title,
     date,
+    lastModified,
     author: str(data.author),
     description: str(data.description),
     image: str(data.image),
@@ -86,7 +93,19 @@ function toPost({ slug, data, body }: { slug: string; data: Frontmatter; body: s
 function toGuide({ slug, data, body }: { slug: string; data: Frontmatter; body: string }): Guide | null {
   const title = str(data.title)
   if (!title || data.draft === true) return null
-  return { slug, title, description: str(data.description), cover: str(data.cover), pdf: str(data.pdf), body }
+  const lastModified = toIsoDate(data.last_modified)
+  if (!lastModified) {
+    throw new Error(`Published guide "${slug}" must have a valid last_modified date`)
+  }
+  return {
+    slug,
+    title,
+    lastModified,
+    description: str(data.description),
+    cover: str(data.cover),
+    pdf: str(data.pdf),
+    body,
+  }
 }
 
 async function allPosts() {

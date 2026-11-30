@@ -24,7 +24,7 @@ content:
     filename: "{year}-{month}-{day}-{primary}.md"
     view:
       primary: title
-      fields: [title, date]
+      fields: [title, date, last_modified]
     fields:
       - name: title
         label: Titel
@@ -32,6 +32,12 @@ content:
         required: true
       - name: date
         label: Datum
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: last_modified
+        label: Zuletzt geändert
         type: date
         required: true
         options:
@@ -68,12 +74,18 @@ content:
     filename: "{primary}.md"
     view:
       primary: title
-      fields: [title]
+      fields: [title, last_modified]
     fields:
       - name: title
         label: Titel
         type: string
         required: true
+      - name: last_modified
+        label: Zuletzt geändert
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
       - name: description
         label: Kurzbeschreibung
         type: text

@@ -1,0 +1,23 @@
+# Praxis digital gemacht
+
+> Barrierearme Websites für Heilmittelpraxen (Physiotherapie, Ergotherapie, Logopädie, Podologie) mit Vorlesefunktion und Online-Terminanfrage, dazu Einrichtung des E-Rechnungs-Empfangs. Ein Angebot von Studio Fi aus Lage.
+
+## Angebot
+- [Pakete](https://www.praxis-digital-gemacht.de/pakete): Leistungen und Pakete für Praxis-Websites
+- [E-Rechnung](https://www.praxis-digital-gemacht.de/e-rechnung): Einrichtung des E-Rechnungs-Empfangs für Praxen
+- [Barrierefreiheit](https://www.praxis-digital-gemacht.de/barrierefreiheit): Wie die Websites barrierearm umgesetzt werden
+- [Beispielpraxis](https://www.praxis-digital-gemacht.de/beispielpraxis): Beispiel einer fertigen Praxis-Website
+
+## Für Ihre Praxis
+- [Physiotherapie](https://www.praxis-digital-gemacht.de/physiotherapie)
+- [Ergotherapie](https://www.praxis-digital-gemacht.de/ergotherapie)
+- [Logopädie](https://www.praxis-digital-gemacht.de/logopaedie)
+- [Podologie](https://www.praxis-digital-gemacht.de/podologie)
+
+## Wissen
+- [Ratgeber](https://www.praxis-digital-gemacht.de/ratgeber): Anleitungen zur Digitalisierung der Praxis
+- [Blog](https://www.praxis-digital-gemacht.de/blog): Artikel und Neuigkeiten
+- [Fragen](https://www.praxis-digital-gemacht.de/faq): Häufige Fragen
+
+## Kontakt
+- [Erstgespräch anfragen](https://www.praxis-digital-gemacht.de/kontakt)
