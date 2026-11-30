@@ -10,7 +10,7 @@ import { featureGroups, formatEuro, packages, terms, type Package } from "@/cont
 import type { Faq } from "@/content/faq"
 
 export const metadata: Metadata = {
-  title: "Pakete: alles für Ihre Praxis an einem Ort",
+  title: "Pakete und Preise für Ihre Praxis-Website",
   description:
     "Schaufenster, Praxis, Komplett: Website, Termine und Praxisbüro in einem System. Klein anfangen, jederzeit erweitern, mit einem Ansprechpartner.",
   alternates: { canonical: "/pakete" },

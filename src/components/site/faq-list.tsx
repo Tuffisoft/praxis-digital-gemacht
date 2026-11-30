@@ -7,7 +7,7 @@ export function FaqList({ items }: { items: Faq[] }) {
       {items.map((faq) => (
         <AccordionItem key={faq.id} value={faq.id}>
           <AccordionTrigger className="py-5 text-lg">{faq.question}</AccordionTrigger>
-          <AccordionContent className="max-w-xs sm:max-w-6xl space-y-3 text-base leading-relaxed text-muted-foreground">
+          <AccordionContent hiddenUntilFound className="max-w-xs sm:max-w-6xl space-y-3 text-base leading-relaxed text-muted-foreground">
             {faq.answer.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}

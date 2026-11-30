@@ -8,7 +8,7 @@ import { FaqList } from "@/components/site/faq-list"
 import { faqsByTopic } from "@/content/faq"
 
 export const metadata: Metadata = {
-  title: "E-Rechnung in der Heilmittelpraxis: Was gilt, was nicht",
+  title: "E-Rechnung für Heilmittelpraxen: Was gilt",
   description:
     "E-Rechnung für Ergotherapie, Logopädie, Physiotherapie und Podologie: Empfangen müssen Praxen seit 2025, ausstellen meist nicht. Verständlich erklärt.",
   alternates: { canonical: "/e-rechnung" },
