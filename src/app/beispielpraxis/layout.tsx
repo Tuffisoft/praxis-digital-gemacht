@@ -5,6 +5,7 @@ import { DemoBar } from "./_components/demo-bar"
 import { DemoProvider } from "./_components/demo-context"
 import { DemoHeader } from "./_components/demo-header"
 import { PhoneLink } from "./_components/phone-link"
+import { Tour } from "./_components/tour"
 import { PracticeNotice } from "./_components/ui"
 import { practice } from "./_data"
 
@@ -61,6 +62,7 @@ export default function DemoLayout({ children }: { children: React.ReactNode }) 
             </p>
           </div>
         </footer>
+        <Tour />
       </div>
     </DemoProvider>
   )
