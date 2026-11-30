@@ -3,7 +3,7 @@ import { CheckIcon } from "lucide-react"
 
 import { CtaSection, PageHeader, PrimaryLink, Section, SectionTitle } from "@/components/site/blocks"
 import { FaqList } from "@/components/site/faq-list"
-import { PatientCard } from "@/components/site/patients"
+import { PatientStory } from "@/components/site/patients"
 import { PersonaStory } from "@/components/site/persona"
 import { PackagesTeaser } from "@/components/site/packages-teaser"
 import { faqsById } from "@/content/faq"
@@ -39,15 +39,12 @@ export function ProfessionPage({ slug }: { slug: Profession["slug"] }) {
         <PersonaStory persona={getPersona(slug)} />
       </Section>
 
-      <Section aria-labelledby="needs" className="bg-muted/40">
+      <Section aria-labelledby="patient-titel" className="bg-muted/40">
+        <PatientStory patient={getPatient(slug)} />
+      </Section>
+
+      <Section aria-labelledby="needs">
         <SectionTitle id="needs">{p.needsTitle}</SectionTitle>
-        <div className="mt-10 max-w-3xl">
-          <PatientCard patient={getPatient(slug)} />
-          <p className="mt-3 text-sm text-muted-foreground">
-            {getPatient(slug).name} ist eine erfundene Figur. Menschen wie {getPatient(slug).name} kommen jeden Tag in{" "}
-            {p.practice}.
-          </p>
-        </div>
         <ul className="mt-10 grid gap-5 md:grid-cols-3">
           {p.needs.map((need) => (
             <li key={need.title}>
@@ -61,7 +58,7 @@ export function ProfessionPage({ slug }: { slug: Profession["slug"] }) {
         </ul>
       </Section>
 
-      <Section aria-labelledby="pakete-kurz">
+      <Section aria-labelledby="pakete-kurz" className="bg-muted/40">
         <PackagesTeaser />
       </Section>
 
