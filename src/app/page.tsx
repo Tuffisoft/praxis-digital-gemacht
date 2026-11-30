@@ -11,7 +11,9 @@ import {
   SectionTitle,
 } from "@/components/site/blocks";
 import { FaqList } from "@/components/site/faq-list";
+import { CampaignTeaser } from "@/components/site/campaign-teaser";
 import { DemoPreview } from "@/components/site/demo-preview";
+import { campaign } from "@/content/campaign";
 import { HomeHero } from "@/components/site/home-hero";
 import { MeetFi } from "@/components/site/meet-fi";
 import { PatientsOverview } from "@/components/site/patients";
@@ -76,6 +78,12 @@ export default function HomePage() {
           </HomeHero>
         </Container>
       </div>
+
+      {campaign.active && (
+        <Section aria-labelledby="aktion" className="pb-0 sm:pb-0">
+          <CampaignTeaser />
+        </Section>
+      )}
 
       <Section aria-labelledby="alltag">
         <div className="grid gap-10 lg:grid-cols-2">
