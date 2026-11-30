@@ -5,6 +5,7 @@ import { Footer } from "@/components/site/footer"
 import { Header } from "@/components/site/header"
 import { JsonLd } from "@/components/site/json-ld"
 import { Providers } from "@/components/site/providers"
+import { SiteChrome } from "@/components/site/site-chrome"
 import { site } from "@/lib/site"
 import "./globals.css"
 
@@ -55,11 +56,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Zum Inhalt springen
         </a>
         <Providers>
-          <Header />
+          <SiteChrome>
+            <Header />
+          </SiteChrome>
           <main id="inhalt" tabIndex={-1} className="flex-1 outline-none">
             {children}
           </main>
-          <Footer />
+          <SiteChrome>
+            <Footer />
+          </SiteChrome>
         </Providers>
         <JsonLd data={organization} />
       </body>

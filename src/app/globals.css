@@ -229,10 +229,6 @@
   top: 1rem;
 }
 
-/* Demo practice (/beispielpraxis): its own brand colour, and without the main site's header and footer. */
-body:has([data-demo-root]) [data-site-chrome] {
-  display: none;
-}
 .demo-theme {
   --primary: oklch(0.5 0.12 40);
   --primary-foreground: oklch(1 0 0);

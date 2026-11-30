@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils"
 
 export function Header() {
   return (
-    <header data-site-chrome className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
+    <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
       <div className="mx-auto flex h-20 max-w-7xl items-center gap-4 px-4 sm:h-22 sm:px-6">
         <Logo />
 
