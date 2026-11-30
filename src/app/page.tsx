@@ -145,7 +145,7 @@ export default function HomePage() {
       </Section>
 
       <Section aria-labelledby="fragen">
-        <div className="mb-8 flex max-w-3xl flex-wrap items-end justify-between gap-4">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <SectionTitle id="fragen">Häufige Fragen</SectionTitle>
           <Link
             href="/faq"
