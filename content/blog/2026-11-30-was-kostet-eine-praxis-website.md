@@ -1,6 +1,7 @@
 ---
 title: Was kostet eine Praxis-Website?
 date: 2026-11-30
+last_modified: 2026-11-30
 author: Fi
 description: Baukasten, Agentur oder Rundum-Paket? Was eine Website für Ihre Heilmittelpraxis kostet, was im Preis stecken sollte und wo versteckte Kosten lauern.
 draft: false

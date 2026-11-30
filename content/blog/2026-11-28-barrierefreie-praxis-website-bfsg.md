@@ -1,6 +1,7 @@
 ---
 title: "Barrierefreie Praxis-Website: Was das BFSG bedeutet"
 date: 2026-11-28
+last_modified: 2026-11-30
 author: Fi
 description: Seit Juni 2025 gilt das Barrierefreiheitsstärkungsgesetz. Wann es Ihre Praxis-Website betrifft, wann nicht, und warum Barrierefreiheit sich trotzdem lohnt.
 draft: false

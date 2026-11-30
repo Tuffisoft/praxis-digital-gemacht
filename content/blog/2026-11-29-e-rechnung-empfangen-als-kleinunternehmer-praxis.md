@@ -1,6 +1,7 @@
 ---
 title: E-Rechnung empfangen als Kleinunternehmer-Praxis
 date: 2026-11-29
+last_modified: 2026-11-30
 author: Fi
 description: Sie arbeiten allein und nutzen die Kleinunternehmerregelung? Was Sie bei der E-Rechnung tun müssen, was nicht, und wie Sie in fünf Schritten bereit sind.
 draft: false

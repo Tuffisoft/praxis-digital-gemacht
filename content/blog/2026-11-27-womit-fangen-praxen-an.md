@@ -1,6 +1,7 @@
 ---
 title: "Website, Google-Profil, Terminanfrage: Womit fangen Praxen an?"
 date: 2026-11-27
+last_modified: 2026-11-30
 author: Fi
 description: Sie möchten Ihre Praxis digitaler machen, wissen aber nicht, wo Sie anfangen sollen? Eine ruhige Reihenfolge in vier Schritten, ohne alles auf einmal.
 draft: false

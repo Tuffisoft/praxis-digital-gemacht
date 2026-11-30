@@ -1,7 +1,7 @@
 ---
 title: Das Telefon klingelt immer zur falschen Zeit
 date: 2026-11-26
-last_modified: 2026-11-26
+last_modified: 2026-11-30
 author: Fi
 description: Während der Behandlung kann niemand ans Telefon. Wie eine Online-Terminbuchung Ihren Empfang entlastet und worauf Heilmittelpraxen dabei achten sollten.
 image: /uploads/bilder/online-terminbuchung.webp
