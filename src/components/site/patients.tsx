@@ -27,8 +27,15 @@ function Portrait({ patient, size }: { patient: Patient; size: "small" | "large"
         />
       </div>
     ) : (
-      <div className="size-20 shrink-0 overflow-hidden rounded-full border bg-white">
-        <Image src={patient.image} alt="" width={160} height={160} className="size-full object-cover object-top" />
+      <div className="-mx-6 -mt-6 mb-2 rounded-t-2xl border-b bg-white">
+        <Image
+          src={patient.image}
+          alt=""
+          width={898}
+          height={1200}
+          sizes="(min-width: 1024px) 260px, (min-width: 640px) 45vw, 90vw"
+          className="mx-auto h-60 w-auto object-contain sm:h-64"
+        />
       </div>
     )
   }
@@ -49,8 +56,8 @@ function Portrait({ patient, size }: { patient: Patient; size: "small" | "large"
 export function PatientStory({ patient }: { patient: Patient }) {
   const pronoun = patient.gender === "m" ? "ihm" : "ihr"
   return (
-    <div id="patient" className="grid scroll-mt-24 gap-10 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-14">
-      <div className="mx-auto w-full max-w-xs lg:max-w-none">
+    <div id="patient" className="grid scroll-mt-24 gap-10 lg:grid-cols-[1fr_minmax(0,22rem)] lg:gap-14">
+      <div className="mx-auto w-full max-w-xs lg:order-last lg:max-w-none">
         <Portrait patient={patient} size="large" />
         <p className="mt-3 text-center text-sm text-muted-foreground">
           {patient.name} ist eine erfundene Figur. Menschen wie {patient.gender === "m" ? "ihn" : "sie"} gibt es in jeder
@@ -104,7 +111,7 @@ export function PatientCard({ patient }: { patient: Patient }) {
   return (
     <Link
       href={`/${patient.profession}#patient`}
-      className="group flex h-full flex-col rounded-2xl border bg-card p-6 outline-none transition-colors hover:border-primary focus-visible:ring-3 focus-visible:ring-ring/50"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-card p-6 outline-none transition-colors hover:border-primary focus-visible:ring-3 focus-visible:ring-ring/50"
     >
       <div className="flex flex-col gap-4">
         <Portrait patient={patient} size="small" />

@@ -14,7 +14,7 @@ export type Patient = {
   hurdles: string[]
   /** How a good practice website helps. Only things every package includes. */
   helps: string[]
-  /** Illustration in the same line-art style as the practice characters. Until then an initial is shown. */
+  /** Illustration in the same line-art style as the practice characters. Without one, the initial is shown. */
   image?: string
   alt?: string
 }
@@ -27,6 +27,8 @@ export const patients: Patient[] = [
   {
     profession: "physiotherapie",
     name: "Thomas",
+    image: "/patients/thomas.webp",
+    alt: "Zeichnung von Thomas im Kapuzenpullover, mit Kniebandage und Smartphone in der Hand",
     gender: "m",
     about: "34 Jahre, arbeitet im Lager",
     summary: "Thomas hat eine Lese-Rechtschreib-Schwäche. Lange Texte kosten ihn viel Kraft.",
@@ -50,6 +52,8 @@ export const patients: Patient[] = [
   {
     profession: "ergotherapie",
     name: "Gisela",
+    image: "/patients/gisela.webp",
+    alt: "Zeichnung von Gisela mit kurzen grauen Haaren, Brille und Strickjacke, sie hält ein Tablet",
     gender: "f",
     about: "78 Jahre, Rentnerin",
     summary: "Gisela hatte einen Schlaganfall. Ihre Hand zittert, und sie sieht nicht mehr gut.",
@@ -73,6 +77,8 @@ export const patients: Patient[] = [
   {
     profession: "logopaedie",
     name: "Elif",
+    image: "/patients/elif.webp",
+    alt: "Zeichnung von Elif, die ihre kleine Tochter Mia an der Hand hält",
     gender: "f",
     about: "31 Jahre, Mutter von Mia (4)",
     summary: "Deutsch ist Elifs zweite Sprache. Für ihre Tochter Mia sucht sie eine Logopädie-Praxis.",
@@ -95,6 +101,8 @@ export const patients: Patient[] = [
   {
     profession: "podologie",
     name: "Werner",
+    image: "/patients/werner.webp",
+    alt: "Zeichnung von Werner mit Schiebermütze und Strickjacke, er telefoniert mit dem Smartphone",
     gender: "m",
     about: "72 Jahre, Rentner",
     summary: "Werner nutzt sein Smartphone nur zum Telefonieren. Wenn er etwas suchen muss, gibt er auf.",
