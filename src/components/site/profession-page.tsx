@@ -4,7 +4,7 @@ import { CheckIcon } from "lucide-react"
 import { CtaSection, PageHeader, PrimaryLink, Section, SectionTitle } from "@/components/site/blocks"
 import { FaqList } from "@/components/site/faq-list"
 import { PersonaStory } from "@/components/site/persona"
-import { Services, Steps } from "@/components/site/services"
+import { PackagesTeaser } from "@/components/site/packages-teaser"
 import { faqsById } from "@/content/faq"
 import { getPersona } from "@/content/personas"
 import { getProfession, type Profession } from "@/content/professions"
@@ -52,18 +52,8 @@ export function ProfessionPage({ slug }: { slug: Profession["slug"] }) {
         </ul>
       </Section>
 
-      <Section aria-labelledby="leistungen">
-        <SectionTitle id="leistungen">Was wir für Ihre Praxis machen</SectionTitle>
-        <div className="mt-10">
-          <Services />
-        </div>
-      </Section>
-
-      <Section aria-labelledby="ablauf">
-        <SectionTitle id="ablauf">So läuft es ab</SectionTitle>
-        <div className="mt-10">
-          <Steps />
-        </div>
+      <Section aria-labelledby="pakete-kurz">
+        <PackagesTeaser />
       </Section>
 
       <Section aria-labelledby="fragen">

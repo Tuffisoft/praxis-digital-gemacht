@@ -97,9 +97,7 @@ export default function HomePage() {
       <Section aria-labelledby="alltag">
         <div className="grid gap-10 lg:grid-cols-2">
           <div>
-            <SectionTitle id="alltag">
-              Für Ergotherapie, Logopädie, Physiotherapie und Podologie
-            </SectionTitle>
+            <SectionTitle id="alltag">Wir kennen Ihren Alltag.</SectionTitle>
           </div>
           <div className="space-y-5 text-lg">
             <p>
@@ -140,6 +138,9 @@ export default function HomePage() {
         <div className="mt-10">
           <Services />
         </div>
+        <div className="mt-10">
+          <SecondaryLink href="/pakete">Pakete und Preise ansehen</SecondaryLink>
+        </div>
       </Section>
 
       <Section aria-labelledby="ablauf">
@@ -150,7 +151,7 @@ export default function HomePage() {
       </Section>
 
       <Section aria-labelledby="fragen">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div className="mb-8 flex max-w-3xl flex-wrap items-end justify-between gap-4">
           <SectionTitle id="fragen">Häufige Fragen</SectionTitle>
           <Link
             href="/faq"

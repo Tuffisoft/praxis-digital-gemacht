@@ -80,7 +80,7 @@ export function CtaSection({
   text?: string
 }) {
   return (
-    <Section>
+    <Section className="pt-6 sm:pt-8">
       <div className="rounded-2xl bg-primary px-6 py-12 text-primary-foreground sm:px-12 sm:py-16">
         <h2 className="font-heading text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h2>
         <p className="mt-4 max-w-2xl text-lg opacity-95">{text}</p>
