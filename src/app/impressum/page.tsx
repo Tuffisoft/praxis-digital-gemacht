@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 
 import { PageHeader, Prose, Section } from "@/components/site/blocks"
-import { Todo } from "@/components/site/todo"
 
 export const metadata: Metadata = {
   title: "Impressum",
@@ -9,7 +8,6 @@ export const metadata: Metadata = {
   robots: { index: false },
 }
 
-// Every <Todo> must be filled with Studio Fi's real data before going live.
 export default function ImpressumPage() {
   return (
     <>
@@ -20,13 +18,13 @@ export default function ImpressumPage() {
 
           <h2>Angaben gemäß § 5 DDG</h2>
           <p>
+            Micheál Fiachra Mac Cóil
+            <br />
             Studio Fi
             <br />
-            <Todo>Name der Inhaberin / des Inhabers oder Firma mit Rechtsform</Todo>
+            Grabbestr. 3
             <br />
-            <Todo>Straße und Hausnummer</Todo>
-            <br />
-            <Todo>Postleitzahl</Todo> Lage
+            32791 Lage
           </p>
 
           <h2>Kontakt</h2>
@@ -37,13 +35,15 @@ export default function ImpressumPage() {
           </p>
 
           <h2>Umsatzsteuer</h2>
-          <p>
-            Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: <Todo>USt-IdNr., falls vorhanden</Todo>
-          </p>
+          <p>Kleinunternehmer gemäß § 19 UStG. Es wird keine Umsatzsteuer berechnet.</p>
 
-          <h2>Verantwortlich für den Inhalt</h2>
+          <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
           <p>
-            <Todo>Name und Anschrift der verantwortlichen Person</Todo>
+            Micheál Fiachra Mac Cóil
+            <br />
+            Grabbestr. 3
+            <br />
+            32791 Lage
           </p>
 
           <h2>Verbraucherstreitbeilegung</h2>

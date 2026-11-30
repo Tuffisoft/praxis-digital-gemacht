@@ -19,7 +19,10 @@ export default function DatenschutzPage() {
         <Prose>
           <h2>Verantwortlich</h2>
           <p>
-            Studio Fi, <Todo>Name, Anschrift, E-Mail</Todo>
+            Micheál Fiachra Mac Cóil, Studio Fi, Grabbestr. 3, 32791 Lage
+            <br />
+            E-Mail: <a href="mailto:fi@studio-fi.com">fi@studio-fi.com</a>, Telefon:{" "}
+            <a href="tel:+4915751053590">+49 157 51053590</a>
           </p>
 
           <h2>Hosting</h2>
@@ -91,7 +94,8 @@ export default function DatenschutzPage() {
           <p>
             Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung,
             Datenübertragbarkeit und Widerspruch. Sie können sich außerdem bei einer Datenschutz-Aufsichtsbehörde
-            beschweren. <Todo>zuständige Aufsichtsbehörde (Nordrhein-Westfalen)</Todo>
+            beschweren. Für uns zuständig ist die Landesbeauftragte für Datenschutz und Informationsfreiheit
+            Nordrhein-Westfalen, Kavalleriestraße 2–4, 40213 Düsseldorf, poststelle@ldi.nrw.de.
           </p>
 
           <p className="text-base text-muted-foreground">
