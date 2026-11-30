@@ -250,3 +250,9 @@ body:has([data-demo-root]) [data-site-chrome] {
 .demo-theme :is(h1, h2, h3) {
   font-family: var(--font-lora, "Lora"), Georgia, serif;
 }
+.demo-theme {
+  --demo-sun: oklch(0.86 0.13 85);
+}
+.dark .demo-theme {
+  --demo-sun: oklch(0.75 0.12 85);
+}

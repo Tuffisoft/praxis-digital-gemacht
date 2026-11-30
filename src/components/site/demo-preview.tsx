@@ -9,11 +9,11 @@ export function DemoPreview({ id = "beispiel" }: { id?: string }) {
       <div>
         <SectionTitle id={id}>So könnte Ihre Website aussehen</SectionTitle>
         <p className="mt-5 text-lg">
-          Sehen Sie sich unsere Beispielpraxis an, eine erfundene Ergotherapie-Praxis. Sie können alles ausprobieren:
-          vorlesen lassen, einen Termin anfragen, eine ganze Behandlungsserie buchen.
+          Probieren Sie unsere Beispielpraxis aus, eine erfundene Ergotherapie-Praxis. Fragen Sie als Patientin einen
+          Termin an. Wechseln Sie dann in die Praxissicht und antworten Sie auf Ihre eigene Anfrage.
         </p>
         <p className="mt-4 text-lg text-muted-foreground">
-          Oben schalten Sie zwischen den Paketen um. Mit „Praxissicht“ sehen Sie, was die Praxis im Hintergrund sieht.
+          Ein kurzer Rundgang führt Sie durch. Es dauert zwei Minuten, und nichts wird gespeichert oder gesendet.
         </p>
         <div className="mt-8">
           <PrimaryLink href="/beispielpraxis">Beispielpraxis ansehen</PrimaryLink>

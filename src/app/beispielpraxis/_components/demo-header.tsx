@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { ClockIcon, MapPinIcon } from "lucide-react"
+import { ClockIcon, Flower2Icon, MapPinIcon } from "lucide-react"
 
 import { ReadAloud } from "@/components/site/read-aloud"
 import { buttonVariants } from "@/components/ui/button"
@@ -44,13 +44,13 @@ export function DemoHeader() {
         <Link href={practice.base} className="flex items-center gap-3">
           <span
             aria-hidden
-            className="flex size-12 items-center justify-center rounded-full bg-primary font-serif text-xl font-semibold text-primary-foreground"
+            className="flex size-12 items-center justify-center rounded-[40%_60%_55%_45%] bg-primary text-primary-foreground"
           >
-            AL
+            <Flower2Icon className="size-7" />
           </span>
           <span>
             <span className="block font-serif text-2xl leading-tight font-semibold">{practice.short}</span>
-            <span className="block text-sm text-muted-foreground">Praxis für Ergotherapie in Musterstadt</span>
+            <span className="block text-sm text-muted-foreground">Lena Mustermann und Team · Musterstadt</span>
           </span>
         </Link>
         <ReadAloud targetId="praxis-inhalt" className="h-12 px-5 text-base" />

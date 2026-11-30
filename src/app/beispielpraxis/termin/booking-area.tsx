@@ -46,17 +46,27 @@ function Sent({ children }: { children: React.ReactNode }) {
 /** Schaufenster: a short request form. Nothing is sent. */
 function RequestForm() {
   const [sent, setSent] = useState(false)
+  const { requests, addRequest } = useDemo()
+  const mine = requests.find((r) => r.mine)
 
-  if (sent) {
+  if (sent && mine) {
     return (
       <Sent>
-        <p>Wir melden uns bei Ihnen.</p>
+        {mine.status === "termin" ? (
+          <p className="rounded-xl bg-[var(--demo-sun)]/40 p-4 font-medium">
+            Antwort der Praxis: {mine.proposal}. Passt Ihnen das?
+          </p>
+        ) : (
+          <p>Ihre Anfrage liegt jetzt im Praxisbüro. Wir melden uns bei Ihnen.</p>
+        )}
         <DemoNote>
-          Nichts wurde gesendet. Auf einer echten Website landet die Anfrage jetzt im Praxisbüro.{" "}
-          <TextLink href={`${practice.base}/praxisbuero`}>So sieht die Praxis das</TextLink>
+          {mine.status === "termin"
+            ? "Auf einer echten Website bekäme die Patientin diesen Vorschlag per E-Mail oder SMS."
+            : "Wechseln Sie jetzt die Rolle: Antworten Sie als Praxis auf Ihre eigene Anfrage."}{" "}
+          {mine.status !== "termin" && <TextLink href={`${practice.base}/praxisbuero`}>Zum Praxisbüro</TextLink>}
         </DemoNote>
         <Button variant="outline" onClick={() => setSent(false)}>
-          Noch einmal ausprobieren
+          Noch eine Anfrage ausprobieren
         </Button>
       </Sent>
     )
@@ -66,6 +76,15 @@ function RequestForm() {
     <form
       onSubmit={(e) => {
         e.preventDefault()
+        const data = new FormData(e.currentTarget)
+        const fuer = String(data.get("fuer") ?? "Für mich")
+        const times = data.getAll("zeit").map(String)
+        addRequest({
+          name: String(data.get("name") ?? "").trim() || "Ohne Namen",
+          who: fuer === "Für mich" ? "für sich selbst" : fuer === "Für mein Kind" ? "für das eigene Kind" : "für Angehörige",
+          rx: data.get("verordnung") === "Ja",
+          times: times.length ? times.join(", ").toLowerCase() : "egal",
+        })
         setSent(true)
       }}
     >
@@ -156,6 +175,8 @@ function seriesDates(weekday: number, count: number) {
 
 /** Praxis and Komplett: book a whole series at one weekly time, or join the waiting list. */
 function SeriesBooking() {
+  const { addSeries, joinWaitlist } = useDemo()
+  const [name, setName] = useState("")
   const [count, setCount] = useState(10)
   const [slot, setSlot] = useState<string | null>(null)
   const [done, setDone] = useState<"booked" | "waitlist" | null>(null)
@@ -172,7 +193,7 @@ function SeriesBooking() {
           <p>Sie stehen auf der Warteliste. Sobald ein Platz frei wird, bekommen Sie eine Nachricht.</p>
         )}
         <DemoNote>
-          Nichts wurde gebucht. <TextLink href={`${practice.base}/praxisbuero`}>So sieht die Praxis das</TextLink>
+          Nichts wurde wirklich gebucht. <TextLink href={`${practice.base}/praxisbuero`}>So sieht die Praxis das</TextLink>
         </DemoNote>
         <Button
           variant="outline"
@@ -231,7 +252,23 @@ function SeriesBooking() {
               </li>
             ))}
           </ol>
-          <Button className="mt-6 h-12 px-6 text-base" onClick={() => setDone("booked")}>
+          <Field className="mt-6 max-w-sm">
+            <FieldLabel htmlFor="serie-name" className="text-lg font-medium">
+              Ihr Name
+            </FieldLabel>
+            <Input id="serie-name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" className={inputClass} />
+          </Field>
+          <Button
+            className="mt-6 h-12 px-6 text-base"
+            onClick={() => {
+              addSeries({
+                name: name.trim() || "Ohne Namen",
+                slot: chosen.label,
+                dates: seriesDates(chosen.weekday, count),
+              })
+              setDone("booked")
+            }}
+          >
             Alle {count} Termine buchen
           </Button>
         </div>
@@ -240,7 +277,14 @@ function SeriesBooking() {
       <div className="rounded-2xl border border-dashed p-6">
         <p className="text-lg font-semibold">Keine Zeit passt?</p>
         <p className="mt-1 text-muted-foreground">Dann tragen Sie sich in die Warteliste ein. Wir melden uns, sobald ein Platz frei wird.</p>
-        <Button variant="outline" className="mt-4 h-11" onClick={() => setDone("waitlist")}>
+        <Button
+          variant="outline"
+          className="mt-4 h-11"
+          onClick={() => {
+            joinWaitlist(name.trim() || "Ihr Eintrag")
+            setDone("waitlist")
+          }}
+        >
           Auf die Warteliste
         </Button>
       </div>
