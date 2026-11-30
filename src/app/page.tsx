@@ -14,6 +14,7 @@ import {
 } from "@/components/site/blocks";
 import { FaqList } from "@/components/site/faq-list";
 import { MeetFi } from "@/components/site/meet-fi";
+import { PatientsOverview } from "@/components/site/patients";
 import { Services, Steps } from "@/components/site/services";
 import { faqsById } from "@/content/faq";
 import { PersonaCard } from "@/components/site/persona";
@@ -128,10 +129,13 @@ export default function HomePage() {
         </ul>
       </Section>
 
+      <Section aria-labelledby="patienten" className="bg-muted/40">
+        <PatientsOverview />
+      </Section>
+
       <Section
         id="leistungen"
         aria-labelledby="leistungen-titel"
-        className="bg-muted/40"
       >
         <SectionTitle id="leistungen-titel">
           Was wir für Ihre Praxis machen
@@ -144,18 +148,18 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <Section aria-labelledby="ablauf">
+      <Section aria-labelledby="ablauf" className="bg-muted/40">
         <SectionTitle id="ablauf">So läuft es ab</SectionTitle>
         <div className="mt-10">
           <Steps />
         </div>
       </Section>
 
-      <Section aria-labelledby="wer-wir-sind" className="bg-muted/40">
+      <Section aria-labelledby="wer-wir-sind">
         <MeetFi />
       </Section>
 
-      <Section aria-labelledby="fragen">
+      <Section aria-labelledby="fragen" className="bg-muted/40">
         <div className="mb-8 flex max-w-3xl flex-wrap items-end justify-between gap-4">
           <SectionTitle id="fragen">Häufige Fragen</SectionTitle>
           <Link
