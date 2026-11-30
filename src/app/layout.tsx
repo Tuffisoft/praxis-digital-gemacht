@@ -44,7 +44,9 @@ const organization = {
   url: site.url,
   description: site.description,
   areaServed: { "@type": "Country", name: "Deutschland" },
-  address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: "DE" },
+  address: { "@type": "PostalAddress", streetAddress: "Grabbestr. 3", postalCode: "32791", addressLocality: site.city, addressCountry: "DE" },
+  telephone: site.phone,
+  email: site.email,
   parentOrganization: { "@type": "Organization", name: site.parent },
 }
 

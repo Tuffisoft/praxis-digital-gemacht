@@ -16,14 +16,18 @@ const optional = (value: FormDataEntryValue | null) =>
 const schema = z
   .object({
     zeit: z.array(z.enum(zeitOptions)).min(1).max(zeitOptions.length),
+    zeitAndere: z.string().max(500).optional(),
     sorgen: z.array(z.enum(sorgenOptions)).min(1).max(sorgenOptions.length),
+    sorgenAndere: z.string().max(500).optional(),
     wunsch: z.string().max(3000).optional(),
     fachrichtung: z.enum(fachrichtungOptions).optional(),
     groesse: z.enum(groesseOptions).optional(),
     email: z.email().max(200).optional(),
     einwilligung: z.string().optional(),
+    newsletter: z.string().optional(),
   })
-  .refine((data) => !data.email || !!data.einwilligung, { path: ["einwilligung"] })
+  .refine((data) => !data.email || !!data.einwilligung || !!data.newsletter, { path: ["einwilligung"] })
+  .refine((data) => !data.newsletter || !!data.email, { path: ["email"] })
 
 /** Bots fill hidden fields or submit within seconds. They get a fake success and nothing is sent. */
 function looksLikeSpam(formData: FormData) {
@@ -41,12 +45,15 @@ export async function sendSurvey(_prev: SurveyState, formData: FormData): Promis
 
   const parsed = schema.safeParse({
     zeit: formData.getAll("zeit"),
+    zeitAndere: optional(formData.get("zeitAndere")),
     sorgen: formData.getAll("sorgen"),
+    sorgenAndere: optional(formData.get("sorgenAndere")),
     wunsch: optional(formData.get("wunsch")),
     fachrichtung: optional(formData.get("fachrichtung")),
     groesse: optional(formData.get("groesse")),
     email: optional(formData.get("email")),
     einwilligung: optional(formData.get("einwilligung")),
+    newsletter: optional(formData.get("newsletter")),
   })
 
   if (!parsed.success) {
@@ -57,7 +64,7 @@ export async function sendSurvey(_prev: SurveyState, formData: FormData): Promis
       message: consentMissing
         ? "Wenn Sie die Ergebnisse erhalten möchten, setzen Sie bitte noch das Häkchen beim Hinweis zur E-Mail-Adresse."
         : emailInvalid
-          ? "Bitte prüfen Sie Ihre E-Mail-Adresse. Sie können das Feld auch leer lassen."
+          ? "Bitte prüfen Sie Ihre E-Mail-Adresse. Für E-Mails von uns brauchen wir sie, sonst können Sie das Feld leer lassen."
           : "Bitte beantworten Sie die ersten beiden Fragen. Gehen Sie dafür mit „Zurück“ zu ihnen.",
     }
   }
@@ -81,16 +88,19 @@ export async function sendSurvey(_prev: SurveyState, formData: FormData): Promis
     text: [
       "1. Was kostet neben der Behandlung am meisten Zeit oder Nerven?",
       list(d.zeit),
+      ...(d.zeitAndere ? [`  Etwas anderes: ${d.zeitAndere}`] : []),
       "",
       "2. Was macht für die Praxis gerade am meisten Sorgen?",
       list(d.sorgen),
+      ...(d.sorgenAndere ? [`  Etwas anderes: ${d.sorgenAndere}`] : []),
       "",
       "3. Welche Aufgabe soll ihnen jemand abnehmen?",
       `  ${d.wunsch ?? "–"}`,
       "",
       `Fachrichtung: ${d.fachrichtung ?? "–"}`,
       `Praxisgröße: ${d.groesse ?? "–"}`,
-      `Ergebnisse per E-Mail: ${d.email ?? "nein"}`,
+      `Ergebnisse per E-Mail: ${d.email && d.einwilligung ? d.email : "nein"}`,
+      `Werbe-E-Mails erlaubt: ${d.newsletter && d.email ? `ja (${d.email})` : "nein"}`,
     ].join("\n"),
   })
 

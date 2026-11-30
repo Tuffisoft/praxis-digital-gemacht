@@ -18,7 +18,7 @@ export function professionMetadata(slug: Profession["slug"]): Metadata {
     title: p.metaTitle,
     description: p.metaDescription,
     alternates: { canonical: `/${p.slug}` },
-    openGraph: { title: p.metaTitle, description: p.metaDescription, url: `/${p.slug}` },
+    openGraph: { title: p.metaTitle, description: p.metaDescription, url: `/${p.slug}`, images: ["/opengraph-image"] },
   }
 }
 

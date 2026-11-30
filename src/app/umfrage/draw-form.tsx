@@ -88,6 +88,14 @@ export function DrawForm() {
             </FieldLabel>
           </Field>
 
+          <Field orientation="horizontal" className="items-start">
+            <Checkbox id="draw-newsletter" name="newsletter" value="ja" className="mt-1 size-5" />
+            <FieldLabel htmlFor="draw-newsletter" className="text-base leading-relaxed font-normal">
+              Freiwillig: Studio Fi darf mir gelegentlich E-Mails mit Tipps und Angeboten für meine Praxis schicken. Ich
+              kann mich jederzeit abmelden.
+            </FieldLabel>
+          </Field>
+
           {/* Honeypot for bots, hidden from people */}
           <div aria-hidden className="hidden">
             <label htmlFor="draw-website">Website</label>

@@ -55,7 +55,7 @@ export default function DemoErgotherapie() {
       <section className="py-14 sm:py-20">
         <Wrap>
           <h1 className="text-4xl font-semibold sm:text-5xl">Ergotherapie bei uns</h1>
-          <p className="mt-6 max-w-3xl text-xl leading-relaxed text-muted-foreground">
+          <p className="mt-6 max-w-xs sm:max-w-6xl text-xl leading-relaxed text-muted-foreground">
             Ergotherapie hilft Menschen, die im Alltag etwas nicht mehr oder noch nicht gut können. Wir üben genau
             das, was für Sie wichtig ist.
           </p>

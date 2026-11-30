@@ -17,8 +17,12 @@ export const sorgenOptions = [
   "Immer mehr Vorschriften",
   "Steigende Kosten",
   "Neue Pflichten, bei denen ich nicht durchblicke",
+  "Etwas anderes",
   "Nichts Besonderes, es läuft gut",
 ] as const
+
+/** The choice that opens a free text field below the options. */
+export const otherOption = "Etwas anderes"
 
 export const fachrichtungOptions = ["Ergotherapie", "Logopädie", "Physiotherapie", "Podologie", "Andere"] as const
 

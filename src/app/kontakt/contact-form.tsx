@@ -12,6 +12,8 @@ import { Input } from "@/components/ui/input"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
+import { site } from "@/lib/site"
+
 import { sendContact, type ContactState } from "./actions"
 
 const initialState: ContactState = { status: "idle" }
@@ -37,7 +39,7 @@ export function ContactForm() {
           <CheckCircle2Icon aria-hidden className="text-primary" />
           <AlertTitle className="text-lg">Vielen Dank für Ihre Nachricht.</AlertTitle>
           <AlertDescription className="text-base">
-            Wir haben Ihre Anfrage erhalten und melden uns bei Ihnen. Eine kurze Bestätigung ist per E-Mail unterwegs.
+            Wir haben Ihre Anfrage erhalten und melden uns {site.replyTime} bei Ihnen.
           </AlertDescription>
         </Alert>
       </div>

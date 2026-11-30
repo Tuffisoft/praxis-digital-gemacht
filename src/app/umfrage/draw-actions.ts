@@ -71,7 +71,8 @@ export async function enterDraw(_prev: DrawState, formData: FormData): Promise<D
       `E-Mail: ${d.email}`,
       "",
       "Teilnahmebedingungen bestätigt.",
-      `Diese Daten nur für die Verlosung verwenden. Nach der Auslosung am ${campaign.drawLabel} löschen, außer beim Gewinner.`,
+      `Werbe-E-Mails erlaubt: ${optional(formData.get("newsletter")) ? "ja" : "nein"}`,
+      `Diese Daten nur für die Verlosung verwenden. Nach der Auslosung am ${campaign.drawLabel} löschen, außer beim Gewinner und bei erlaubten Werbe-E-Mails.`,
     ].join("\n"),
   })
 

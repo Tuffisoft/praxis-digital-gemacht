@@ -41,7 +41,7 @@ export default async function GuidePage({ params }: PageProps<"/ratgeber/[slug]"
 
   return (
     <>
-      <Container className="max-w-3xl py-14 sm:py-20">
+      <Container className="max-w-xs sm:max-w-6xl py-14 sm:py-20">
         <Link href="/ratgeber" className="inline-flex items-center gap-2 text-base text-primary underline-offset-4 hover:underline">
           <ArrowLeftIcon className="size-4" aria-hidden /> Alle Ratgeber
         </Link>
