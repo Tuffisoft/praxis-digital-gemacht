@@ -8,7 +8,7 @@ import { legalNav, mainNav, professionNav, site } from "@/lib/site"
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t bg-muted/40">
+    <footer data-site-chrome className="mt-24 border-t bg-muted/40">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-4">
         <div className="md:col-span-2">
           <Logo withName />

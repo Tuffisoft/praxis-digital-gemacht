@@ -13,6 +13,7 @@ import {
   SectionTitle,
 } from "@/components/site/blocks";
 import { FaqList } from "@/components/site/faq-list";
+import { DemoPreview } from "@/components/site/demo-preview";
 import { MeetFi } from "@/components/site/meet-fi";
 import { PatientsOverview } from "@/components/site/patients";
 import { Services, Steps } from "@/components/site/services";
@@ -148,18 +149,22 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <Section aria-labelledby="ablauf" className="bg-muted/40">
+      <Section aria-labelledby="beispiel" className="bg-muted/40">
+        <DemoPreview />
+      </Section>
+
+      <Section aria-labelledby="ablauf">
         <SectionTitle id="ablauf">So läuft es ab</SectionTitle>
         <div className="mt-10">
           <Steps />
         </div>
       </Section>
 
-      <Section aria-labelledby="wer-wir-sind">
+      <Section aria-labelledby="wer-wir-sind" className="bg-muted/40">
         <MeetFi />
       </Section>
 
-      <Section aria-labelledby="fragen" className="bg-muted/40">
+      <Section aria-labelledby="fragen">
         <div className="mb-8 flex max-w-3xl flex-wrap items-end justify-between gap-4">
           <SectionTitle id="fragen">Häufige Fragen</SectionTitle>
           <Link

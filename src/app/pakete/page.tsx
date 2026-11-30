@@ -1,3 +1,4 @@
+import Link from "next/link"
 import type { Metadata } from "next"
 import { CheckIcon, HeadsetIcon, LayoutGridIcon, LockIcon, MinusIcon, SproutIcon, Volume2Icon, WrenchIcon } from "lucide-react"
 
@@ -215,6 +216,13 @@ export default function PaketePage() {
         </ul>
         <p className="mt-4 text-sm text-muted-foreground">
           {terms.commitment} {terms.priceNote} Ihr Vertrag läuft über Studio Fi.
+        </p>
+        <p className="mt-6 text-lg">
+          Wie sich die Pakete unterscheiden, sehen Sie am besten selbst:{" "}
+          <Link href="/beispielpraxis" className="font-medium text-primary underline underline-offset-4">
+            In der Beispielpraxis ausprobieren
+          </Link>
+          .
         </p>
 
         <h3 className="mt-16 mb-6 font-heading text-2xl font-semibold">Was in welchem Paket steckt</h3>
