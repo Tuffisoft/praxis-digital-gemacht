@@ -1,24 +1,16 @@
 ---
-title: Online-Terminbuchung
+title: Das Telefon klingelt immer zur falschen Zeit
 date: 2026-11-26
 last_modified: 2026-11-26
 author: Fi
-description: >-
-  ```markdown
-
-  Ihre Patientinnen und Patienten buchen Friseur, Restaurant und Arzttermin
-  längst online. Bei Ihrer Praxis greifen sie zum Telefon und erreichen oft
-  niemanden, weil Sie gerade behandeln. Eine Online-Terminbuchung schließt diese
-  Lücke.
-
-  ```
+description: Während der Behandlung kann niemand ans Telefon. Wie eine Online-Terminbuchung Ihren Empfang entlastet und worauf Heilmittelpraxen dabei achten sollten.
 image: /uploads/bilder/online-terminbuchung.webp
-draft: true
+image_alt: Zeichnung von Fi an einem ruhigen Praxisempfang, auf dem Tresen ein Tablet mit dem Wochenkalender und ein Telefon
+draft: false
 ---
-```markdown
 Ihre Patientinnen und Patienten buchen Friseur, Restaurant und Arzttermin längst online. Bei Ihrer Praxis greifen sie zum Telefon und erreichen oft niemanden, weil Sie gerade behandeln. Eine Online-Terminbuchung schließt diese Lücke.
 
-## Das Telefon klingelt immer zur falschen Zeit
+## Warum Anrufe so oft ins Leere gehen
 
 Während einer Behandlung kann niemand abnehmen. Anrufe landen auf dem Anrufbeantworter, Rückrufe kosten Zeit, und manche geben einfach auf. Wer ungern telefoniert oder schlecht hört, hat es besonders schwer.
 
@@ -48,6 +40,4 @@ Ein Buchungssystem für eine Heilmittelpraxis muss das abbilden können. Sonst e
 
 ## Fazit
 
-Eine Online-Terminbuchung entlastet Ihren Empfang und macht es Patientinnen und Patienten leichter, zu Ihnen zu kommen. Wichtig ist, dass sie zu Ihrer Praxis passt und nicht umgekehrt. Wenn Sie wissen möchten, wie das bei Ihnen aussehen kann, [sprechen Sie uns an](/kontakt).
-```
-
+Eine Online-Terminbuchung entlastet Ihren Empfang und macht es Patientinnen und Patienten leichter, zu Ihnen zu kommen. Wichtig ist, dass sie zu Ihrer Praxis passt und nicht umgekehrt. Wie das aussehen kann, probieren Sie in unserer [Beispielpraxis](/beispielpraxis) aus: Buchen Sie als Patientin eine ganze Behandlungsserie und sehen Sie danach, was in der Praxis ankommt. Wenn Sie wissen möchten, wie das bei Ihnen aussehen kann, [sprechen Sie uns an](/kontakt).
