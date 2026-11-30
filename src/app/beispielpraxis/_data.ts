@@ -15,12 +15,13 @@ export function includes(current: DemoPackage, needed: DemoPackage) {
 }
 
 export const practice = {
-  name: "Ergotherapie Anna Lenz",
-  short: "Ergotherapie Lenz",
+  name: "Ergotherapie Mustermann",
+  short: "Ergotherapie Mustermann",
+  owner: "Lena Mustermann",
   street: "Lindenstraße 12",
   city: "12345 Musterstadt",
   phone: "01234 56789",
-  email: "praxis@ergotherapie-lenz.example",
+  email: "praxis@ergotherapie-mustermann.example",
   hours: [
     { days: "Montag bis Donnerstag", time: "8 bis 18 Uhr" },
     { days: "Freitag", time: "8 bis 14 Uhr" },
@@ -28,8 +29,21 @@ export const practice = {
   base: "/beispielpraxis",
 }
 
+/**
+ * Photos from Unsplash and Pexels (free licences), stored in /public/beispielpraxis.
+ * They show models, not real therapists or patients of this invented practice.
+ */
+export const photos = {
+  hero: { src: "/beispielpraxis/lena-high-five.webp", width: 1296, height: 864, alt: "Eine Therapeutin gibt einem Jungen auf der Behandlungsliege ein High five. Beide lachen." },
+  portrait: { src: "/beispielpraxis/lena-portrait.webp", width: 320, height: 320, alt: "Lena Mustermann, Ergotherapeutin und Inhaberin der Praxis" },
+  kinder: { src: "/beispielpraxis/kinder-bausteine.webp", width: 1295, height: 864, alt: "Zwei Mädchen bauen auf dem Boden mit bunten Holzbögen." },
+  erwachsene: { src: "/beispielpraxis/handtherapie.webp", width: 1131, height: 864, alt: "Eine Therapeutin bewegt vorsichtig die Hand eines Patienten." },
+  aeltere: { src: "/beispielpraxis/senior-malen.webp", width: 566, height: 864, alt: "Ein älterer Mann bemalt mit einem Pinsel eine Holzkiste, eine Therapeutin hilft ihm." },
+  knete: { src: "/beispielpraxis/knete.webp", width: 1132, height: 864, alt: "Eine Kinderhand drückt einen Finger in rote Knete." },
+}
+
 export const team = [
-  { name: "Anna Lenz", role: "Ergotherapeutin, Inhaberin", focus: "Kinder und Jugendliche" },
+  { name: "Lena Mustermann", role: "Ergotherapeutin, Inhaberin", focus: "Kinder und Jugendliche" },
   { name: "Jana Brück", role: "Ergotherapeutin", focus: "Neurologie, zum Beispiel nach einem Schlaganfall" },
   { name: "Miriam Hoff", role: "Ergotherapeutin", focus: "Hausbesuche und ältere Menschen" },
   { name: "Sabine Kraft", role: "Empfang", focus: "Termine, Verordnungen und Fragen" },

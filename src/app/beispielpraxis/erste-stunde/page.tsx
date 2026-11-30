@@ -1,8 +1,9 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import { CheckIcon } from "lucide-react"
 
 import { TextLink, Wrap } from "../_components/ui"
-import { practice } from "../_data"
+import { photos, practice } from "../_data"
 
 export const metadata: Metadata = { title: "Ihre erste Stunde" }
 
@@ -32,6 +33,16 @@ export default function DemoErsteStunde() {
               Sie müssen nichts wissen und nichts können. Wir erklären Ihnen alles vor Ort. Die erste Stunde dauert
               etwa 45 Minuten.
             </p>
+            <div className="mt-8 overflow-hidden rounded-[2rem]">
+              <Image
+                src={photos.knete.src}
+                alt={photos.knete.alt}
+                width={photos.knete.width}
+                height={photos.knete.height}
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="h-auto w-full"
+              />
+            </div>
           </div>
           <div className="rounded-2xl border bg-card p-6 sm:p-8">
             <h2 className="text-2xl font-semibold">Das bringen Sie mit</h2>

@@ -47,7 +47,7 @@ export function Locked({ pkg, title, text, className }: { pkg: DemoPackage; titl
 /** Note for interactions that would do something real on a real site. */
 export function DemoNote({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <p data-no-read className={cn("rounded-lg bg-neutral-900 px-4 py-3 text-sm text-white", className)}>
+    <p data-no-read className={cn("rounded-lg bg-neutral-900 px-4 py-3 text-sm text-white [&_a]:text-[var(--demo-sun)]", className)}>
       <span className="font-semibold">Beispielseite: </span>
       {children}
     </p>

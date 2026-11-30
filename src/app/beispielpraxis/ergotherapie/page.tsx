@@ -1,24 +1,29 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 
 import { TextLink, Wrap } from "../_components/ui"
-import { practice } from "../_data"
+import { photos, practice } from "../_data"
 
 export const metadata: Metadata = { title: "Ergotherapie bei uns" }
 
 const offers = [
   {
+    photo: photos.kinder,
     title: "Für Kinder",
     text: "Wir spielen, bauen, malen und bewegen uns. Dabei üben Kinder Konzentration, Geschicklichkeit und das Schreiben. Eltern bekommen Tipps für zu Hause.",
   },
   {
+    photo: photos.aeltere,
     title: "Nach einem Schlaganfall",
     text: "Wir üben Dinge aus Ihrem Alltag: anziehen, essen, schreiben, einkaufen. Schritt für Schritt und in Ihrem Tempo.",
   },
   {
+    photo: photos.erwachsene,
     title: "Für die Hand",
     text: "Nach einer Verletzung oder Operation an der Hand üben wir Greifen, Halten und Bewegen.",
   },
   {
+    photo: null,
     title: "Hausbesuche",
     text: "Wenn Sie nicht in die Praxis kommen können, kommen wir zu Ihnen. Dafür muss „Hausbesuch“ auf Ihrer Verordnung stehen.",
   },
@@ -56,9 +61,23 @@ export default function DemoErgotherapie() {
           </p>
           <ul className="mt-10 grid gap-5 md:grid-cols-2">
             {offers.map((o) => (
-              <li key={o.title} className="rounded-xl border bg-card p-6">
-                <h2 className="text-2xl font-semibold">{o.title}</h2>
-                <p className="mt-3 text-lg leading-relaxed">{o.text}</p>
+              <li key={o.title} className="overflow-hidden rounded-3xl border bg-card">
+                {o.photo && (
+                  <div className="aspect-[16/9] overflow-hidden">
+                    <Image
+                      src={o.photo.src}
+                      alt={o.photo.alt}
+                      width={o.photo.width}
+                      height={o.photo.height}
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                )}
+                <div className="p-6">
+                  <h2 className="text-2xl font-semibold">{o.title}</h2>
+                  <p className="mt-3 text-lg leading-relaxed">{o.text}</p>
+                </div>
               </li>
             ))}
           </ul>
