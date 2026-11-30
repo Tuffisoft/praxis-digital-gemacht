@@ -3,6 +3,7 @@ import { InfoIcon } from "lucide-react"
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { CtaSection, PageHeader, Prose, Section } from "@/components/site/blocks"
+import { PatientsOverview } from "@/components/site/patients"
 import { FaqList } from "@/components/site/faq-list"
 import { faqsByTopic } from "@/content/faq"
 
@@ -46,24 +47,24 @@ export default function BarrierefreiheitPage() {
           </ul>
           <h2>Schriftgrößen im Beispiel</h2>
           <p>
-            Die Grundschrift dieser Website ist 16 Pixel. Hier sehen Sie, wie verschiedene Größen im Text wirken. Die
+            Die Grundschrift dieser Website ist 18 Pixel. Hier sehen Sie, wie verschiedene Größen im Text wirken. Die
             Browser-Zoomfunktion vergrößert alle Größen.
           </p>
           <div className="my-8 grid gap-x-8 gap-y-5 sm:grid-cols-2">
             <div>
-              <div className="text-sm font-medium text-muted-foreground">14 px · Hinweis</div>
+              <div className="text-sm font-medium text-muted-foreground">16 px · Hinweis</div>
               <div className="mt-1 text-sm leading-relaxed">Sprechzeiten und kurze Zusatzinfos.</div>
             </div>
             <div>
-              <div className="text-sm font-medium text-muted-foreground">16 px · Fließtext</div>
+              <div className="text-sm font-medium text-muted-foreground">18 px · Fließtext</div>
               <div className="mt-1 text-base leading-relaxed">Wir gestalten Ihre Website passend zu Ihrer Praxis.</div>
             </div>
             <div>
-              <div className="text-sm font-medium text-muted-foreground">18 px · Hervorhebung</div>
+              <div className="text-sm font-medium text-muted-foreground">20 px · Hervorhebung</div>
               <div className="mt-1 text-lg leading-relaxed">Gut lesbar auf jedem Gerät.</div>
             </div>
             <div>
-              <div className="text-sm font-medium text-muted-foreground">24 px · Zwischenüberschrift</div>
+              <div className="text-sm font-medium text-muted-foreground">27 px · Zwischenüberschrift</div>
               <div className="mt-1 font-heading text-2xl font-semibold">Ihre Praxis im Mittelpunkt</div>
             </div>
           </div>
@@ -93,7 +94,11 @@ export default function BarrierefreiheitPage() {
         </Alert>
       </Section>
 
-      <Section className="pt-0">
+      <Section aria-labelledby="patienten" className="bg-muted/40">
+        <PatientsOverview title="Für wen wir das machen" />
+      </Section>
+
+      <Section>
         <h2 className="mb-6 font-heading text-2xl font-semibold sm:text-3xl">Häufige Fragen</h2>
         <FaqList items={faqsByTopic("barrierefreiheit")} />
       </Section>

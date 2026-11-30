@@ -3,9 +3,11 @@ import { CheckIcon } from "lucide-react"
 
 import { CtaSection, PageHeader, PrimaryLink, Section, SectionTitle } from "@/components/site/blocks"
 import { FaqList } from "@/components/site/faq-list"
+import { PatientStory } from "@/components/site/patients"
 import { PersonaStory } from "@/components/site/persona"
 import { PackagesTeaser } from "@/components/site/packages-teaser"
 import { faqsById } from "@/content/faq"
+import { getPatient } from "@/content/patients"
 import { getPersona } from "@/content/personas"
 import { getProfession, type Profession } from "@/content/professions"
 
@@ -37,7 +39,11 @@ export function ProfessionPage({ slug }: { slug: Profession["slug"] }) {
         <PersonaStory persona={getPersona(slug)} />
       </Section>
 
-      <Section aria-labelledby="needs" className="bg-muted/40">
+      <Section aria-labelledby="patient-titel" className="bg-muted/40">
+        <PatientStory patient={getPatient(slug)} />
+      </Section>
+
+      <Section aria-labelledby="needs">
         <SectionTitle id="needs">{p.needsTitle}</SectionTitle>
         <ul className="mt-10 grid gap-5 md:grid-cols-3">
           {p.needs.map((need) => (
@@ -52,7 +58,7 @@ export function ProfessionPage({ slug }: { slug: Profession["slug"] }) {
         </ul>
       </Section>
 
-      <Section aria-labelledby="pakete-kurz">
+      <Section aria-labelledby="pakete-kurz" className="bg-muted/40">
         <PackagesTeaser />
       </Section>
 
