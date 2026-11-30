@@ -13,6 +13,7 @@ import {
   SectionTitle,
 } from "@/components/site/blocks";
 import { FaqList } from "@/components/site/faq-list";
+import { MeetFi } from "@/components/site/meet-fi";
 import { Services, Steps } from "@/components/site/services";
 import { faqsById } from "@/content/faq";
 import { PersonaCard } from "@/components/site/persona";
@@ -61,8 +62,8 @@ export default function HomePage() {
               <SecondaryLink href="#leistungen">Was wir machen</SecondaryLink>
             </div>
             <p className="mt-4 max-w-xl text-sm text-muted-foreground">
-              Schreiben Sie kurz, worum es geht. Wir melden uns bei Ihnen und
-              hören erst einmal zu.
+              Schreiben Sie kurz, worum es geht. Wir melden uns{" "}
+              {site.replyTime} und hören erst einmal zu.
             </p>
             <p className="mt-6 text-sm text-muted-foreground">
               Ein Angebot von Studio Fi aus Lage.
@@ -148,6 +149,10 @@ export default function HomePage() {
         <div className="mt-10">
           <Steps />
         </div>
+      </Section>
+
+      <Section aria-labelledby="wer-wir-sind" className="bg-muted/40">
+        <MeetFi />
       </Section>
 
       <Section aria-labelledby="fragen">

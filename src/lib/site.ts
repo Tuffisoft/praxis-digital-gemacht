@@ -6,6 +6,11 @@ export const site = {
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://praxis-digital-gemacht.de"
   ).replace(/\/$/, ""),
   tagline: "Ihre Praxis, digital gemacht.",
+  email: "fi@studio-fi.com",
+  phone: "+49 157 51053590",
+  phoneHref: "tel:+4915751053590",
+  whatsappHref: "https://wa.me/4915751053590",
+  replyTime: "innerhalb von 24 Stunden",
   description:
     "Websites für Heilmittelpraxen: gut lesbar, mit Vorlesefunktion und Terminanfrage. Dazu richten wir ein, was in Ihrer Praxis sonst digital anfällt. Ein Angebot von Studio Fi aus Lage.",
 } as const;

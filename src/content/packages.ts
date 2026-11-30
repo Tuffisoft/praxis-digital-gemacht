@@ -25,7 +25,7 @@ export const packages: Package[] = [
     id: "schaufenster",
     name: "Schaufenster",
     forWhom: "Für Praxen, die vor allem eine gute Website brauchen.",
-    summary: "Ihre Website, gut lesbar und rundum betreut. Mit Terminanfrage und einem kleinen Bereich, in dem Sie selbst Änderungen machen.",
+    summary: "Ihre Website, gut lesbar und rundum betreut. Mit Terminanfrage, eingerichtetem E-Rechnungs-Eingang und einem kleinen Bereich, in dem Sie selbst Änderungen machen.",
     price: 50,
     setup: 1290,
     available: true,
@@ -44,7 +44,7 @@ export const packages: Package[] = [
     id: "komplett",
     name: "Komplett",
     forWhom: "Für Praxen, die alles an einem Ort haben möchten.",
-    summary: "Alles aus dem Paket Praxis, dazu Ihr Praxisbüro mit E-Rechnungs-Eingang, eine Seite für Team und Stellen und eine Einführung für Ihr Team.",
+    summary: "Alles aus dem Paket Praxis, dazu eine Seite für Team und Stellen und eine Einführung für Ihr Team am Empfang.",
     price: 150,
     setup: 1290,
     available: true,
@@ -72,6 +72,7 @@ export const featureGroups: { title: string; features: Feature[] }[] = [
       { label: "Terminanfrage online", included: all },
       { label: "Eintrag bei Google Maps eingerichtet", included: all },
       { label: "Hosting, Updates und Sicherheit", included: all },
+      { label: "Eine kleine Änderung im Monat durch uns, zum Beispiel ein Text oder ein Bild", included: all },
     ],
   },
   {
@@ -87,7 +88,7 @@ export const featureGroups: { title: string; features: Feature[] }[] = [
   {
     title: "Ihr Praxisbüro",
     features: [
-      { label: "E-Rechnungs-Eingang eingerichtet und erklärt", included: onlyKomplett },
+      { label: "E-Rechnungs-Eingang eingerichtet und erklärt", included: all },
       { label: "Seite für Team und Stellen", included: onlyKomplett },
       { label: "Einführung für Ihr Team am Empfang", included: onlyKomplett },
     ],

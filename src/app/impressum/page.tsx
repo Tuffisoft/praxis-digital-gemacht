@@ -31,9 +31,9 @@ export default function ImpressumPage() {
 
           <h2>Kontakt</h2>
           <p>
-            Telefon: <Todo>Telefonnummer</Todo>
+            Telefon: <a href="tel:+4915751053590">+49 157 51053590</a>
             <br />
-            E-Mail: <Todo>E-Mail-Adresse</Todo>
+            E-Mail: <a href="mailto:fi@studio-fi.com">fi@studio-fi.com</a>
           </p>
 
           <h2>Umsatzsteuer</h2>
