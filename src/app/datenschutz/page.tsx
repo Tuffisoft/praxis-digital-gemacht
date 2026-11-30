@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 
 import { PageHeader, Prose, Section } from "@/components/site/blocks"
 import { Todo } from "@/components/site/todo"
@@ -60,6 +61,16 @@ export default function DatenschutzPage() {
             um den Alltag von Heilmittelpraxen besser zu verstehen. Name und Praxis fragen wir nicht ab. Eine
             E-Mail-Adresse ist freiwillig; wir nutzen sie nur, um Ihnen die Ergebnisse zu schicken, wenn Sie dem
             zustimmen (Art. 6 Abs. 1 lit. a DSGVO). <Todo>Speicherdauer der Antworten</Todo>
+          </p>
+
+          <h2>Verlosung</h2>
+          <p>
+            Nach der Umfrage können Sie freiwillig an unserer Verlosung teilnehmen. Dafür fragen wir Ihren Namen, den Namen
+            und Ort Ihrer Praxis und Ihre E-Mail-Adresse ab. Diese Angaben schicken wir getrennt von Ihren
+            Umfrage-Antworten per E-Mail an uns, ebenfalls über Resend. Wir nutzen sie nur, um die Verlosung durchzuführen
+            und den Gewinner zu benachrichtigen (Art. 6 Abs. 1 lit. b DSGVO). Nach der Auslosung löschen wir die Angaben
+            aller Teilnehmenden, die nicht gewonnen haben. Mehr dazu in den{" "}
+            <Link href="/umfrage/teilnahmebedingungen">Teilnahmebedingungen</Link>.
           </p>
 
           <h2>Blog und Ratgeber</h2>

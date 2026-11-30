@@ -1,7 +1,10 @@
 import type { Metadata } from "next"
-import { ClockIcon, HeartIcon, LayoutGridIcon } from "lucide-react"
+import Link from "next/link"
+import { ClockIcon, GiftIcon, HeartIcon, LayoutGridIcon } from "lucide-react"
 
 import { Container, PageHeader } from "@/components/site/blocks"
+import { campaign } from "@/content/campaign"
+
 import { Survey } from "./survey"
 
 export const metadata: Metadata = {
@@ -60,6 +63,25 @@ export default function UmfragePage() {
                 </li>
               ))}
             </ul>
+
+            {campaign.active && (
+              <div className="mt-10 rounded-2xl border border-primary/30 bg-primary/5 p-6">
+                <p className="flex items-center gap-2 font-semibold text-primary">
+                  <GiftIcon className="size-5" aria-hidden />
+                  Dezember-Aktion: {campaign.name}
+                </p>
+                <p className="mt-2 text-lg">
+                  Wer bis {campaign.endsLabel} mitmacht, kann danach an unserer Verlosung teilnehmen. Zu gewinnen:{" "}
+                  {campaign.prize.title} (Wert {campaign.prize.value}).
+                </p>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Die Verlosung ist freiwillig und getrennt von Ihren Antworten.{" "}
+                  <Link href="/umfrage/teilnahmebedingungen" className="underline underline-offset-4 hover:text-foreground">
+                    Teilnahmebedingungen
+                  </Link>
+                </p>
+              </div>
+            )}
           </div>
 
           <Survey />
