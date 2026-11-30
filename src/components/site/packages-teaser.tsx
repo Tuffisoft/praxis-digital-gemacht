@@ -33,8 +33,9 @@ export function PackagesTeaser({ id = "pakete-kurz", title = "Was das für Ihre 
       <p className="mt-4 text-sm text-muted-foreground">
         {terms.commitment} {terms.priceNote}
       </p>
-      <div className="mt-8">
+      <div className="mt-8 flex flex-wrap gap-3">
         <SecondaryLink href="/pakete">Alle Pakete vergleichen</SecondaryLink>
+        <SecondaryLink href="/beispielpraxis">Beispielpraxis ansehen</SecondaryLink>
       </div>
     </>
   )
