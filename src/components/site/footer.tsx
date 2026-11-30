@@ -35,7 +35,12 @@ export function Footer() {
         <nav aria-label="Weitere Seiten">
           <p className="font-medium">Wissen und Kontakt</p>
           <ul className="mt-3 space-y-2">
-            {[...mainNav, { href: "/kontakt", label: "Kontakt" }].map((item) => (
+            {[
+              ...mainNav,
+              { href: "/beispielpraxis", label: "Beispielpraxis" },
+              { href: "/umfrage", label: "Umfrage zum Praxisalltag" },
+              { href: "/kontakt", label: "Kontakt" },
+            ].map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
                   {item.label}
