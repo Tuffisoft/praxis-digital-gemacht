@@ -47,7 +47,7 @@ export function Services() {
 
 const steps = [
   { title: "Wir sprechen über Ihre Praxis.", text: "Sie erzählen, wie Ihr Alltag aussieht und was Sie brauchen." },
-  { title: "Wir richten alles ein.", text: "Website, Terminanfrage, E-Rechnungs-Empfang." },
+  { title: "Wir richten alles ein.", text: "Website, Terminanfrage, E-Rechnungs-Empfang. In der Regel in fünf Tagen." },
   { title: "Sie behandeln weiter.", text: "Bei Fragen erreichen Sie uns direkt." },
 ]
 

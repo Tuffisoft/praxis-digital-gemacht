@@ -60,7 +60,7 @@ const faqs: Faq[] = [
     topic: "allgemein",
     question: "Kann ich später in ein größeres Paket wechseln?",
     answer: [
-      "Ja. Sie können in ein größeres oder kleineres Paket wechseln, der Wechsel gilt innerhalb eines Monats. Ihre Website bleibt dieselbe, wir schalten Bereiche dazu oder ab.",
+      "Ja. Sie können in ein größeres oder kleineres Paket wechseln, der Wechsel gilt innerhalb eines Monats. Ihre Website bleibt dieselbe, wir schalten Bereiche dazu oder ab. Die Mindestlaufzeit beginnt dabei nicht neu.",
     ],
   },
   {
@@ -79,6 +79,12 @@ const faqs: Faq[] = [
     ],
   },
   {
+    id: "dauer",
+    topic: "allgemein",
+    question: "Wie lange dauert es, bis meine Website online ist?",
+    answer: ["In der Regel fünf Tage. Dafür brauchen wir Ihre Angaben und Fotos."],
+  },
+  {
     id: "monatlich",
     topic: "allgemein",
     question: "Was ist im Monatspreis enthalten?",
@@ -90,7 +96,9 @@ const faqs: Faq[] = [
     id: "bezahlen",
     topic: "allgemein",
     question: "Wie bezahle ich?",
-    answer: ["Sie bekommen jeden Monat eine Rechnung von Studio Fi. Auf Wunsch buchen wir den Betrag per Lastschrift ab."],
+    answer: [
+      "Die Einrichtung zahlen Sie erst, wenn Ihre Website online ist. Danach bekommen Sie jeden Monat eine Rechnung von Studio Fi. Auf Wunsch buchen wir den Betrag per Lastschrift ab.",
+    ],
   },
   {
     id: "kuendigen",
