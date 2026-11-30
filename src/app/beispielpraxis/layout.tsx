@@ -53,7 +53,7 @@ export default function DemoLayout({ children }: { children: React.ReactNode }) 
           </div>
           <div className="border-t">
             <p className="mx-auto max-w-6xl px-4 py-5 text-sm text-muted-foreground sm:px-6">
-              Diese Praxis ist erfunden. Die Website ist ein Beispiel von{" "}
+              Diese Praxis ist erfunden. Fotos: Unsplash und Pexels. Die Website ist ein Beispiel von{" "}
               <Link href="/" className="underline underline-offset-4">
                 Praxis digital gemacht
               </Link>

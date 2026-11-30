@@ -248,7 +248,7 @@ export function Office() {
     <section className="bg-muted/40 py-12 sm:py-16">
       <Wrap>
         <p className="text-sm font-medium tracking-wide text-primary uppercase">Praxisbüro</p>
-        <h1 className="mt-2 text-4xl font-semibold">Guten Morgen, Anna.</h1>
+        <h1 className="mt-2 text-4xl font-semibold">Guten Morgen, Lena.</h1>
         <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
           Das sieht nur Ihre Praxis. Alles an einem Ort, ohne Fachbegriffe. Alle Namen und Zahlen hier sind erfunden.
         </p>

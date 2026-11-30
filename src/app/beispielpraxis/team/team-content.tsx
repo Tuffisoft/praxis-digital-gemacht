@@ -1,13 +1,14 @@
 "use client"
 
 import { useState } from "react"
+import Image from "next/image"
 import { BriefcaseIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 
 import { OnlyIn } from "../_components/only-in"
 import { DemoNote, Locked, Wrap } from "../_components/ui"
-import { jobs, team } from "../_data"
+import { jobs, photos, practice, team } from "../_data"
 
 function initials(name: string) {
   return name
@@ -65,12 +66,25 @@ export function TeamContent() {
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {team.map((person) => (
               <li key={person.name} className="rounded-xl border bg-card p-6">
-                <span
-                  aria-hidden
-                  className="flex size-16 items-center justify-center rounded-full bg-accent font-serif text-xl font-semibold text-accent-foreground"
-                >
-                  {initials(person.name)}
-                </span>
+                {person.name === practice.owner ? (
+                  <span className="block size-16 overflow-hidden rounded-full">
+                    <Image
+                      src={photos.portrait.src}
+                      alt=""
+                      width={photos.portrait.width}
+                      height={photos.portrait.height}
+                      sizes="4rem"
+                      className="h-full w-full object-cover"
+                    />
+                  </span>
+                ) : (
+                  <span
+                    aria-hidden
+                    className="flex size-16 items-center justify-center rounded-full bg-accent font-serif text-xl font-semibold text-accent-foreground"
+                  >
+                    {initials(person.name)}
+                  </span>
+                )}
                 <h2 className="mt-4 text-xl font-semibold">{person.name}</h2>
                 <p className="text-muted-foreground">{person.role}</p>
                 <p className="mt-3">{person.focus}</p>
