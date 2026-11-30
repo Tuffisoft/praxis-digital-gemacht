@@ -31,7 +31,7 @@ export function Logo({ className, withName = false }: { className?: string; with
         className
       )}
     >
-      <LogoMark className={withName ? "h-12" : "h-14"} priority={!withName} />
+      <LogoMark className={withName ? "h-12" : "h-16 sm:h-18"} priority={!withName} />
       {withName && (
         <span className="flex flex-col">
           <span className="font-heading text-lg font-semibold tracking-tight">

@@ -6,6 +6,7 @@ import { FaqList } from "@/components/site/faq-list"
 import { PatientStory } from "@/components/site/patients"
 import { PersonaStory } from "@/components/site/persona"
 import { PackagesTeaser } from "@/components/site/packages-teaser"
+import { PersonaChatDialog } from "@/components/site/persona-chat-dialog"
 import { faqsById } from "@/content/faq"
 import { getPatient } from "@/content/patients"
 import { getPersona } from "@/content/personas"
@@ -30,8 +31,9 @@ export function ProfessionPage({ slug }: { slug: Profession["slug"] }) {
   return (
     <>
       <PageHeader eyebrow={`Für ${p.practice}`} title={`Eine Website für Ihre ${p.name}-Praxis.`} lead={p.lead}>
-        <div className="mt-8">
+        <div className="mt-8 flex flex-wrap gap-3">
           <PrimaryLink href="/kontakt">Erstgespräch anfragen</PrimaryLink>
+          <PersonaChatDialog persona={getPersona(slug)} />
         </div>
       </PageHeader>
 

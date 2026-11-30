@@ -9,6 +9,8 @@ export type Persona = {
   alt: string
   /** One line for cards: who they are. */
   tagline: string
+  chatProblem: string
+  chatAnswer: string
   story: string[]
   passion: string
   pains: string[]
@@ -29,6 +31,8 @@ export const personas: Persona[] = [
     image: "/team/anna.webp",
     alt: "Zeichnung von Anna, Ergotherapeutin, im Poloshirt mit Klemmbrett und Igelball in der Hand",
     tagline: "Führt eine kleine Praxis mit zwei Kolleginnen.",
+    chatProblem: "Während der Behandlung klingelt ständig das Telefon.",
+    chatAnswer: "Dann fragen Ihre Patienten den Termin online an. Sie antworten, wenn Sie Zeit haben.",
     story: [
       "Anna führt eine kleine Ergotherapie-Praxis mit zwei Kolleginnen. Zu ihr kommen Kinder mit ihren Eltern, Erwachsene nach einem Unfall und ältere Menschen, die im Alltag wieder sicherer werden möchten.",
       "Zwischen zwei Behandlungen bleiben ihr oft nur ein paar Minuten. Genau dann klingelt das Telefon.",
@@ -54,6 +58,8 @@ export const personas: Persona[] = [
     image: "/team/kalli.webp",
     alt: "Zeichnung von Kalli, Logopäde, mit Brille, Klemmbrett und einer Bildkarte in der Hand",
     tagline: "Arbeitet mit Kindern und Erwachsenen.",
+    chatProblem: "Eltern rufen an, weil sie nicht wissen, was sie zur ersten Stunde mitbringen sollen.",
+    chatAnswer: "Das steht dann klar auf Ihrer Website. In einfacher Sprache und zum Vorlesen.",
     story: [
       "Kalli ist Logopäde und hat seine Praxis vor einigen Jahren übernommen. Er arbeitet mit Kindern, die Laute üben, und mit Erwachsenen, denen das Sprechen schwerfällt.",
       "Viele seiner Patientinnen und Patienten telefonieren nicht gern. Manche können es gar nicht.",
@@ -79,6 +85,8 @@ export const personas: Persona[] = [
     image: "/team/hektor.webp",
     alt: "Zeichnung von Hektor, Physiotherapeut, im Poloshirt mit Tape am Gürtel und einem Theraband in der Hand",
     tagline: "Leitet eine Praxis mit sechs Mitarbeitenden.",
+    chatProblem: "Wenn jemand absagt, bleibt der Termin oft leer.",
+    chatAnswer: "Mit der Warteliste erfahren Wartende sofort, dass ein Platz frei ist.",
     story: [
       "Hektor leitet eine Physiotherapie-Praxis mit sechs Mitarbeitenden. Seine Tage sind eng getaktet, eine Behandlung folgt auf die nächste.",
       "Fast jede Patientin und jeder Patient kommt mit einer Verordnung über mehrere Termine.",
@@ -104,6 +112,8 @@ export const personas: Persona[] = [
     image: "/team/thea.webp",
     alt: "Zeichnung von Thea, Podologin, im hellen Kasack mit Namensschild und Klemmbrett",
     tagline: "Behandelt viele ältere Menschen.",
+    chatProblem: "Viele meiner Patienten sind älter und lesen nicht mehr gut.",
+    chatAnswer: "Ihre Website bekommt große Schrift, klare Kontraste und eine Vorlesefunktion.",
     story: [
       "Thea ist Podologin mit eigener Praxis. Viele ihrer Patientinnen und Patienten sind älter, einige haben Diabetes und kommen regelmäßig, Monat für Monat.",
       "Manche sehen schlecht, andere sind mit dem Internet nicht vertraut.",
