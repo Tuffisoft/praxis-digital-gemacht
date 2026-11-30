@@ -73,6 +73,14 @@ export default function DatenschutzPage() {
             <Link href="/umfrage/teilnahmebedingungen">Teilnahmebedingungen</Link>.
           </p>
 
+          <h2>E-Mails mit Tipps und Angeboten</h2>
+          <p>
+            In der Umfrage und bei der Verlosung können Sie freiwillig ankreuzen, dass wir Ihnen gelegentlich E-Mails mit
+            Tipps und Angeboten für Ihre Praxis schicken dürfen (Art. 6 Abs. 1 lit. a DSGVO). Dafür speichern wir Ihre
+            E-Mail-Adresse, bis Sie sich abmelden. Ein Satz an uns genügt, und jede dieser E-Mails enthält einen Hinweis,
+            wie Sie sich abmelden.
+          </p>
+
           <h2>Blog und Ratgeber</h2>
           <p>
             Beiträge, Bilder und Ratgeber liegen als Dateien auf unserem eigenen Server und werden über unsere eigene

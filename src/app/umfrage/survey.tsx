@@ -30,7 +30,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Spinner } from "@/components/ui/spinner"
 import { DrawForm } from "./draw-form"
 import { sendSurvey, type SurveyState } from "./actions"
-import { fachrichtungOptions, groesseOptions, sorgenOptions, zeitOptions } from "./questions"
+import { fachrichtungOptions, groesseOptions, otherOption, sorgenOptions, zeitOptions } from "./questions"
 
 const steps = ["zeit", "sorgen", "wunsch", "details"] as const
 const initialState: SurveyState = { status: "idle" }
@@ -52,7 +52,28 @@ function ChoiceCard({ value, id }: { value: string; id: string }) {
   )
 }
 
+/** Free text that appears when "Etwas anderes" is ticked. Not required. */
+function OtherText({ name, show }: { name: string; show: boolean }) {
+  if (!show) return null
+  return (
+    <Field className="mt-1">
+      <FieldLabel htmlFor={`${name}-text`} className="text-base font-medium">
+        Was ist es? Beschreiben Sie es kurz.
+      </FieldLabel>
+      <Input id={`${name}-text`} name={name} maxLength={500} autoFocus className="h-12 px-3 text-base md:text-base" />
+    </Field>
+  )
+}
+
 export function Survey() {
+  // Which questions have "Etwas anderes" ticked, so the text field shows.
+  const [other, setOther] = useState<Record<string, boolean>>({})
+  const trackOther = (event: React.ChangeEvent<HTMLDivElement>) => {
+    const target = event.target as unknown as HTMLInputElement
+    if (target.type === "checkbox" && target.value === otherOption) {
+      setOther((o) => ({ ...o, [target.name]: target.checked }))
+    }
+  }
   const [startedAt, setStartedAt] = useState<number | null>(null)
   const started = startedAt !== null
   const [current, setCurrent] = useState<string>(steps[0])
@@ -158,6 +179,7 @@ export function Survey() {
             Was kostet Sie neben der Behandlung am meisten Zeit oder Nerven?
           </QuestionnaireTitle>
           <QuestionnaireDescription className="text-base">Sie können mehrere Antworten wählen.</QuestionnaireDescription>
+          <div onChange={trackOther}>
           <QuestionnaireChoices className="gap-3">
             {zeitOptions.map((option) => (
               <QuestionnaireChoice key={option} value={option} className={choiceClass}>
@@ -165,12 +187,15 @@ export function Survey() {
               </QuestionnaireChoice>
             ))}
           </QuestionnaireChoices>
+          </div>
+          <OtherText name="zeitAndere" show={!!other.zeit} />
           <QuestionnaireError className="text-base">Bitte wählen Sie mindestens eine Antwort aus.</QuestionnaireError>
         </QuestionnaireItem>
 
         <QuestionnaireItem name="sorgen" multiple required>
           <QuestionnaireTitle className={titleClass}>Was macht Ihnen für Ihre Praxis gerade am meisten Sorgen?</QuestionnaireTitle>
           <QuestionnaireDescription className="text-base">Sie können mehrere Antworten wählen.</QuestionnaireDescription>
+          <div onChange={trackOther}>
           <QuestionnaireChoices className="gap-3">
             {sorgenOptions.map((option) => (
               <QuestionnaireChoice key={option} value={option} className={choiceClass}>
@@ -178,6 +203,8 @@ export function Survey() {
               </QuestionnaireChoice>
             ))}
           </QuestionnaireChoices>
+          </div>
+          <OtherText name="sorgenAndere" show={!!other.sorgen} />
           <QuestionnaireError className="text-base">Bitte wählen Sie mindestens eine Antwort aus.</QuestionnaireError>
         </QuestionnaireItem>
 
@@ -241,6 +268,14 @@ export function Survey() {
                   </Link>
                   .
                 </span>
+              </FieldLabel>
+            </Field>
+
+            <Field orientation="horizontal" className="items-start">
+              <Checkbox id="survey-newsletter" name="newsletter" value="ja" className="mt-1 size-5" />
+              <FieldLabel htmlFor="survey-newsletter" className="text-base leading-snug font-normal">
+                Studio Fi darf mir gelegentlich E-Mails mit Tipps und Angeboten für meine Praxis schicken. Ich kann mich
+                jederzeit abmelden.
               </FieldLabel>
             </Field>
           </FieldGroup>

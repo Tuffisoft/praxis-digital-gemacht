@@ -45,7 +45,7 @@ export function PageHeader({
   return (
     <div className="border-b bg-muted/40">
       <Container className="py-14 sm:py-20">
-        <div className="max-w-3xl">
+        <div className="max-w-xs hyphens-auto wrap-break-word sm:max-w-6xl">
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
           <h1 className="font-heading text-4xl font-semibold tracking-tight text-balance sm:text-5xl">{title}</h1>
           {lead && <p className="mt-5 text-lg text-muted-foreground sm:text-xl">{lead}</p>}
@@ -103,7 +103,7 @@ export function Prose({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       className={cn(
-        "max-w-3xl text-lg leading-relaxed",
+        "max-w-xs sm:max-w-6xl text-lg leading-relaxed hyphens-auto wrap-break-word",
         "[&_h2]:mt-12 [&_h2]:mb-4 [&_h2]:font-heading [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-tight sm:[&_h2]:text-3xl",
         "[&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-xl [&_h3]:font-semibold",
         "[&_p]:mb-5 [&_ul]:mb-5 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6 [&_ol]:mb-5 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-6",

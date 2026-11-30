@@ -84,7 +84,7 @@ export default function BarrierefreiheitPage() {
           </p>
         </Prose>
 
-        <Alert className="mt-10 max-w-3xl p-5 text-base">
+        <Alert className="mt-10 max-w-xs sm:max-w-6xl p-5 text-base">
           <InfoIcon aria-hidden />
           <AlertTitle className="text-base">Keine Rechtsberatung</AlertTitle>
           <AlertDescription className="text-base">

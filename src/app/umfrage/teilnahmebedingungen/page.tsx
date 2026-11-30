@@ -64,7 +64,8 @@ export default function TeilnahmebedingungenPage() {
           <h2>8. Was passiert mit meinen Daten?</h2>
           <p>
             Wir nutzen Ihre Angaben nur für diese Verlosung. Nach der Auslosung löschen wir die Angaben aller, die nicht
-            gewonnen haben. Mehr dazu in unserer <Link href="/datenschutz">Datenschutzerklärung</Link>.
+            gewonnen haben, außer Sie haben uns ausdrücklich E-Mails mit Tipps und Angeboten erlaubt. Die Teilnahme
+            an der Verlosung hängt davon nicht ab. Mehr dazu in unserer <Link href="/datenschutz">Datenschutzerklärung</Link>.
           </p>
 
           <h2>9. Sonstiges</h2>

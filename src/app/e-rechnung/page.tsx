@@ -91,7 +91,7 @@ export default function ERechnungPage() {
           <p>Und wir zeigen Ihnen in Ruhe, wie Sie eine E-Rechnung öffnen.</p>
         </Prose>
 
-        <Alert className="mt-10 max-w-3xl p-5 text-base">
+        <Alert className="mt-10 max-w-xs sm:max-w-6xl p-5 text-base">
           <InfoIcon aria-hidden />
           <AlertTitle className="text-base">Keine Steuerberatung</AlertTitle>
           <AlertDescription className="text-base">
