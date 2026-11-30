@@ -1,20 +1,22 @@
+import Image from "next/image"
 import Link from "next/link"
 
 import { cn } from "@/lib/utils"
 
 /**
- * The binary heart. Drawn as a CSS mask over the brand colour, so it follows
- * light and dark mode automatically and the large SVG is loaded once, as a file.
+ * The binary heart, shown as the SVG file itself so both colours stay:
+ * teal digits with a few red ones.
  */
-export function LogoMark({ className }: { className?: string }) {
+export function LogoMark({ className, priority = false }: { className?: string; priority?: boolean }) {
   return (
-    <span
-      aria-hidden
-      className={cn("block aspect-[940/795] bg-primary", className)}
-      style={{
-        mask: "url(/logo.svg) center / contain no-repeat",
-        WebkitMask: "url(/logo.svg) center / contain no-repeat",
-      }}
+    <Image
+      src="/logo.svg"
+      alt=""
+      width={940}
+      height={795}
+      unoptimized
+      priority={priority}
+      className={cn("block aspect-[940/795] w-auto", className)}
     />
   )
 }
@@ -29,7 +31,7 @@ export function Logo({ className, withName = false }: { className?: string; with
         className
       )}
     >
-      <LogoMark className={withName ? "h-12" : "h-14"} />
+      <LogoMark className={withName ? "h-12" : "h-14"} priority={!withName} />
       {withName && (
         <span className="flex flex-col">
           <span className="font-heading text-lg font-semibold tracking-tight">
