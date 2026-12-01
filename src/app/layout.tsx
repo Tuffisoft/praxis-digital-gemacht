@@ -27,6 +27,8 @@ export const metadata: Metadata = {
     siteName: site.name,
     url: site.url,
   },
+  // The share image is square, which fits the small card layout.
+  twitter: { card: "summary" },
 }
 
 export const viewport: Viewport = {
