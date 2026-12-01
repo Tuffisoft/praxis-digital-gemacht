@@ -71,7 +71,9 @@ export default function TeilnahmebedingungenPage() {
           <h2>9. Sonstiges</h2>
           <p>
             Die Verlosung steht in keiner Verbindung zu Facebook, Instagram oder Meta und wird von diesen weder
-            gesponsert noch unterstützt. Wir können die Verlosung aus wichtigem Grund vorzeitig beenden, zum Beispiel,
+            gesponsert noch unterstützt oder organisiert. Ansprechpartner für die Verlosung ist allein {site.parent}.
+            Mit Ihrer Teilnahme stellen Sie Meta, Facebook und Instagram von jeder Haftung im Zusammenhang mit der
+            Verlosung frei. Wir können die Verlosung aus wichtigem Grund vorzeitig beenden, zum Beispiel,
             wenn sie technisch nicht mehr ordnungsgemäß laufen kann.
           </p>
         </Prose>
