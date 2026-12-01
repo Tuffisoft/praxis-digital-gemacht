@@ -71,7 +71,7 @@ export default function UmfragePage() {
                   Winter-Aktion: {campaign.name}
                 </p>
                 <p className="mt-2 text-lg">
-                  Wer bis {campaign.endsLabel} mitmacht, kann danach an unserer Verlosung teilnehmen. Zu gewinnen:{" "}
+                  Wer bis {campaign.endsLabel} mitmacht, kann am Ende der Umfrage an unserer Verlosung teilnehmen. Zu gewinnen:{" "}
                   {campaign.prize.title} (Wert {campaign.prize.value}).
                 </p>
                 <p className="mt-2 text-sm text-muted-foreground">
