@@ -14,7 +14,7 @@ export function CampaignTeaser() {
       <div>
         <p className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
           <GiftIcon className="size-4" aria-hidden />
-          Dezember-Aktion bis {campaign.endsLabel}
+          Winter-Aktion bis {campaign.endsLabel}
         </p>
         <h2 id="aktion" className="mt-4 font-heading text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
           {campaign.name}
