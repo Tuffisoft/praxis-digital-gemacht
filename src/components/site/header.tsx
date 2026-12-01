@@ -31,6 +31,8 @@ export function Header() {
                     <li key={item.href}>
                       <NavigationMenuLink
                         render={<Link href={item.href} />}
+                        // The header stays on screen when the page changes, so close the menu ourselves.
+                        closeOnClick
                         className="flex flex-col items-start gap-0.5 p-3"
                       >
                         <span className="text-base font-medium">{item.label}</span>

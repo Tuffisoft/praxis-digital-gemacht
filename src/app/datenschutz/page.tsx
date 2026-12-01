@@ -40,10 +40,21 @@ export default function DatenschutzPage() {
             oder andere Schriftanbieter übertragen.
           </p>
 
-          <h2>Keine Cookies, kein Tracking</h2>
+          <h2>Keine Cookies, keine Werbung</h2>
           <p>
-            Wir setzen keine Analyse- oder Werbedienste ein. Die Einstellung „hell oder dunkel“ speichert Ihr Browser
-            nur lokal auf Ihrem Gerät.
+            Wir setzen keine Cookies und keine Werbedienste ein. Die Einstellung „hell oder dunkel“ speichert Ihr
+            Browser nur lokal auf Ihrem Gerät.
+          </p>
+
+          <h2>Besucherstatistik</h2>
+          <p>
+            Um zu sehen, welche Seiten gelesen werden, nutzen wir Vercel Web Analytics von Vercel Inc. (Anschrift siehe
+            „Hosting“). Dabei wird nichts auf Ihrem Gerät gespeichert. Erfasst werden die aufgerufene Seite, die Seite,
+            von der Sie kommen, Land und Region, Betriebssystem, Browser, Gerätetyp und die Uhrzeit. Damit ein Besuch
+            nicht doppelt gezählt wird, bildet Vercel aus Ihrer Anfrage einen Prüfwert (Hash), der nach 24 Stunden
+            verworfen wird. Wir sehen nur zusammengefasste Zahlen und können niemanden einzeln erkennen.
+            Rechtsgrundlage ist unser berechtigtes Interesse, unsere Website zu verbessern (Art. 6 Abs. 1 lit. f
+            DSGVO). Sie können dem jederzeit widersprechen, zum Beispiel per E-Mail an uns.
           </p>
 
           <h2>Vorlesefunktion</h2>
