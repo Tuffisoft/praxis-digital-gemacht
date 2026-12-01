@@ -1,10 +1,20 @@
+import { readFile } from "node:fs/promises"
+import { join } from "node:path"
 import { ImageResponse } from "next/og"
 
-export const alt = "Praxis digital gemacht – Websites für Heilmittelpraxen"
-export const size = { width: 1200, height: 630 }
+export const alt = "Logo von Praxis digital gemacht: ein Herz aus Nullen und Einsen"
+// Square, so messengers such as WhatsApp show the whole logo without cropping.
+export const size = { width: 1200, height: 1200 }
 export const contentType = "image/png"
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const svg = await readFile(join(process.cwd(), "public/logo.svg"))
+  const logo = `data:image/svg+xml;base64,${svg.toString("base64")}`
+
+  // The logo's viewBox is 940 × 795.
+  const width = 860
+  const height = Math.round((width * 795) / 940)
+
   return new ImageResponse(
     (
       <div
@@ -12,19 +22,13 @@ export default function OpengraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          padding: "72px",
+          alignItems: "center",
+          justifyContent: "center",
           background: "#fcfaf6",
-          color: "#2b2622",
         }}
       >
-        <div style={{ display: "flex", fontSize: 34, color: "#2f6762" }}>Für Ergotherapie, Logopädie, Physiotherapie und Podologie</div>
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", fontSize: 92, fontWeight: 700, lineHeight: 1.05 }}>Ihre Praxis,</div>
-          <div style={{ display: "flex", fontSize: 92, fontWeight: 700, lineHeight: 1.05, color: "#2f6762" }}>digital gemacht.</div>
-        </div>
-        <div style={{ display: "flex", fontSize: 30, color: "#6b625a" }}>Ein Angebot von Studio Fi aus Lage</div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={logo} width={width} height={height} alt="" />
       </div>
     ),
     size

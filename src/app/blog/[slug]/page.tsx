@@ -28,7 +28,8 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
       title: post.title,
       description: post.description,
       publishedTime: post.date,
-      ...(post.image ? { images: [{ url: post.image }] } : {}),
+      // Without its own image a post shares the logo, like the rest of the site.
+      images: [{ url: post.image ?? "/opengraph-image" }],
     },
   }
 }
