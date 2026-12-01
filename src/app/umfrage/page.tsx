@@ -68,7 +68,7 @@ export default function UmfragePage() {
               <div className="mt-10 rounded-2xl border border-primary/30 bg-primary/5 p-6">
                 <p className="flex items-center gap-2 font-semibold text-primary">
                   <GiftIcon className="size-5" aria-hidden />
-                  Dezember-Aktion: {campaign.name}
+                  Winter-Aktion: {campaign.name}
                 </p>
                 <p className="mt-2 text-lg">
                   Wer bis {campaign.endsLabel} mitmacht, kann danach an unserer Verlosung teilnehmen. Zu gewinnen:{" "}
