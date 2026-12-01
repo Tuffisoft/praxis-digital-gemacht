@@ -22,11 +22,12 @@ export function Footer() {
           <ContactLinks className="mt-4 text-muted-foreground" />
           <a
             href="https://scorebadge.com/site/praxis-digital-gemacht.de"
+            rel="noopener"
             className="mt-4 inline-block"
           >
             <Image
-              src="https://scorebadge.com/badge/praxis-digital-gemacht.de.svg"
-              alt="praxis-digital-gemacht.de website score on scorebadge"
+              src="/score-badge.svg"
+              alt="Website-Score von praxis-digital-gemacht.de bei scorebadge"
               width={148}
               height={22}
               unoptimized
