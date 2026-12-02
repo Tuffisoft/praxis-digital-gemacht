@@ -1,4 +1,10 @@
-// Shared by the survey form and the server action, so the options can't drift apart.
+// Shared by the survey form and server action, so options and question labels stay consistent.
+
+export const surveyQuestionTitles = {
+  zeit: "Was kostet Sie im Praxisalltag am meisten Zeit oder Nerven?",
+  sorgen: "Was bereitet Ihnen gerade die größten Sorgen?",
+  wunsch: "Welche Aufgabe würden Sie gern abgeben?",
+} as const
 
 export const zeitOptions = [
   "Das Telefon klingelt ständig",

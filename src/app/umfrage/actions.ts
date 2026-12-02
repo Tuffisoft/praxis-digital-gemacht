@@ -3,7 +3,7 @@
 import { Resend } from "resend"
 import { z } from "zod"
 
-import { fachrichtungOptions, groesseOptions, sorgenOptions, zeitOptions } from "./questions"
+import { fachrichtungOptions, groesseOptions, sorgenOptions, surveyQuestionTitles, zeitOptions } from "./questions"
 
 export type SurveyState = {
   status: "idle" | "success" | "error"
@@ -86,15 +86,15 @@ export async function sendSurvey(_prev: SurveyState, formData: FormData): Promis
     ...(d.email ? { replyTo: d.email } : {}),
     subject: `Umfrage: neue Antwort${d.fachrichtung ? ` (${d.fachrichtung})` : ""}`,
     text: [
-      "1. Was kostet neben der Behandlung am meisten Zeit oder Nerven?",
+      `1. ${surveyQuestionTitles.zeit}`,
       list(d.zeit),
       ...(d.zeitAndere ? [`  Etwas anderes: ${d.zeitAndere}`] : []),
       "",
-      "2. Was macht für die Praxis gerade am meisten Sorgen?",
+      `2. ${surveyQuestionTitles.sorgen}`,
       list(d.sorgen),
       ...(d.sorgenAndere ? [`  Etwas anderes: ${d.sorgenAndere}`] : []),
       "",
-      "3. Welche Aufgabe soll ihnen jemand abnehmen?",
+      `3. ${surveyQuestionTitles.wunsch}`,
       `  ${d.wunsch ?? "–"}`,
       "",
       `Fachrichtung: ${d.fachrichtung ?? "–"}`,

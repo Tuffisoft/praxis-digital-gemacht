@@ -1,10 +1,10 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 import { ClockIcon, GiftIcon, HeartIcon, LayoutGridIcon } from "lucide-react"
 
 import { Container, PageHeader } from "@/components/site/blocks"
 import { campaign } from "@/content/campaign"
 
+import { PrizeCard } from "./prize-card"
 import { Survey } from "./survey"
 
 export const metadata: Metadata = {
@@ -37,14 +37,26 @@ export default function UmfragePage() {
   return (
     <>
       <PageHeader
-        eyebrow="Kurze Umfrage"
         title="Was macht Ihren Praxisalltag schwer?"
-        lead="Wir sind Studio Fi aus Lage. Wir möchten Heilmittelpraxen den Alltag leichter machen. Dafür möchten wir zuerst von Ihnen hören, wo es hakt."
-      />
+        lead="Ihre Erfahrung zählt. Drei kurze Fragen, etwa eine Minute – auf Wunsch anonym."
+      >
+        {campaign.active && (
+          <p className="mt-3 flex max-w-xs items-start gap-2 text-sm font-semibold text-primary sm:max-w-none sm:text-base">
+            <GiftIcon className="mt-0.5 size-5 shrink-0" aria-hidden />
+            <span>
+              Mit etwas Glück gewinnen Sie eine Praxis-Website im Wert von {campaign.prize.value}.
+            </span>
+          </p>
+        )}
+      </PageHeader>
 
-      <Container className="py-14 sm:py-20">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-          <div>
+      <Container className="py-8 sm:py-12">
+        <div className="grid min-w-0 gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
+          <div className="self-start min-w-0">
+            <Survey />
+          </div>
+
+          <div className="min-w-0">
             <h2 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">Worum es uns geht</h2>
             <p className="mt-4 text-lg text-muted-foreground">
               Telefon, Termine, Papierkram: Vieles davon lässt sich heute einfacher lösen, Schritt für Schritt und in
@@ -65,26 +77,11 @@ export default function UmfragePage() {
             </ul>
 
             {campaign.active && (
-              <div className="mt-10 rounded-2xl border border-primary/30 bg-primary/5 p-6">
-                <p className="flex items-center gap-2 font-semibold text-primary">
-                  <GiftIcon className="size-5" aria-hidden />
-                  Dezember-Aktion: {campaign.name}
-                </p>
-                <p className="mt-2 text-lg">
-                  Wer bis {campaign.endsLabel} mitmacht, kann danach an unserer Verlosung teilnehmen. Zu gewinnen:{" "}
-                  {campaign.prize.title} (Wert {campaign.prize.value}).
-                </p>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  Die Verlosung ist freiwillig und getrennt von Ihren Antworten.{" "}
-                  <Link href="/umfrage/teilnahmebedingungen" className="underline underline-offset-4 hover:text-foreground">
-                    Teilnahmebedingungen
-                  </Link>
-                </p>
+              <div className="mt-10">
+                <PrizeCard />
               </div>
             )}
           </div>
-
-          <Survey />
         </div>
       </Container>
     </>

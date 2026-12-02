@@ -30,14 +30,16 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Spinner } from "@/components/ui/spinner"
 import { DrawForm } from "./draw-form"
 import { sendSurvey, type SurveyState } from "./actions"
-import { fachrichtungOptions, groesseOptions, otherOption, sorgenOptions, zeitOptions } from "./questions"
+import { fachrichtungOptions, groesseOptions, otherOption, sorgenOptions, surveyQuestionTitles, zeitOptions } from "./questions"
 
 const steps = ["zeit", "sorgen", "wunsch", "details"] as const
 const initialState: SurveyState = { status: "idle" }
 
 const titleClass = "font-heading text-2xl leading-snug font-semibold sm:text-3xl"
 const choiceClass = "min-h-14 items-center px-4 py-3 text-base sm:text-lg [&_[data-slot=questionnaire-choice-indicator]]:size-5"
-const navClass = "h-12 px-6 text-base sm:h-12"
+const navClass = "h-12 px-2 text-base sm:px-6"
+const primaryNavClass =
+  `${navClass} col-span-2 col-start-1 row-start-auto w-full justify-self-stretch sm:col-span-1 sm:col-start-3 sm:row-start-1 sm:w-auto sm:justify-self-end`
 
 function ChoiceCard({ value, id }: { value: string; id: string }) {
   return (
@@ -58,7 +60,7 @@ function OtherText({ name, show }: { name: string; show: boolean }) {
   return (
     <Field className="mt-1">
       <FieldLabel htmlFor={`${name}-text`} className="text-base font-medium">
-        Was ist es? Beschreiben Sie es kurz.
+        Was ist es?
       </FieldLabel>
       <Input id={`${name}-text`} name={name} maxLength={500} autoFocus className="h-12 px-3 text-base md:text-base" />
     </Field>
@@ -123,14 +125,13 @@ export function Survey() {
   if (!started) {
     return (
       <div className="rounded-2xl border bg-card p-6 sm:p-10">
-        <p className="text-lg">3 kurze Fragen und ein paar Angaben zu Ihrer Praxis. Das dauert etwa eine Minute.</p>
+        <p className="text-lg">Am Ende können Sie freiwillige Angaben zu Ihrer Praxis machen.</p>
         <ul className="mt-4 space-y-2 text-base text-muted-foreground">
-          <li>Sie antworten anonym, wenn Sie möchten.</li>
           <li>Es gibt keine falschen Antworten.</li>
           <li>Sie können jederzeit zurückgehen.</li>
         </ul>
-        <Button className="mt-8 h-12 px-6 text-base" onClick={() => setStartedAt(Date.now())}>
-          Umfrage starten
+        <Button className="mt-8 h-14 w-full px-6 text-base sm:w-auto" onClick={() => setStartedAt(Date.now())}>
+          Jetzt Umfrage starten
         </Button>
       </div>
     )
@@ -175,9 +176,7 @@ export function Survey() {
         </div>
 
         <QuestionnaireItem name="zeit" multiple required>
-          <QuestionnaireTitle className={titleClass}>
-            Was kostet Sie neben der Behandlung am meisten Zeit oder Nerven?
-          </QuestionnaireTitle>
+          <QuestionnaireTitle className={titleClass}>{surveyQuestionTitles.zeit}</QuestionnaireTitle>
           <QuestionnaireDescription className="text-base">Sie können mehrere Antworten wählen.</QuestionnaireDescription>
           <div onChange={trackOther}>
           <QuestionnaireChoices className="gap-3">
@@ -193,7 +192,7 @@ export function Survey() {
         </QuestionnaireItem>
 
         <QuestionnaireItem name="sorgen" multiple required>
-          <QuestionnaireTitle className={titleClass}>Was macht Ihnen für Ihre Praxis gerade am meisten Sorgen?</QuestionnaireTitle>
+          <QuestionnaireTitle className={titleClass}>{surveyQuestionTitles.sorgen}</QuestionnaireTitle>
           <QuestionnaireDescription className="text-base">Sie können mehrere Antworten wählen.</QuestionnaireDescription>
           <div onChange={trackOther}>
           <QuestionnaireChoices className="gap-3">
@@ -209,12 +208,8 @@ export function Survey() {
         </QuestionnaireItem>
 
         <QuestionnaireItem name="wunsch">
-          <QuestionnaireTitle className={titleClass}>
-            Wenn Ihnen jemand eine Aufgabe in Ihrer Praxis abnehmen könnte: Welche wäre das?
-          </QuestionnaireTitle>
-          <QuestionnaireDescription className="text-base">
-            Schreiben Sie so, wie Sie es einer Kollegin erzählen würden. Ein Satz reicht.
-          </QuestionnaireDescription>
+          <QuestionnaireTitle className={titleClass}>{surveyQuestionTitles.wunsch}</QuestionnaireTitle>
+          <QuestionnaireDescription className="text-base">Ein Satz reicht.</QuestionnaireDescription>
           <QuestionnaireInput
             aria-label="Ihre Antwort"
             render={<textarea rows={4} />}
@@ -224,7 +219,7 @@ export function Survey() {
         </QuestionnaireItem>
 
         <QuestionnaireItem name="details">
-          <QuestionnaireTitle className={titleClass}>Zum Schluss: ein paar Angaben zu Ihrer Praxis</QuestionnaireTitle>
+          <QuestionnaireTitle className={titleClass}>Kurz zu Ihrer Praxis</QuestionnaireTitle>
           <QuestionnaireDescription className="text-base">Alle Angaben sind freiwillig.</QuestionnaireDescription>
           {/* Every field on this step is optional; this marks the step as answered so it can be submitted. */}
           <QuestionnaireInput render={<input type="hidden" />} defaultValue="ja" />
@@ -240,7 +235,7 @@ export function Survey() {
             </fieldset>
 
             <fieldset className="space-y-3">
-              <legend className="mb-3 text-lg font-medium">Wie viele arbeiten in Ihrer Praxis?</legend>
+              <legend className="mb-3 text-lg font-medium">Wie groß ist Ihr Praxisteam?</legend>
               <RadioGroup name="groesse" className="gap-3 sm:grid-cols-3">
                 {groesseOptions.map((option, i) => (
                   <ChoiceCard key={option} value={option} id={`groesse-${i}`} />
@@ -281,11 +276,11 @@ export function Survey() {
           </FieldGroup>
         </QuestionnaireItem>
 
-        <QuestionnaireActions className="mt-2 border-t pt-6">
+        <QuestionnaireActions className="mt-2 grid-cols-2 border-t pt-6 sm:grid-cols-[minmax(0,1fr)_auto_auto]">
           <QuestionnairePrevious className={navClass}>Zurück</QuestionnairePrevious>
           <QuestionnaireSkip className={navClass}>Überspringen</QuestionnaireSkip>
-          <QuestionnaireNext className={navClass}>Weiter</QuestionnaireNext>
-          <QuestionnaireSubmit className={navClass} disabled={pending}>
+          <QuestionnaireNext className={primaryNavClass}>Weiter</QuestionnaireNext>
+          <QuestionnaireSubmit className={primaryNavClass} disabled={pending}>
             {pending && <Spinner aria-hidden />}
             {pending ? "Wird gesendet …" : "Antworten senden"}
           </QuestionnaireSubmit>
