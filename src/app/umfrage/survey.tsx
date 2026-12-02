@@ -135,7 +135,7 @@ export function Survey() {
   if (!started) {
     return (
       <div className="rounded-2xl border bg-card p-6 sm:p-10">
-        <p className="text-lg">Am Ende können Sie freiwillige Angaben zu Ihrer Praxis machen.</p>
+        <p className="text-lg">Mitmachen und eine neue Website für Ihre Praxis gewinnen.</p>
         <ul className="mt-4 space-y-2 text-base text-muted-foreground">
           <li>Es gibt keine falschen Antworten.</li>
           <li>Sie können jederzeit zurückgehen.</li>
