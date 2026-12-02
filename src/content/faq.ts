@@ -119,7 +119,7 @@ export const faqs: Faq[] = [
     topic: "barrierefreiheit",
     question: "Wie gehen Sie mit Daten um?",
     answer: [
-      "So sparsam wie möglich. Auf dieser Website liegen die Schriften auf unserem eigenen Server, und es gibt kein Tracking. Deshalb brauchen wir auch keinen Cookie-Hinweis. Welche Dienste wir für Ihre Website einsetzen, besprechen wir mit Ihnen.",
+      "So sparsam wie möglich. Auf dieser Website liegen die Schriften auf unserem eigenen Server, wir setzen keine Cookies und zählen Besuche nur anonym, ohne Sie wiederzuerkennen. Deshalb brauchen wir auch keinen Cookie-Hinweis. Welche Dienste wir für Ihre Website einsetzen, besprechen wir mit Ihnen.",
     ],
   },
 ];

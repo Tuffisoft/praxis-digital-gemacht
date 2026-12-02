@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { HeartHandshakeIcon } from "lucide-react"
+import { GiftIcon, HeartHandshakeIcon } from "lucide-react"
 import { startTransition, useActionState, useEffect, useRef, useState } from "react"
 
 import { Alert, AlertTitle } from "@/components/ui/alert"
@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel, FieldTitle } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { campaignOpen } from "@/content/campaign"
+import { campaign, campaignOpen } from "@/content/campaign"
 import {
   Questionnaire,
   QuestionnaireActions,
@@ -28,18 +28,19 @@ import {
 } from "@/components/ui/questionnaire"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Spinner } from "@/components/ui/spinner"
-import { DrawForm } from "./draw-form"
 import { sendSurvey, type SurveyState } from "./actions"
 import { fachrichtungOptions, groesseOptions, otherOption, sorgenOptions, surveyQuestionTitles, zeitOptions } from "./questions"
 
 const steps = ["zeit", "sorgen", "wunsch", "details"] as const
 const initialState: SurveyState = { status: "idle" }
 
-const titleClass = "font-heading text-2xl leading-snug font-semibold sm:text-3xl"
+// The title is a <legend>, which the flex gap skips, so it needs its own margin.
+const titleClass = "mb-3 font-heading text-2xl leading-snug font-semibold sm:text-3xl"
 const choiceClass = "min-h-14 items-center px-4 py-3 text-base sm:text-lg [&_[data-slot=questionnaire-choice-indicator]]:size-5"
 const navClass = "h-12 px-2 text-base sm:px-6"
 const primaryNavClass =
   `${navClass} col-span-2 col-start-1 row-start-auto w-full justify-self-stretch sm:col-span-1 sm:col-start-3 sm:row-start-1 sm:w-auto sm:justify-self-end`
+const inputClass = "h-12 px-3 text-base md:text-base"
 
 function ChoiceCard({ value, id }: { value: string; id: string }) {
   return (
@@ -55,14 +56,14 @@ function ChoiceCard({ value, id }: { value: string; id: string }) {
 }
 
 /** Free text that appears when "Etwas anderes" is ticked. Not required. */
-function OtherText({ name, show }: { name: string; show: boolean }) {
+function OtherText({ name, show, label = "Was ist es?" }: { name: string; show: boolean; label?: string }) {
   if (!show) return null
   return (
     <Field className="mt-1">
       <FieldLabel htmlFor={`${name}-text`} className="text-base font-medium">
-        Was ist es?
+        {label}
       </FieldLabel>
-      <Input id={`${name}-text`} name={name} maxLength={500} autoFocus className="h-12 px-3 text-base md:text-base" />
+      <Input id={`${name}-text`} name={name} maxLength={500} autoFocus className={inputClass} />
     </Field>
   )
 }
@@ -76,6 +77,10 @@ export function Survey() {
       setOther((o) => ({ ...o, [target.name]: target.checked }))
     }
   }
+  const [fachrichtung, setFachrichtung] = useState<string>("")
+  const [draw, setDraw] = useState(false)
+  // Checked when the survey starts, not at build time, so the draw closes on the right day.
+  const [drawOpen, setDrawOpen] = useState(false)
   const [startedAt, setStartedAt] = useState<number | null>(null)
   const started = startedAt !== null
   const [current, setCurrent] = useState<string>(steps[0])
@@ -98,26 +103,31 @@ export function Survey() {
 
   if (state.status === "success") {
     return (
-      <div ref={area} tabIndex={-1} className="rounded-2xl border bg-card p-6 outline-none sm:p-10">
+      <div ref={area} tabIndex={-1} className="scroll-mt-32 rounded-2xl border bg-card p-6 outline-none sm:scroll-mt-36 sm:p-10">
         <HeartHandshakeIcon className="size-10 text-primary" aria-hidden />
         <h2 className="mt-4 font-heading text-3xl font-semibold tracking-tight">Vielen Dank, dass Sie mitgemacht haben.</h2>
         <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
           Ihre Antworten helfen uns sehr. Wir lesen jede einzelne und schauen, wie wir Praxen wie Ihrer den Alltag leichter
-          machen können. Wenn Sie Ihre E-Mail-Adresse angegeben haben, melden wir uns mit den Ergebnissen bei Ihnen.
+          machen können.
         </p>
-        {campaignOpen() ? (
-          <div className="mt-8">
-            <DrawForm />
+        {state.draw && (
+          <div className="mt-6 rounded-xl border border-primary/30 bg-primary/5 p-5">
+            <p className="flex items-center gap-3 text-xl font-semibold">
+              <GiftIcon className="size-6 shrink-0 text-primary" aria-hidden />
+              Sie sind bei der Verlosung dabei. Viel Glück.
+            </p>
+            <p className="mt-2 text-lg text-muted-foreground">
+              Wir losen am {campaign.drawLabel} aus und melden uns per E-Mail, wenn Sie gewonnen haben.
+            </p>
           </div>
-        ) : (
-          <p className="mt-6 text-lg">
-            Bis dahin finden Sie Antworten auf häufige Fragen{" "}
-            <Link href="/faq" className="font-medium text-primary underline underline-offset-4">
-              hier
-            </Link>
-            .
-          </p>
         )}
+        <p className="mt-6 text-lg">
+          Möchten Sie sehen, wie eine Praxis-Website von uns aussieht? Probieren Sie unsere{" "}
+          <Link href="/beispielpraxis" className="font-medium text-primary underline underline-offset-4">
+            Beispielpraxis
+          </Link>{" "}
+          aus.
+        </p>
       </div>
     )
   }
@@ -130,7 +140,13 @@ export function Survey() {
           <li>Es gibt keine falschen Antworten.</li>
           <li>Sie können jederzeit zurückgehen.</li>
         </ul>
-        <Button className="mt-8 h-14 w-full px-6 text-base sm:w-auto" onClick={() => setStartedAt(Date.now())}>
+        <Button
+          className="mt-8 h-14 w-full px-6 text-base sm:w-auto"
+          onClick={() => {
+            setStartedAt(Date.now())
+            setDrawOpen(campaignOpen())
+          }}
+        >
           Jetzt Umfrage starten
         </Button>
       </div>
@@ -138,7 +154,7 @@ export function Survey() {
   }
 
   return (
-    <div ref={area} tabIndex={-1} className="rounded-2xl border bg-card p-6 outline-none sm:p-10" data-no-read>
+    <div ref={area} tabIndex={-1} className="scroll-mt-32 rounded-2xl border bg-card p-6 outline-none sm:scroll-mt-36 sm:p-10" data-no-read>
       {state.status === "error" && (
         <Alert variant="destructive" className="mb-6 p-4 text-base">
           <AlertTitle className="text-base">{state.message}</AlertTitle>
@@ -213,7 +229,7 @@ export function Survey() {
           <QuestionnaireInput
             aria-label="Ihre Antwort"
             render={<textarea rows={4} />}
-            className="min-h-32 px-3 py-2 text-base md:text-base"
+            className="h-36 min-h-36 resize-y px-3 py-3 text-base leading-relaxed sm:min-h-36 md:text-base"
             placeholder="Zum Beispiel: die ständigen Rückrufe wegen Terminen"
           />
         </QuestionnaireItem>
@@ -227,11 +243,16 @@ export function Survey() {
           <FieldGroup className="gap-8">
             <fieldset className="space-y-3">
               <legend className="mb-3 text-lg font-medium">Ihre Fachrichtung</legend>
-              <RadioGroup name="fachrichtung" className="gap-3 sm:grid-cols-2">
+              <RadioGroup
+                name="fachrichtung"
+                className="gap-3 sm:grid-cols-2"
+                onValueChange={(value) => setFachrichtung(String(value))}
+              >
                 {fachrichtungOptions.map((option, i) => (
                   <ChoiceCard key={option} value={option} id={`fachrichtung-${i}`} />
                 ))}
               </RadioGroup>
+              <OtherText name="fachrichtungAndere" show={fachrichtung === "Andere"} label="Welche Fachrichtung?" />
             </fieldset>
 
             <fieldset className="space-y-3">
@@ -245,19 +266,19 @@ export function Survey() {
 
             <Field>
               <FieldLabel htmlFor="survey-email" className="text-lg font-medium">
-                Möchten Sie die Ergebnisse erhalten?
+                Ihre E-Mail-Adresse
               </FieldLabel>
               <FieldDescription className="text-base">
-                Dann tragen Sie hier Ihre E-Mail-Adresse ein. Sonst lassen Sie das Feld einfach leer.
+                Nur nötig, wenn Sie unten etwas ankreuzen. Sonst lassen Sie das Feld einfach leer.
               </FieldDescription>
-              <Input id="survey-email" name="email" type="email" autoComplete="email" className="h-12 px-3 text-base md:text-base" />
+              <Input id="survey-email" name="email" type="email" autoComplete="email" className={inputClass} />
             </Field>
 
             <Field orientation="horizontal" className="items-start">
               <Checkbox id="survey-consent" name="einwilligung" value="ja" className="mt-1 size-5" />
               <FieldLabel htmlFor="survey-consent" className="text-base leading-snug font-normal">
                 <span>
-                  Sie dürfen mir die Ergebnisse an diese Adresse schicken. Mehr dazu im{" "}
+                  Schicken Sie mir die Ergebnisse der Umfrage. Mehr dazu im{" "}
                   <Link href="/datenschutz" className="text-primary underline underline-offset-4">
                     Hinweis zum Datenschutz
                   </Link>
@@ -266,11 +287,90 @@ export function Survey() {
               </FieldLabel>
             </Field>
 
+            {drawOpen && (
+              <div className="rounded-xl border bg-muted/30 p-5">
+                <Field orientation="horizontal" className="items-start">
+                  <Checkbox
+                    id="survey-draw"
+                    name="verlosung"
+                    value="ja"
+                    className="mt-1 size-5"
+                    checked={draw}
+                    onCheckedChange={(checked) => setDraw(checked === true)}
+                  />
+                  <FieldLabel htmlFor="survey-draw" className="text-base leading-snug font-normal">
+                    <span>
+                      <span className="flex items-center gap-2 font-medium">
+                        <GiftIcon className="size-4 text-primary" aria-hidden />
+                        Ich möchte an der Verlosung teilnehmen.
+                      </span>
+                      <span className="mt-1 block text-muted-foreground">
+                        Zu gewinnen: {campaign.prize.title} (Wert {campaign.prize.value}).
+                      </span>
+                    </span>
+                  </FieldLabel>
+                </Field>
+
+                {draw && (
+                  <div className="mt-5 space-y-5">
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <Field>
+                        <FieldLabel htmlFor="survey-name" className="text-base font-medium">
+                          Ihr Name
+                        </FieldLabel>
+                        <Input id="survey-name" name="name" autoComplete="name" maxLength={200} className={inputClass} />
+                      </Field>
+                      <Field>
+                        <FieldLabel htmlFor="survey-praxis" className="text-base font-medium">
+                          Praxis und Ort
+                        </FieldLabel>
+                        <Input
+                          id="survey-praxis"
+                          name="praxis"
+                          autoComplete="organization"
+                          maxLength={200}
+                          placeholder="Zum Beispiel: Ergotherapie Muster, Lage"
+                          className={inputClass}
+                        />
+                      </Field>
+                    </div>
+                    <Field orientation="horizontal" className="items-start">
+                      <Checkbox id="survey-terms" name="bedingungen" value="ja" className="mt-1 size-5" />
+                      <FieldLabel htmlFor="survey-terms" className="text-base leading-snug font-normal">
+                        <span>
+                          Ich habe die{" "}
+                          <Link
+                            href="/umfrage/teilnahmebedingungen"
+                            target="_blank"
+                            className="text-primary underline underline-offset-4"
+                          >
+                            Teilnahmebedingungen
+                          </Link>{" "}
+                          gelesen. Name, Praxis und E-Mail-Adresse werden getrennt von meinen Antworten nur für die
+                          Verlosung genutzt und danach gelöscht.
+                        </span>
+                      </FieldLabel>
+                    </Field>
+                  </div>
+                )}
+              </div>
+            )}
+
             <Field orientation="horizontal" className="items-start">
               <Checkbox id="survey-newsletter" name="newsletter" value="ja" className="mt-1 size-5" />
               <FieldLabel htmlFor="survey-newsletter" className="text-base leading-snug font-normal">
-                Studio Fi darf mir gelegentlich E-Mails mit Tipps und Angeboten für meine Praxis schicken. Ich kann mich
-                jederzeit abmelden.
+                <span>
+                  <a
+                    href="https://studio-fi.com"
+                    target="_blank"
+                    rel="noopener"
+                    className="text-primary underline underline-offset-4"
+                  >
+                    Studio Fi
+                  </a>{" "}
+                  darf mir gelegentlich E-Mails mit Tipps und Angeboten für meine Praxis schicken. Ich kann mich jederzeit
+                  abmelden.
+                </span>
               </FieldLabel>
             </Field>
           </FieldGroup>

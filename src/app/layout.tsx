@@ -7,6 +7,7 @@ import { Providers } from "@/components/site/providers"
 import { SiteChrome } from "@/components/site/site-chrome"
 import { site } from "@/lib/site"
 import "./globals.css"
+import { Analytics } from "@vercel/analytics/next"
 
 // next/font downloads the fonts at build time and serves them from our own domain:
 // no requests to Google from the visitor's browser.
@@ -27,6 +28,8 @@ export const metadata: Metadata = {
     siteName: site.name,
     url: site.url,
   },
+  // The share image is square, which fits the small card layout.
+  twitter: { card: "summary" },
 }
 
 export const viewport: Viewport = {
@@ -53,6 +56,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <SiteChrome>
             <Footer />
           </SiteChrome>
+          <Analytics />
         </Providers>
       </body>
     </html>

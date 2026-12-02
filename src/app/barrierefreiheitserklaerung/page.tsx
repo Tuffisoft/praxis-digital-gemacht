@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { PageHeader, Prose, Section } from "@/components/site/blocks"
-import { Todo } from "@/components/site/todo"
 
 export const metadata: Metadata = {
   title: "Erklärung zur Barrierefreiheit",
@@ -30,17 +29,20 @@ export default function BarrierefreiheitserklaerungPage() {
 
           <h2>Was noch nicht perfekt ist</h2>
           <p>
-            <Todo>Ergebnis einer Prüfung, zum Beispiel mit einem Screenreader-Test, und bekannte Einschränkungen</Todo>
+            Im Dezember 2026 haben wir die wichtigsten Seiten selbst geprüft: automatisch mit dem Prüfwerkzeug axe nach
+            WCAG 2.1, Stufe AA, im hellen und im dunklen Modus, und von Hand mit der Tastatur. Dabei sind keine Fehler
+            mehr aufgefallen. Einen Test mit einem Screenreader haben wir noch nicht gemacht. Eine automatische Prüfung
+            findet nicht alle Hürden. Wenn Ihnen etwas auffällt, sagen Sie es uns bitte.
           </p>
 
           <h2>Etwas funktioniert nicht?</h2>
           <p>
-            Schreiben Sie uns über das <Link href="/kontakt">Kontaktformular</Link> oder an <Todo>E-Mail-Adresse</Todo>.
+            Schreiben Sie uns über das <Link href="/kontakt">Kontaktformular</Link> oder an <a href="mailto:fi@studio-fi.com">fi@studio-fi.com</a>.
             Wir kümmern uns darum.
           </p>
 
           <p className="text-base text-muted-foreground">
-            Stand: <Todo>Datum</Todo>
+            Stand: Dezember 2026
           </p>
         </Prose>
       </Section>

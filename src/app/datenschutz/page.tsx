@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { PageHeader, Prose, Section } from "@/components/site/blocks"
-import { Todo } from "@/components/site/todo"
 
 export const metadata: Metadata = {
   title: "Datenschutz",
@@ -10,7 +9,6 @@ export const metadata: Metadata = {
   robots: { index: false },
 }
 
-// DRAFT. Have this reviewed legally before going live and fill every <Todo>.
 export default function DatenschutzPage() {
   return (
     <>
@@ -30,7 +28,10 @@ export default function DatenschutzPage() {
             Diese Website wird bei Vercel Inc. gehostet und über ein Rechenzentrum in Frankfurt am Main ausgeliefert.
             Beim Aufruf verarbeitet der Server technisch notwendige Daten wie Ihre IP-Adresse, Datum und Uhrzeit und
             die aufgerufene Seite. Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren und stabilen
-            Betrieb (Art. 6 Abs. 1 lit. f DSGVO). <Todo>Hinweis auf Auftragsverarbeitungsvertrag und Datenübermittlung in die USA</Todo>
+            Betrieb (Art. 6 Abs. 1 lit. f DSGVO). Anbieter ist die Vercel Inc., 440 N Barranca Ave #4133, Covina, CA
+            91723, USA. Mit Vercel besteht ein Vertrag zur Auftragsverarbeitung. Eine Übermittlung von Daten in die USA
+            ist möglich. Vercel ist nach dem EU-US Data Privacy Framework zertifiziert, für das die EU-Kommission ein
+            angemessenes Datenschutzniveau festgestellt hat (Art. 45 DSGVO).
           </p>
 
           <h2>Schriften</h2>
@@ -39,10 +40,21 @@ export default function DatenschutzPage() {
             oder andere Schriftanbieter übertragen.
           </p>
 
-          <h2>Keine Cookies, kein Tracking</h2>
+          <h2>Keine Cookies, keine Werbung</h2>
           <p>
-            Wir setzen keine Analyse- oder Werbedienste ein. Die Einstellung „hell oder dunkel“ speichert Ihr Browser
-            nur lokal auf Ihrem Gerät.
+            Wir setzen keine Cookies und keine Werbedienste ein. Die Einstellung „hell oder dunkel“ speichert Ihr
+            Browser nur lokal auf Ihrem Gerät.
+          </p>
+
+          <h2>Besucherstatistik</h2>
+          <p>
+            Um zu sehen, welche Seiten gelesen werden, nutzen wir Vercel Web Analytics von Vercel Inc. (Anschrift siehe
+            „Hosting“). Dabei wird nichts auf Ihrem Gerät gespeichert. Erfasst werden die aufgerufene Seite, die Seite,
+            von der Sie kommen, Land und Region, Betriebssystem, Browser, Gerätetyp und die Uhrzeit. Damit ein Besuch
+            nicht doppelt gezählt wird, bildet Vercel aus Ihrer Anfrage einen Prüfwert (Hash), der nach 24 Stunden
+            verworfen wird. Wir sehen nur zusammengefasste Zahlen und können niemanden einzeln erkennen.
+            Rechtsgrundlage ist unser berechtigtes Interesse, unsere Website zu verbessern (Art. 6 Abs. 1 lit. f
+            DSGVO). Sie können dem jederzeit widersprechen, zum Beispiel per E-Mail an uns.
           </p>
 
           <h2>Vorlesefunktion</h2>
@@ -54,8 +66,11 @@ export default function DatenschutzPage() {
           <h2>Kontaktformular</h2>
           <p>
             Wenn Sie uns über das Formular schreiben, verarbeiten wir Ihre Angaben, um Ihre Anfrage zu beantworten
-            (Art. 6 Abs. 1 lit. b DSGVO). Für den Versand der E-Mails nutzen wir den Dienst Resend.{" "}
-            <Todo>Anbieterangaben Resend, Auftragsverarbeitungsvertrag, Serverstandort, Speicherdauer</Todo>
+            (Art. 6 Abs. 1 lit. b DSGVO). Für den Versand der E-Mails nutzen wir den Dienst Resend der Plus Five Five, Inc., San Francisco, USA. Mit
+            Resend besteht ein Vertrag zur Auftragsverarbeitung. Eine Übermittlung von Daten in die USA ist möglich.
+            Resend ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). Wir löschen Ihre Anfrage,
+            sobald sie erledigt ist, es sei denn, gesetzliche Aufbewahrungspflichten gelten, zum Beispiel weil daraus
+            ein Auftrag wird.
           </p>
 
           <h2>Umfrage</h2>
@@ -63,13 +78,13 @@ export default function DatenschutzPage() {
             Ihre Antworten auf unsere Umfrage schicken wir per E-Mail an uns, ebenfalls über Resend. Wir verwenden sie,
             um den Alltag von Heilmittelpraxen besser zu verstehen. Name und Praxis fragen wir nicht ab. Eine
             E-Mail-Adresse ist freiwillig; wir nutzen sie nur, um Ihnen die Ergebnisse zu schicken, wenn Sie dem
-            zustimmen (Art. 6 Abs. 1 lit. a DSGVO). <Todo>Speicherdauer der Antworten</Todo>
+            zustimmen (Art. 6 Abs. 1 lit. a DSGVO). Wir löschen die Antworten spätestens am 30. Juni 2027.
           </p>
 
           <h2>Verlosung</h2>
           <p>
-            Nach der Umfrage können Sie freiwillig an unserer Verlosung teilnehmen. Dafür fragen wir Ihren Namen, den Namen
-            und Ort Ihrer Praxis und Ihre E-Mail-Adresse ab. Diese Angaben schicken wir getrennt von Ihren
+            Am Ende der Umfrage können Sie freiwillig an unserer Verlosung teilnehmen. Dafür fragen wir Ihren Namen, Ihre
+            Praxis mit Ort und Ihre E-Mail-Adresse ab. Diese Angaben schicken wir getrennt von Ihren
             Umfrage-Antworten per E-Mail an uns, ebenfalls über Resend. Wir nutzen sie nur, um die Verlosung durchzuführen
             und den Gewinner zu benachrichtigen (Art. 6 Abs. 1 lit. b DSGVO). Nach der Auslosung löschen wir die Angaben
             aller Teilnehmenden, die nicht gewonnen haben. Mehr dazu in den{" "}
@@ -99,7 +114,7 @@ export default function DatenschutzPage() {
           </p>
 
           <p className="text-base text-muted-foreground">
-            Stand: <Todo>Datum</Todo>
+            Stand: Dezember 2026
           </p>
         </Prose>
       </Section>
