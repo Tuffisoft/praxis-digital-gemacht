@@ -140,3 +140,38 @@ export function handleScan(
     headers: { Location: location, "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" },
   });
 }
+
+/**
+ * The flyers printed before /q existed link straight to these pages, without a code. A visit
+ * that arrives with no link behind it (no referrer, no query string, opened outside the site)
+ * is counted with the code for its page. This is an estimate: it also counts people who type the
+ * address or use a bookmark. Only the same timestamp and code are sent as for /q scans.
+ */
+export const DIRECT_VISIT_CODES: Record<string, string> = {
+  "/umfrage": "DIREKT-UMFRAGE",
+  "/": "DIREKT-STARTSEITE",
+};
+
+type DirectVisitRequest = { method: string; url: string; headers: { get(name: string): string | null } };
+
+/** The code to count a direct page visit under, or undefined if the visit is not counted. */
+export function directVisitCode(request: DirectVisitRequest): string | undefined {
+  if (request.method.toUpperCase() !== "GET") return undefined;
+  const url = new URL(request.url);
+  if (url.search !== "") return undefined; // UTM links, /q redirects, ad click ids
+  const path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : url.pathname;
+  const code = DIRECT_VISIT_CODES[path];
+  if (!code) return undefined;
+  const header = (name: string) => request.headers.get(name);
+  if (header("referer")) return undefined; // came from a link on a page
+  const site = header("sec-fetch-site");
+  if (site && site !== "none") return undefined; // opened from a page, not from the camera or address bar
+  const dest = header("sec-fetch-dest");
+  if (dest && dest !== "document") return undefined;
+  const mode = header("sec-fetch-mode");
+  if (mode && mode !== "navigate") return undefined;
+  if (/prefetch|prerender/i.test(`${header("sec-purpose") ?? ""} ${header("purpose") ?? ""}`)) return undefined;
+  if (header("next-router-prefetch") || header("rsc")) return undefined;
+  if (isBotOrPreview(request.method, header("user-agent"))) return undefined;
+  return code;
+}
