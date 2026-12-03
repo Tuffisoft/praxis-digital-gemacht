@@ -1,0 +1,116 @@
+// Run with: npm test  (Node's built-in test runner, TypeScript types stripped by Node itself)
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { handleScan, isBotOrPreview, parseScanCode, reportScan, scanTarget } from "../src/lib/qr-scan.ts";
+
+const silent = () => {};
+const config = { url: "https://studio-fi.example/", apiKey: "k".repeat(40) };
+
+test("code validation: accepts A–Z, a–z, 0–9, - and _, up to 40 characters", () => {
+  assert.equal(parseScanCode("LAGE-01"), "LAGE-01");
+  assert.equal(parseScanCode("lage_2026"), "lage_2026");
+  assert.equal(parseScanCode("a".repeat(40)), "a".repeat(40));
+});
+
+test("code validation: anything else counts as no code", () => {
+  for (const raw of [undefined, null, "", "a".repeat(41), "LAGE 01", "LAGE.01", "Lügde", "x/y", "%E0%A4%A", "<script>", "a%20b"]) {
+    assert.equal(parseScanCode(raw), undefined, String(raw));
+  }
+});
+
+test("bots, link previews and HEAD requests are not counted", () => {
+  assert.equal(isBotOrPreview("HEAD", "Mozilla/5.0 (iPhone)"), true);
+  for (const ua of ["WhatsApp/2.23", "facebookexternalhit/1.1", "Googlebot/2.1", "SkypeUriPreview", "Some crawler", "TelegramBot"]) {
+    assert.equal(isBotOrPreview("GET", ua), true, ua);
+  }
+  assert.equal(isBotOrPreview("GET", "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)"), false);
+  assert.equal(isBotOrPreview("GET", null), false);
+});
+
+test("the target is the survey with UTM parameters on the same site", () => {
+  assert.equal(
+    scanTarget("https://praxis-digital-gemacht.de/q/LAGE-01"),
+    "https://praxis-digital-gemacht.de/umfrage?utm_source=flyer&utm_medium=print&utm_campaign=winter-aktion",
+  );
+});
+
+test("report: sends only eventId, source, code and scannedAt, with the bearer key", async () => {
+  let sent: { url: string; init: RequestInit } | undefined;
+  const fetchImpl = (async (url: string, init: RequestInit) => {
+    sent = { url, init };
+    return new Response(JSON.stringify({ ok: true }), { status: 202 });
+  }) as unknown as typeof fetch;
+  const ok = await reportScan(config, { code: "LAGE-01" }, { fetchImpl, eventId: "evt-12345678", now: new Date("2026-12-03T09:15:00Z"), log: silent });
+  assert.equal(ok, true);
+  assert.equal(sent?.url, "https://studio-fi.example/api/campaigns/winter-aktion-heilmittelpraxen/scans");
+  const headers = sent?.init.headers as Record<string, string>;
+  assert.equal(headers.Authorization, `Bearer ${config.apiKey}`);
+  assert.deepEqual(Object.keys(headers).sort(), ["Authorization", "Content-Type"]);
+  assert.deepEqual(JSON.parse(String(sent?.init.body)), { eventId: "evt-12345678", source: "flyer", scannedAt: "2026-12-03T09:15:00.000Z", code: "LAGE-01" });
+});
+
+test("report: without a code, no code field is sent", async () => {
+  let body = "";
+  const fetchImpl = (async (_url: string, init: RequestInit) => {
+    body = String(init.body);
+    return new Response(null, { status: 202 });
+  }) as unknown as typeof fetch;
+  await reportScan(config, {}, { fetchImpl, log: silent });
+  assert.equal("code" in JSON.parse(body), false);
+});
+
+test("Studio Fi down: errors, 5xx, a hang and missing settings all end in false, never a throw", async () => {
+  const refused = (async () => { throw new TypeError("fetch failed"); }) as unknown as typeof fetch;
+  const error500 = (async () => new Response(null, { status: 500 })) as unknown as typeof fetch;
+  const hang = (() => new Promise(() => {})) as unknown as typeof fetch;
+  assert.equal(await reportScan(config, {}, { fetchImpl: refused, log: silent }), false);
+  assert.equal(await reportScan(config, {}, { fetchImpl: error500, log: silent }), false);
+  const started = Date.now();
+  assert.equal(await reportScan(config, {}, { fetchImpl: hang, timeoutMs: 50, log: silent }), false);
+  assert.ok(Date.now() - started < 1000, "the timeout ends the wait");
+  assert.equal(await reportScan({}, {}, { fetchImpl: refused, log: silent }), false);
+});
+
+test("Studio Fi down: the redirect still works, without waiting for the report", async () => {
+  const tasks: Array<() => Promise<unknown>> = [];
+  const request = new Request("https://praxis-digital-gemacht.de/q/LAGE-01", { headers: { "user-agent": "Mozilla/5.0 (iPhone)" } });
+  const response = handleScan(request, "LAGE-01", {
+    schedule: (task) => tasks.push(task),
+    report: async () => { throw new Error("Studio Fi is down"); },
+  });
+  // The redirect exists before the report has even run.
+  assert.equal(response.status, 302);
+  assert.equal(response.headers.get("location"), "https://praxis-digital-gemacht.de/umfrage?utm_source=flyer&utm_medium=print&utm_campaign=winter-aktion");
+  assert.equal(response.headers.get("cache-control"), "no-store");
+  assert.equal(response.headers.get("set-cookie"), null);
+  assert.equal(tasks.length, 1);
+  await assert.doesNotReject(tasks[0]());
+});
+
+test("a failing scheduler does not stop the redirect", () => {
+  const request = new Request("https://praxis-digital-gemacht.de/q", { headers: { "user-agent": "Mozilla/5.0" } });
+  const original = console.error;
+  console.error = silent;
+  try {
+    const response = handleScan(request, undefined, { schedule: () => { throw new Error("no after()"); }, report: async () => true });
+    assert.equal(response.status, 302);
+  } finally {
+    console.error = original;
+  }
+});
+
+test("bots are redirected but not reported", () => {
+  let scheduled = 0;
+  const request = new Request("https://praxis-digital-gemacht.de/q/LAGE-01", { headers: { "user-agent": "WhatsApp/2.23" } });
+  const response = handleScan(request, "LAGE-01", { schedule: () => { scheduled++; }, report: async () => true });
+  assert.equal(response.status, 302);
+  assert.equal(scheduled, 0);
+});
+
+test("an invalid code is reported as no code", async () => {
+  let reported: { code?: string } | undefined;
+  const request = new Request("https://praxis-digital-gemacht.de/q/x", { headers: { "user-agent": "Mozilla/5.0" } });
+  handleScan(request, "not valid!", { schedule: (task) => { void task(); }, report: async (scan) => { reported = scan; return true; } });
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert.deepEqual(reported, { code: undefined });
+});
