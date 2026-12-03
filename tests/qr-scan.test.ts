@@ -42,7 +42,7 @@ test("report: sends only eventId, source, code and scannedAt, with the bearer ke
   }) as unknown as typeof fetch;
   const ok = await reportScan(config, { code: "LAGE-01" }, { fetchImpl, eventId: "evt-12345678", now: new Date("2026-12-03T09:15:00Z"), log: silent });
   assert.equal(ok, true);
-  assert.equal(sent?.url, "https://studio-fi.example/api/campaigns/winter-aktion-heilmittelpraxen/scans");
+  assert.equal(sent?.url, "https://studio-fi.example/api/campaigns/praxis-digital-gemacht-winter-aktion-2026/scans");
   const headers = sent?.init.headers as Record<string, string>;
   assert.equal(headers.Authorization, `Bearer ${config.apiKey}`);
   assert.deepEqual(Object.keys(headers).sort(), ["Authorization", "Content-Type"]);
