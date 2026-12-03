@@ -63,6 +63,12 @@ export default function DatenschutzPage() {
             Angaben zu Ihrem Gerät oder Browser weitergegeben. Rechtsgrundlage ist unser berechtigtes Interesse, unsere
             Werbung auszuwerten (Art. 6 Abs. 1 lit. f DSGVO).
           </p>
+          <p>
+            Ebenso zählen wir Aufrufe der Startseite und der Umfrage, die ohne vorherigen Link erfolgen, etwa über die
+            QR-Codes unserer ersten Flyer oder durch Eingabe der Adresse. Auch hier werden nur der Zeitpunkt und ein
+            Kürzel für die aufgerufene Seite übermittelt, keine Cookies gesetzt und keine Angaben zu Ihrer Person, Ihrem
+            Gerät oder Browser weitergegeben.
+          </p>
 
           <h2>Vorlesefunktion</h2>
           <p>

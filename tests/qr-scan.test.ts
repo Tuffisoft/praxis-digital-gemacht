@@ -114,3 +114,37 @@ test("an invalid code is reported as no code", async () => {
   await new Promise((resolve) => setTimeout(resolve, 0));
   assert.deepEqual(reported, { code: undefined });
 });
+
+import { directVisitCode } from "../src/lib/qr-scan.ts";
+
+const visit = (url: string, headers: Record<string, string> = {}, method = "GET") => ({
+  method,
+  url,
+  headers: new Headers(headers),
+});
+const phone = { "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)", "sec-fetch-site": "none", "sec-fetch-dest": "document", "sec-fetch-mode": "navigate" };
+
+test("direct visits: a scan of the old flyer codes is counted with the page's code", () => {
+  assert.equal(directVisitCode(visit("https://praxis-digital-gemacht.de/umfrage", phone)), "DIREKT-UMFRAGE");
+  assert.equal(directVisitCode(visit("https://praxis-digital-gemacht.de/umfrage/", phone)), "DIREKT-UMFRAGE");
+  assert.equal(directVisitCode(visit("https://praxis-digital-gemacht.de/", phone)), "DIREKT-STARTSEITE");
+  assert.equal(directVisitCode(visit("https://praxis-digital-gemacht.de/umfrage", { "user-agent": "Mozilla/5.0" })), "DIREKT-UMFRAGE");
+});
+
+test("direct visits: links, /q redirects, other pages, prefetches and bots are not counted", () => {
+  const base = "https://praxis-digital-gemacht.de";
+  const cases = [
+    visit(`${base}/umfrage`, { ...phone, referer: `${base}/` }),
+    visit(`${base}/umfrage`, { ...phone, "sec-fetch-site": "same-origin" }),
+    visit(`${base}/umfrage`, { ...phone, "sec-fetch-site": "cross-site" }),
+    visit(`${base}/umfrage?utm_source=flyer&utm_medium=print&utm_campaign=winter-aktion`, phone),
+    visit(`${base}/umfrage?fbclid=abc`, phone),
+    visit(`${base}/pakete`, phone),
+    visit(`${base}/umfrage`, { ...phone, "sec-purpose": "prefetch" }),
+    visit(`${base}/umfrage`, { ...phone, "sec-fetch-dest": "empty", "sec-fetch-mode": "cors" }),
+    visit(`${base}/umfrage`, { ...phone, "user-agent": "WhatsApp/2.23" }),
+    visit(`${base}/umfrage`, phone, "HEAD"),
+    visit(`${base}/umfrage`, phone, "POST"),
+  ];
+  for (const request of cases) assert.equal(directVisitCode(request), undefined, `${request.method} ${request.url}`);
+});
