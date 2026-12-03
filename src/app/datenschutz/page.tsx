@@ -56,6 +56,13 @@ export default function DatenschutzPage() {
             Rechtsgrundlage ist unser berechtigtes Interesse, unsere Website zu verbessern (Art. 6 Abs. 1 lit. f
             DSGVO). Sie können dem jederzeit widersprechen, zum Beispiel per E-Mail an uns.
           </p>
+          <p>
+            Wenn Sie einen QR-Code auf einem unserer Flyer scannen, zählen wir diesen Aufruf, um zu sehen, wie gut der
+            Flyer ankommt. Dabei werden nur der Zeitpunkt und, falls vorhanden, das Kürzel der Druckauflage an unsere
+            Kundenverwaltung bei Studio Fi übermittelt. Es werden keine Cookies gesetzt und weder Ihre IP-Adresse noch
+            Angaben zu Ihrem Gerät oder Browser weitergegeben. Rechtsgrundlage ist unser berechtigtes Interesse, unsere
+            Werbung auszuwerten (Art. 6 Abs. 1 lit. f DSGVO).
+          </p>
 
           <h2>Vorlesefunktion</h2>
           <p>
