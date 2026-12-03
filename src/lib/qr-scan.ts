@@ -9,7 +9,8 @@
  * This file has no Next.js imports, so it can be tested with Node alone.
  */
 
-export const SCAN_CAMPAIGN = "winter-aktion-heilmittelpraxen";
+/** The campaign in Studio Fi (id or slug, as in the panel URL /leads/kampagnen/<slug>). Override with STUDIO_FI_CAMPAIGN. */
+export const SCAN_CAMPAIGN = "praxis-digital-gemacht-winter-aktion-2026";
 export const SCAN_SOURCE = "flyer";
 export const SCAN_LANDING_PATH = "/umfrage";
 export const SCAN_UTM = { utm_source: "flyer", utm_medium: "print", utm_campaign: "winter-aktion" } as const;
@@ -44,7 +45,7 @@ export function scanTarget(requestUrl: string): string {
   return target.toString();
 }
 
-export type ScanReportConfig = { url?: string; apiKey?: string };
+export type ScanReportConfig = { url?: string; apiKey?: string; campaign?: string };
 
 type Log = (message: string) => void;
 
@@ -69,7 +70,7 @@ export async function reportScan(
     scannedAt: (options.now ?? new Date()).toISOString(),
   };
   if (scan.code) body.code = scan.code;
-  const endpoint = `${url.replace(/\/+$/, "")}/api/campaigns/${SCAN_CAMPAIGN}/scans`;
+  const endpoint = `${url.replace(/\/+$/, "")}/api/campaigns/${encodeURIComponent(config.campaign?.trim() || SCAN_CAMPAIGN)}/scans`;
   const timeoutMs = options.timeoutMs ?? SCAN_TIMEOUT_MS;
   const controller = new AbortController();
   // Abort the request and also stop waiting, even if the fetch implementation ignores the signal.

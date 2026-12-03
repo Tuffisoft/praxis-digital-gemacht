@@ -11,7 +11,7 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
     const code = directVisitCode(request);
     if (code) {
       event.waitUntil(
-        reportScan({ url: process.env.STUDIO_FI_URL, apiKey: process.env.STUDIO_FI_CAMPAIGNS_API_KEY }, { code }),
+        reportScan({ url: process.env.STUDIO_FI_URL, apiKey: process.env.STUDIO_FI_CAMPAIGNS_API_KEY, campaign: process.env.STUDIO_FI_CAMPAIGN }, { code }),
       );
     }
   } catch {
