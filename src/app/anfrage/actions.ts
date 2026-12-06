@@ -7,7 +7,7 @@ import { pilotPractices, websiteCheck } from "@/content/offers"
 
 export type OfferKind = "check" | "pilot"
 
-type FieldName = "name" | "practice" | "email" | "website" | "privacy"
+type FieldName = "name" | "practice" | "email" | "website" | "privacy" | "callOk"
 
 export type OfferState = {
   status: "idle" | "success" | "error"
@@ -20,11 +20,15 @@ export type OfferState = {
 
 const professions = ["Ergotherapie", "Logopädie", "Physiotherapie", "Podologie", "Andere"] as const
 
+/** How long a request is kept if nothing comes of it. Also stated next to the forms and in the privacy policy. */
+const RETENTION = "spätestens 3 Monate nach Ihrer Anfrage"
+
 const base = {
-  name: z.string().trim().min(2, { error: "Bitte geben Sie Ihren Namen an." }).max(120),
-  practice: z.string().trim().min(2, { error: "Bitte geben Sie Ihre Praxis und den Ort an." }).max(200),
+  // Only what is needed is required; the rest is optional (people are careful with their data).
+  name: z.string().trim().max(120).optional(),
+  practice: z.string().trim().max(200).optional(),
   profession: z.enum(professions).optional(),
-  email: z.email({ error: "Bitte geben Sie eine gültige E-Mail-Adresse an." }).max(200),
+  email: z.email({ error: "Bitte geben Sie eine gültige E-Mail-Adresse an." }).max(200).optional(),
   phone: z.string().trim().max(60).optional(),
   callOk: z.string().optional(),
   note: z.string().trim().max(3000).optional(),
@@ -41,8 +45,23 @@ const checkSchema = z
     path: ["website"],
     error: "Bitte geben Sie Ihre Website an, oder kreuzen Sie an, dass Sie noch keine haben.",
   })
+  .refine((d) => !d.noWebsite || (d.practice?.length ?? 0) >= 2, {
+    path: ["practice"],
+    error: "Ohne Website brauchen wir Ihre Praxis und den Ort.",
+  })
+  .refine((d) => !!d.email, { path: ["email"], error: "Bitte geben Sie eine E-Mail-Adresse für den Bericht an." })
 
-const pilotSchema = z.object(base)
+const pilotSchema = z
+  .object(base)
+  .refine((d) => (d.practice?.length ?? 0) >= 2, { path: ["practice"], error: "Bitte geben Sie Ihre Praxis und den Ort an." })
+  .refine((d) => !!d.email || !!d.phone, {
+    path: ["email"],
+    error: "Bitte geben Sie eine E-Mail-Adresse oder eine Telefonnummer an.",
+  })
+  .refine((d) => !!d.email || !d.phone || !!d.callOk, {
+    path: ["callOk"],
+    error: "Ohne E-Mail-Adresse brauchen wir Ihr Häkchen, dass wir Sie anrufen dürfen.",
+  })
 
 /** One line per request in the Vercel logs, searchable with "[anfrage]". No names or addresses. */
 function logOutcome(kind: OfferKind, outcome: string, details: Record<string, string | number | boolean> = {}) {
@@ -81,10 +100,10 @@ export async function sendOfferRequest(_prev: OfferState, formData: FormData): P
   }
 
   const input = {
-    name: text(formData, "name") ?? "",
-    practice: text(formData, "practice") ?? "",
+    name: text(formData, "name"),
+    practice: text(formData, "practice"),
     profession: text(formData, "profession"),
-    email: text(formData, "email") ?? "",
+    email: text(formData, "email"),
     phone: text(formData, "phone"),
     callOk: text(formData, "callOk"),
     note: text(formData, "note"),
@@ -115,6 +134,7 @@ export async function sendOfferRequest(_prev: OfferState, formData: FormData): P
   }
 
   const d = parsed.data as z.infer<typeof checkSchema>
+  const who = d.practice || d.website || d.email || d.phone || "ohne Angabe"
   const phoneLine = d.phone
     ? `${d.phone} – ${d.callOk ? "Anruf ausdrücklich erlaubt (Einwilligung auf der Website)" : "KEIN Anruf erlaubt, nur E-Mail"}`
     : "–"
@@ -124,23 +144,24 @@ export async function sendOfferRequest(_prev: OfferState, formData: FormData): P
   const { error } = await resend.emails.send({
     from,
     to,
-    replyTo: d.email,
-    subject: `${title}: ${d.practice}`,
+    ...(d.email ? { replyTo: d.email } : {}),
+    subject: `${title}: ${who}`,
     text: [
       kind === "check"
         ? `Anfrage Website-Check (versprochen: ${websiteCheck.turnaround})`
         : `Bewerbung als Pilotpraxis (${pilotPractices.count} Praxen in ${pilotPractices.region} gesucht)`,
       "",
-      `Name: ${d.name}`,
-      `Praxis und Ort: ${d.practice}`,
+      `Name: ${d.name ?? "–"}`,
+      `Praxis und Ort: ${d.practice ?? "–"}`,
       `Fachrichtung: ${d.profession ?? "–"}`,
-      `E-Mail: ${d.email}`,
+      `E-Mail: ${d.email ?? "– (nur Telefon)"}`,
       `Telefon: ${phoneLine}`,
       ...(kind === "check" ? [`Website: ${d.noWebsite ? "noch keine Website" : d.website}`] : []),
       "",
       d.note ? `Nachricht:\n${d.note}` : "Keine Nachricht.",
       "",
       "Für Studio Fi: Lead in der Kampagne anlegen bzw. ergänzen. Einwilligung: Anfrage kam vom Betrieb selbst (eingehend).",
+      `Versprochen: Daten nur für diese Anfrage, kein Newsletter, keine Weitergabe; löschen ${RETENTION}, wenn daraus nichts wird.`,
     ].join("\n"),
   })
 
@@ -150,27 +171,31 @@ export async function sendOfferRequest(_prev: OfferState, formData: FormData): P
     return { status: "error", message: failed, values, reason: "resend" }
   }
 
-  // Short confirmation to the practice, without repeating what they wrote.
-  await resend.emails
-    .send({
-      from,
-      to: d.email,
-      subject:
-        kind === "check"
-          ? "Ihr Website-Check bei Praxis digital gemacht"
-          : "Ihre Anfrage als Pilotpraxis bei Praxis digital gemacht",
-      text: [
-        `Guten Tag ${d.name},`,
-        "",
-        kind === "check"
-          ? `vielen Dank. Wir schauen uns Ihre Praxis-Website an und schicken Ihnen den Bericht ${websiteCheck.turnaround}.`
-          : "vielen Dank für Ihr Interesse. Wir melden uns bei Ihnen, um ein kurzes Gespräch zu vereinbaren.",
-        "",
-        "Viele Grüße",
-        "Praxis digital gemacht – ein Angebot von Studio Fi, Lage",
-      ].join("\n"),
-    })
-    .catch((err) => console.error("Offer request: confirmation failed", err))
+  // Short confirmation to the practice, without repeating what they wrote (only with an email address).
+  if (d.email) {
+    await resend.emails
+      .send({
+        from,
+        to: d.email,
+        subject:
+          kind === "check"
+            ? "Ihr Website-Check bei Praxis digital gemacht"
+            : "Ihre Anfrage als Pilotpraxis bei Praxis digital gemacht",
+        text: [
+          d.name ? `Guten Tag ${d.name},` : "Guten Tag,",
+          "",
+          kind === "check"
+            ? `vielen Dank. Wir schauen uns Ihre Praxis-Website an und schicken Ihnen den Bericht ${websiteCheck.turnaround}.`
+            : "vielen Dank für Ihr Interesse. Wir melden uns bei Ihnen, um ein kurzes Gespräch zu vereinbaren.",
+          "",
+          `Ihre Angaben nutzen wir nur dafür und löschen sie ${RETENTION}, wenn daraus nichts wird.`,
+          "",
+          "Viele Grüße",
+          "Praxis digital gemacht – ein Angebot von Studio Fi, Lage",
+        ].join("\n"),
+      })
+      .catch((err) => console.error("Offer request: confirmation failed", err))
+  }
 
   logOutcome(kind, "sent", { phone: !!d.phone, callOk: !!d.callOk, profession: d.profession ?? "-" })
   return { status: "success" }

@@ -3,7 +3,7 @@ import Image from "next/image"
 import { HandshakeIcon, SparklesIcon } from "lucide-react"
 
 import { Container, Eyebrow, PrimaryLink, Section, SectionTitle } from "@/components/site/blocks"
-import { OfferForm } from "@/components/site/offer-form"
+import { DataPromise, OfferForm } from "@/components/site/offer-form"
 import { DrawnCheck, Reveal, StaggerItem, StaggerList } from "@/components/site/reveal"
 import { pilotPractices } from "@/content/offers"
 
@@ -118,8 +118,10 @@ export default function PilotpraxenPage() {
         <div id="anfrage" className="mx-auto max-w-3xl scroll-mt-28">
           <SectionTitle id="anfrage-titel">Als Pilotpraxis melden</SectionTitle>
           <p className="mt-4 mb-8 text-lg text-muted-foreground">
-            Wir melden uns und vereinbaren ein kurzes Gespräch. Unverbindlich.
+            Wir melden uns und vereinbaren ein kurzes Gespräch. Unverbindlich. Nötig sind nur Ihre Praxis und eine
+            E-Mail-Adresse oder Telefonnummer.
           </p>
+          <DataPromise className="mb-8 rounded-2xl border bg-card p-5" />
           <OfferForm
             kind="pilot"
             successText="Wir melden uns bei Ihnen, um ein kurzes Gespräch zu vereinbaren. Eine Bestätigung ist unterwegs."

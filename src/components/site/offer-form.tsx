@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { CheckCircle2Icon } from "lucide-react"
+import { CheckCircle2Icon, MessageCircleIcon, ShieldCheckIcon } from "lucide-react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { useActionState, useEffect, useRef, useState } from "react"
 import { track } from "@vercel/analytics"
@@ -21,7 +21,51 @@ const initialState: OfferState = { status: "idle" }
 const inputClass = "h-12 px-3 text-base md:text-base"
 const optional = <span className="font-normal text-muted-foreground">(freiwillig)</span>
 
-/** Request form for the website check and the pilot practices. Same fields, a few differences. */
+/** Kept short and true: the same promise is in the request email and the privacy policy. */
+export function DataPromise({ className }: { className?: string }) {
+  return (
+    <div className={className} aria-label="Was passiert mit Ihren Angaben?">
+      <p className="flex items-center gap-2 text-base font-semibold">
+        <ShieldCheckIcon className="size-5 text-primary" aria-hidden />
+        Was passiert mit Ihren Angaben?
+      </p>
+      <ul className="mt-3 space-y-2 text-base text-muted-foreground">
+        <li>Nur für diese Anfrage. Kein Newsletter, keine Weitergabe.</li>
+        <li>Wir rufen nur an, wenn Sie es ankreuzen.</li>
+        <li>Gelöscht spätestens 3 Monate nach Ihrer Anfrage, wenn daraus nichts wird.</li>
+      </ul>
+      <p className="mt-3 text-sm text-muted-foreground">
+        Mehr in der{" "}
+        <Link href="/datenschutz" className="underline underline-offset-4">
+          Datenschutzerklärung
+        </Link>
+        .
+      </p>
+    </div>
+  )
+}
+
+/** For people who would rather not fill in a form: a WhatsApp message with a prepared first line. */
+export function WhatsAppAlternative({ kind }: { kind: OfferKind }) {
+  const text =
+    kind === "check"
+      ? "Hallo, ich interessiere mich für den kostenlosen Website-Check."
+      : "Hallo, ich interessiere mich für die Pilotpraxen."
+  return (
+    <a
+      href={`${site.whatsappHref}?text=${encodeURIComponent(text)}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={() => track(kind === "check" ? "Website-Check WhatsApp" : "Pilotpraxis WhatsApp")}
+      className="inline-flex items-center gap-2 text-base font-medium text-primary underline underline-offset-4"
+    >
+      <MessageCircleIcon className="size-5" aria-hidden />
+      Lieber per WhatsApp schreiben
+    </a>
+  )
+}
+
+/** Request form for the website check and the pilot practices. Only what is needed is required. */
 export function OfferForm({ kind, successText }: { kind: OfferKind; successText: string }) {
   const [state, formAction, pending] = useActionState(sendOfferRequest, initialState)
   const [noWebsite, setNoWebsite] = useState(false)
@@ -61,6 +105,29 @@ export function OfferForm({ kind, successText }: { kind: OfferKind; successText:
 
   const errors = state.errors ?? {}
   const v = state.values ?? {}
+  const reveal = {
+    initial: reduce ? false : { opacity: 0, height: 0 },
+    animate: { opacity: 1, height: "auto" },
+    exit: { opacity: 0, height: 0 },
+  } as const
+
+  const practiceField = (
+    <Field data-invalid={!!errors.practice || undefined}>
+      <FieldLabel htmlFor={`${kind}-practice`} className="text-base">
+        Praxis und Ort
+      </FieldLabel>
+      <Input
+        id={`${kind}-practice`}
+        name="practice"
+        autoComplete="organization"
+        placeholder="Zum Beispiel: Ergotherapie Muster, Lage"
+        defaultValue={v.practice}
+        aria-invalid={!!errors.practice}
+        className={inputClass}
+      />
+      <FieldError>{errors.practice}</FieldError>
+    </Field>
+  )
 
   return (
     <form
@@ -90,80 +157,125 @@ export function OfferForm({ kind, successText }: { kind: OfferKind; successText:
       <input type="hidden" name="startedAt" value={startedAt ?? ""} />
 
       <FieldGroup className="gap-6">
-        <div className="grid gap-6 sm:grid-cols-2">
-          <Field data-invalid={!!errors.name || undefined}>
-            <FieldLabel htmlFor={`${kind}-name`} className="text-base">
-              Ihr Name
-            </FieldLabel>
-            <Input id={`${kind}-name`} name="name" autoComplete="name" defaultValue={v.name} aria-invalid={!!errors.name} className={inputClass} />
-            <FieldError>{errors.name}</FieldError>
-          </Field>
-          <Field data-invalid={!!errors.practice || undefined}>
-            <FieldLabel htmlFor={`${kind}-practice`} className="text-base">
-              Praxis und Ort
-            </FieldLabel>
-            <Input
-              id={`${kind}-practice`}
-              name="practice"
-              autoComplete="organization"
-              placeholder="Zum Beispiel: Ergotherapie Muster, Lage"
-              defaultValue={v.practice}
-              aria-invalid={!!errors.practice}
-              className={inputClass}
-            />
-            <FieldError>{errors.practice}</FieldError>
-          </Field>
-        </div>
-
-        {kind === "check" && (
-          <Field data-invalid={!!errors.website || undefined}>
-            <FieldLabel htmlFor="check-website" className="text-base">
-              Adresse Ihrer Website
-            </FieldLabel>
-            <Input
-              id="check-website"
-              name="website"
-              type="text"
-              inputMode="url"
-              autoComplete="url"
-              placeholder="www.ihre-praxis.de"
-              disabled={noWebsite}
-              defaultValue={v.website}
-              aria-invalid={!!errors.website}
-              className={inputClass}
-            />
-            <label className="mt-1 flex items-start gap-3 text-base">
-              <Checkbox
-                name="noWebsite"
-                value="ja"
-                checked={noWebsite}
-                onCheckedChange={(checked) => setNoWebsite(checked === true)}
-                className="mt-0.5 size-5"
+        {kind === "check" ? (
+          <>
+            <Field data-invalid={!!errors.website || undefined}>
+              <FieldLabel htmlFor="check-website" className="text-base">
+                Adresse Ihrer Website
+              </FieldLabel>
+              <Input
+                id="check-website"
+                name="website"
+                type="text"
+                inputMode="url"
+                autoComplete="url"
+                placeholder="www.ihre-praxis.de"
+                disabled={noWebsite}
+                defaultValue={v.website}
+                aria-invalid={!!errors.website}
+                className={inputClass}
               />
-              <span>Wir haben noch keine Website. Dann zeigen wir Ihnen, was Patienten heute suchen.</span>
-            </label>
-            <FieldError>{errors.website}</FieldError>
-          </Field>
+              <Field orientation="horizontal" className="mt-1 items-start">
+                <Checkbox
+                  id="check-no-website"
+                  name="noWebsite"
+                  value="ja"
+                  checked={noWebsite}
+                  onCheckedChange={(checked) => setNoWebsite(checked === true)}
+                  className="mt-0.5 size-5"
+                />
+                <FieldLabel htmlFor="check-no-website" className="text-base leading-snug font-normal">
+                  Wir haben noch keine Website. Dann zeigen wir Ihnen, was Patienten heute suchen.
+                </FieldLabel>
+              </Field>
+              <FieldError>{errors.website}</FieldError>
+            </Field>
+
+            {/* Without a website we need to know which practice it is; with one, the website says it. */}
+            <AnimatePresence initial={false}>
+              {noWebsite && (
+                <motion.div className="overflow-hidden" {...reveal}>
+                  {practiceField}
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            <Field data-invalid={!!errors.email || undefined}>
+              <FieldLabel htmlFor="check-email" className="text-base">
+                E-Mail-Adresse
+              </FieldLabel>
+              <Input
+                id="check-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                defaultValue={v.email}
+                aria-invalid={!!errors.email}
+                className={inputClass}
+              />
+              <FieldDescription className="text-base">Dorthin schicken wir Ihren Bericht. Sonst nichts.</FieldDescription>
+              <FieldError>{errors.email}</FieldError>
+            </Field>
+          </>
+        ) : (
+          <>
+            {practiceField}
+            <Field data-invalid={!!errors.email || undefined}>
+              <FieldLabel htmlFor="pilot-email" className="text-base">
+                E-Mail-Adresse
+              </FieldLabel>
+              <Input
+                id="pilot-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                defaultValue={v.email}
+                aria-invalid={!!errors.email}
+                className={inputClass}
+              />
+              <FieldDescription className="text-base">Oder nur Ihre Telefonnummer unten, wie Sie möchten.</FieldDescription>
+              <FieldError>{errors.email}</FieldError>
+            </Field>
+          </>
         )}
 
+        <Field data-invalid={!!errors.callOk || undefined}>
+          <FieldLabel htmlFor={`${kind}-phone`} className="text-base">
+            Telefon {optional}
+          </FieldLabel>
+          <Input
+            id={`${kind}-phone`}
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            value={phone}
+            onChange={(event) => setPhone(event.target.value)}
+            className={inputClass}
+          />
+          {/* Calls only with an explicit, separate yes (§ 7 UWG); the box appears once a number is given. */}
+          <AnimatePresence initial={false}>
+            {phone.trim() !== "" && (
+              <motion.div className="overflow-hidden" {...reveal}>
+                <Field orientation="horizontal" className="mt-1 items-start">
+                  <Checkbox id={`${kind}-call-ok`} name="callOk" value="ja" className="mt-0.5 size-5" />
+                  <FieldLabel htmlFor={`${kind}-call-ok`} className="text-base leading-snug font-normal">
+                    {kind === "check"
+                      ? "Sie dürfen mich anrufen, um den Bericht kurz zu besprechen."
+                      : "Sie dürfen mich anrufen, um einen Termin zu vereinbaren."}
+                  </FieldLabel>
+                </Field>
+              </motion.div>
+            )}
+          </AnimatePresence>
+          <FieldError>{errors.callOk}</FieldError>
+        </Field>
+
         <div className="grid gap-6 sm:grid-cols-2">
-          <Field data-invalid={!!errors.email || undefined}>
-            <FieldLabel htmlFor={`${kind}-email`} className="text-base">
-              E-Mail-Adresse
+          <Field>
+            <FieldLabel htmlFor={`${kind}-name`} className="text-base">
+              Ihr Name {optional}
             </FieldLabel>
-            <Input
-              id={`${kind}-email`}
-              name="email"
-              type="email"
-              autoComplete="email"
-              defaultValue={v.email}
-              aria-invalid={!!errors.email}
-              className={inputClass}
-            />
-            <FieldDescription className="text-base">
-              {kind === "check" ? "Dorthin schicken wir Ihren Bericht." : "Damit wir einen Termin vereinbaren können."}
-            </FieldDescription>
-            <FieldError>{errors.email}</FieldError>
+            <Input id={`${kind}-name`} name="name" autoComplete="name" defaultValue={v.name} className={inputClass} />
           </Field>
           <Field>
             <FieldLabel htmlFor={`${kind}-profession`} className="text-base">
@@ -184,39 +296,6 @@ export function OfferForm({ kind, successText }: { kind: OfferKind; successText:
             </NativeSelect>
           </Field>
         </div>
-
-        <Field>
-          <FieldLabel htmlFor={`${kind}-phone`} className="text-base">
-            Telefon {optional}
-          </FieldLabel>
-          <Input
-            id={`${kind}-phone`}
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            value={phone}
-            onChange={(event) => setPhone(event.target.value)}
-            className={inputClass}
-          />
-          {/* Calls only with an explicit, separate yes (§ 7 UWG); the box appears once a number is given. */}
-          <AnimatePresence initial={false}>
-            {phone.trim() !== "" && (
-              <motion.label
-                className="mt-1 flex items-start gap-3 overflow-hidden text-base"
-                initial={reduce ? false : { opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
-                exit={{ opacity: 0, height: 0 }}
-              >
-                <Checkbox name="callOk" value="ja" className="mt-0.5 size-5" />
-                <span>
-                  {kind === "check"
-                    ? "Sie dürfen mich anrufen, um den Bericht kurz zu besprechen."
-                    : "Sie dürfen mich anrufen, um einen Termin zu vereinbaren."}
-                </span>
-              </motion.label>
-            )}
-          </AnimatePresence>
-        </Field>
 
         <Field>
           <FieldLabel htmlFor={`${kind}-note`} className="text-base">
@@ -256,12 +335,13 @@ export function OfferForm({ kind, successText }: { kind: OfferKind; successText:
         </Button>
         <p className="text-sm text-muted-foreground">Kostenlos und unverbindlich. Kein Vertrag.</p>
       </div>
-      <p className="text-sm text-muted-foreground">
-        Lieber direkt? Rufen Sie an:{" "}
-        <a href={site.phoneHref} className="underline underline-offset-4">
+      <div className="flex flex-col gap-2 border-t pt-5 sm:flex-row sm:items-center sm:gap-6">
+        <span className="text-base text-muted-foreground">Lieber ohne Formular?</span>
+        <WhatsAppAlternative kind={kind} />
+        <a href={site.phoneHref} className="text-base underline underline-offset-4">
           {site.phone}
         </a>
-      </p>
+      </div>
     </form>
   )
 }

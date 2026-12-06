@@ -12,7 +12,7 @@ import {
 } from "lucide-react"
 
 import { Container, Eyebrow, PrimaryLink, Section, SectionTitle } from "@/components/site/blocks"
-import { OfferForm } from "@/components/site/offer-form"
+import { DataPromise, OfferForm } from "@/components/site/offer-form"
 import { DrawnCheck, Reveal, StaggerItem, StaggerList } from "@/components/site/reveal"
 import { websiteCheck } from "@/content/offers"
 import { site } from "@/lib/site"
@@ -156,7 +156,9 @@ export default function WebsiteCheckPage() {
         <div id="anfrage" className="grid scroll-mt-28 gap-12 lg:grid-cols-[1fr_20rem]">
           <div>
             <SectionTitle id="anfrage-titel">Check anfragen</SectionTitle>
-            <p className="mt-4 mb-8 text-lg text-muted-foreground">Kostenlos und unverbindlich.</p>
+            <p className="mt-4 mb-8 text-lg text-muted-foreground">
+              Nur zwei Angaben nötig: Ihre Website und eine E-Mail-Adresse für den Bericht.
+            </p>
             <OfferForm
               kind="check"
               successText={`Wir schauen uns Ihre Website an und schicken Ihnen den Bericht ${websiteCheck.turnaround}. Eine Bestätigung ist unterwegs.`}
@@ -176,6 +178,7 @@ export default function WebsiteCheckPage() {
               Studio Fi aus {site.city}. Wir bauen Websites für Heilmittelpraxen und kennen die typischen Stolpersteine.
             </p>
             <p className="text-sm text-muted-foreground">Fi ist unser gezeichnetes Maskottchen.</p>
+            <DataPromise className="border-t pt-4" />
           </aside>
         </div>
       </Section>
