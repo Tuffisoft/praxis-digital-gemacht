@@ -6,19 +6,27 @@ import { Container, Eyebrow, PrimaryLink, Section, SectionTitle } from "@/compon
 import { OfferForm } from "@/components/site/offer-form"
 import { DrawnCheck, Reveal, StaggerItem, StaggerList } from "@/components/site/reveal"
 import { pilotPractices } from "@/content/offers"
-import { personas } from "@/content/personas"
 
 export const metadata: Metadata = {
   title: `Wir suchen ${pilotPractices.count} Pilotpraxen in ${pilotPractices.region}`,
   description:
     "Heilmittelpraxen in Lippe gesucht: Sagen Sie uns, was Ihren Praxisalltag leichter macht, und sehen Sie neue Funktionen als Erste.",
   alternates: { canonical: pilotPractices.path },
+  openGraph: {
+    type: "website",
+    locale: "de_DE",
+    siteName: "Praxis digital gemacht",
+    url: pilotPractices.path,
+    title: `Wir suchen ${pilotPractices.count} Pilotpraxen in ${pilotPractices.region}.`,
+    description: "Für Ergotherapie, Logopädie, Physiotherapie und Podologie. Sagen Sie uns, was wirklich hilft.",
+    images: [{ url: "/aktion/og-pilotpraxen.jpg", width: 1200, height: 630, alt: "Gezeichnete Runde aus Therapeuten mit einem freien Stuhl" }],
+  },
+  twitter: { card: "summary_large_image" },
   // Shared on door cards and directly with practices; not meant for search results.
   robots: { index: false, follow: true },
 }
 
 export default function PilotpraxenPage() {
-  const faces = personas.slice(0, 4)
   return (
     <>
       <div className="relative overflow-hidden border-b bg-muted/40">
@@ -44,26 +52,19 @@ export default function PilotpraxenPage() {
 
           <Reveal delay={0.15}>
             <figure>
-              <div className="mx-auto grid max-w-md grid-cols-2 gap-4">
-                {faces.map((person, i) => (
-                  <div
-                    key={person.name}
-                    className="overflow-hidden rounded-2xl border bg-white shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:rotate-0"
-                    style={{ transform: `rotate(${[-2, 2, 1.5, -1.5][i]}deg)` }}
-                  >
-                    <Image
-                      src={person.image}
-                      alt={`${person.name}, ${person.role}`}
-                      width={898}
-                      height={1200}
-                      sizes="(min-width: 1024px) 12rem, 45vw"
-                      className="aspect-[4/5] h-auto w-full object-cover object-top"
-                    />
-                  </div>
-                ))}
+              <div className="overflow-hidden rounded-3xl border bg-white shadow-lg transition-transform duration-500 hover:-translate-y-1">
+                <Image
+                  src="/aktion/pilotrunde.webp"
+                  alt="Gezeichnete Runde: vier Therapeutinnen und Therapeuten und Fi am Tisch, ein Stuhl ist noch frei."
+                  width={1200}
+                  height={896}
+                  sizes="(min-width: 1024px) 34rem, 92vw"
+                  priority
+                  className="h-auto w-full"
+                />
               </div>
               <figcaption className="mt-4 text-center text-sm text-muted-foreground">
-                Anna, Kalli, Hektor und Thea sind erfundene Figuren. Die Pilotpraxen sind echt.
+                Gezeichnete, erfundene Figuren. Ein Platz am Tisch ist noch frei. Die Pilotpraxen sind echt.
               </figcaption>
             </figure>
           </Reveal>

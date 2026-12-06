@@ -21,6 +21,16 @@ export const metadata: Metadata = {
   title: "Kostenloser Website-Check für Heilmittelpraxen",
   description: `Wir prüfen Ihre Praxis-Website auf Lesbarkeit, Handy, Terminanfrage, Kontakt und Barrierefreiheit. Kostenlos, Bericht ${websiteCheck.turnaround}.`,
   alternates: { canonical: websiteCheck.path },
+  openGraph: {
+    type: "website",
+    locale: "de_DE",
+    siteName: site.name,
+    url: websiteCheck.path,
+    title: "Wie gut ist Ihre Praxis-Website? Wir schauen kostenlos nach.",
+    description: `Kurzer Bericht per E-Mail, ${websiteCheck.turnaround}. Für Heilmittelpraxen.`,
+    images: [{ url: "/aktion/og-website-check.jpg", width: 1200, height: 630, alt: "Fi prüft eine Website mit der Lupe" }],
+  },
+  twitter: { card: "summary_large_image" },
   // Shared on door cards and directly with practices; not meant for search results.
   robots: { index: false, follow: true },
 }
@@ -61,9 +71,18 @@ export default function WebsiteCheckPage() {
             </div>
           </Reveal>
 
-          {/* A preview of the report: what the practice gets. */}
-          <Reveal delay={0.15}>
-            <div className="relative mx-auto w-full max-w-md rounded-2xl border bg-card p-6 shadow-lg sm:p-8">
+          {/* A preview of the report: what the practice gets, with Fi giving the thumbs-up. */}
+          <Reveal delay={0.15} className="relative">
+            <Image
+              src="/aktion/fi-checkliste.webp"
+              alt=""
+              width={469}
+              height={1074}
+              sizes="10rem"
+              priority
+              className="pointer-events-none absolute -bottom-6 -left-16 z-10 hidden h-auto w-32 drop-shadow-sm xl:block 2xl:-left-20 2xl:w-36"
+            />
+            <div className="relative mx-auto w-full max-w-md rounded-2xl border bg-card p-6 shadow-lg sm:p-8 xl:ml-auto xl:mr-0">
               <div className="flex items-center justify-between gap-4 border-b pb-4">
                 <div>
                   <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">Ihr Bericht</p>
@@ -144,9 +163,14 @@ export default function WebsiteCheckPage() {
             />
           </div>
           <aside className="h-fit space-y-4 rounded-2xl border bg-muted/40 p-6 text-base" aria-label="Wer schaut nach?">
-            <div className="mx-auto w-32 overflow-hidden rounded-2xl bg-white">
-              <Image src="/team/fi.webp" alt="" width={898} height={1200} sizes="8rem" className="h-auto w-full" />
-            </div>
+            <Image
+              src="/aktion/fi-lupe.webp"
+              alt=""
+              width={421}
+              height={1089}
+              sizes="7rem"
+              className="mx-auto h-auto w-28"
+            />
             <p className="text-lg font-semibold">Wer schaut nach?</p>
             <p className="text-muted-foreground">
               Studio Fi aus {site.city}. Wir bauen Websites für Heilmittelpraxen und kennen die typischen Stolpersteine.
