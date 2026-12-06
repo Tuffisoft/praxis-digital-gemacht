@@ -1,0 +1,177 @@
+"use server"
+
+import { Resend } from "resend"
+import { z } from "zod"
+
+import { pilotPractices, websiteCheck } from "@/content/offers"
+
+export type OfferKind = "check" | "pilot"
+
+type FieldName = "name" | "practice" | "email" | "website" | "privacy"
+
+export type OfferState = {
+  status: "idle" | "success" | "error"
+  message?: string
+  errors?: Partial<Record<FieldName, string>>
+  values?: Record<string, string>
+  /** Short reason for the funnel analytics (no personal data). */
+  reason?: string
+}
+
+const professions = ["Ergotherapie", "Logopädie", "Physiotherapie", "Podologie", "Andere"] as const
+
+const base = {
+  name: z.string().trim().min(2, { error: "Bitte geben Sie Ihren Namen an." }).max(120),
+  practice: z.string().trim().min(2, { error: "Bitte geben Sie Ihre Praxis und den Ort an." }).max(200),
+  profession: z.enum(professions).optional(),
+  email: z.email({ error: "Bitte geben Sie eine gültige E-Mail-Adresse an." }).max(200),
+  phone: z.string().trim().max(60).optional(),
+  callOk: z.string().optional(),
+  note: z.string().trim().max(3000).optional(),
+  privacy: z.string().min(1, { error: "Bitte bestätigen Sie den Hinweis zum Datenschutz." }),
+}
+
+const checkSchema = z
+  .object({
+    ...base,
+    website: z.string().trim().max(300).optional(),
+    noWebsite: z.string().optional(),
+  })
+  .refine((d) => !!d.website || !!d.noWebsite, {
+    path: ["website"],
+    error: "Bitte geben Sie Ihre Website an, oder kreuzen Sie an, dass Sie noch keine haben.",
+  })
+
+const pilotSchema = z.object(base)
+
+/** One line per request in the Vercel logs, searchable with "[anfrage]". No names or addresses. */
+function logOutcome(kind: OfferKind, outcome: string, details: Record<string, string | number | boolean> = {}) {
+  const extra = Object.entries(details)
+    .map(([key, value]) => `${key}=${value}`)
+    .join(" ")
+  console.log(`[anfrage] ${kind} ${outcome}${extra ? ` ${extra}` : ""}`)
+}
+
+function spamReason(formData: FormData): string | null {
+  if (String(formData.get("company_url") ?? "").trim() !== "") return "honeypot"
+  const startedAt = Number(formData.get("startedAt"))
+  if (!startedAt || Number.isNaN(startedAt)) return "no-start-time"
+  if (Date.now() - startedAt < 3000) return "too-fast"
+  return null
+}
+
+const text = (formData: FormData, key: string) => {
+  const value = formData.get(key)
+  return typeof value === "string" && value.trim() !== "" ? value.trim() : undefined
+}
+
+const failed = "Ihre Anfrage konnte gerade nicht gesendet werden. Bitte versuchen Sie es in einem Moment noch einmal, oder rufen Sie uns an."
+
+export async function sendOfferRequest(_prev: OfferState, formData: FormData): Promise<OfferState> {
+  const kind: OfferKind = formData.get("kind") === "pilot" ? "pilot" : "check"
+  const values: Record<string, string> = {}
+  for (const key of ["name", "practice", "profession", "email", "phone", "website", "note"]) {
+    values[key] = text(formData, key) ?? ""
+  }
+
+  const spam = spamReason(formData)
+  if (spam) {
+    logOutcome(kind, "blocked-as-spam", { reason: spam })
+    return { status: "success" }
+  }
+
+  const input = {
+    name: text(formData, "name") ?? "",
+    practice: text(formData, "practice") ?? "",
+    profession: text(formData, "profession"),
+    email: text(formData, "email") ?? "",
+    phone: text(formData, "phone"),
+    callOk: text(formData, "callOk"),
+    note: text(formData, "note"),
+    privacy: text(formData, "privacy") ?? "",
+    website: text(formData, "website"),
+    noWebsite: text(formData, "noWebsite"),
+  }
+  const parsed = kind === "check" ? checkSchema.safeParse(input) : pilotSchema.safeParse(input)
+
+  if (!parsed.success) {
+    const errors: OfferState["errors"] = {}
+    for (const issue of parsed.error.issues) {
+      const key = issue.path[0] as FieldName
+      if (!errors[key]) errors[key] = issue.message
+    }
+    const fields = Object.keys(errors).join(",")
+    logOutcome(kind, "invalid", { fields })
+    return { status: "error", message: "Bitte prüfen Sie die markierten Felder.", errors, values, reason: `invalid:${fields}` }
+  }
+
+  const apiKey = process.env.RESEND_API_KEY
+  const to = process.env.CONTACT_TO_EMAIL
+  const from = process.env.CONTACT_FROM_EMAIL
+  if (!apiKey || !to || !from) {
+    console.error("Offer request: RESEND_API_KEY, CONTACT_TO_EMAIL or CONTACT_FROM_EMAIL is missing.")
+    logOutcome(kind, "not-sent", { reason: "missing-env" })
+    return { status: "error", message: failed, values, reason: "missing-env" }
+  }
+
+  const d = parsed.data as z.infer<typeof checkSchema>
+  const phoneLine = d.phone
+    ? `${d.phone} – ${d.callOk ? "Anruf ausdrücklich erlaubt (Einwilligung auf der Website)" : "KEIN Anruf erlaubt, nur E-Mail"}`
+    : "–"
+  const title = kind === "check" ? "Website-Check" : "Pilotpraxis"
+  const resend = new Resend(apiKey)
+
+  const { error } = await resend.emails.send({
+    from,
+    to,
+    replyTo: d.email,
+    subject: `${title}: ${d.practice}`,
+    text: [
+      kind === "check"
+        ? `Anfrage Website-Check (versprochen: ${websiteCheck.turnaround})`
+        : `Bewerbung als Pilotpraxis (${pilotPractices.count} Praxen in ${pilotPractices.region} gesucht)`,
+      "",
+      `Name: ${d.name}`,
+      `Praxis und Ort: ${d.practice}`,
+      `Fachrichtung: ${d.profession ?? "–"}`,
+      `E-Mail: ${d.email}`,
+      `Telefon: ${phoneLine}`,
+      ...(kind === "check" ? [`Website: ${d.noWebsite ? "noch keine Website" : d.website}`] : []),
+      "",
+      d.note ? `Nachricht:\n${d.note}` : "Keine Nachricht.",
+      "",
+      "Für Studio Fi: Lead in der Kampagne anlegen bzw. ergänzen. Einwilligung: Anfrage kam vom Betrieb selbst (eingehend).",
+    ].join("\n"),
+  })
+
+  if (error) {
+    console.error("Offer request: Resend error", error)
+    logOutcome(kind, "not-sent", { reason: "resend", error: error.name })
+    return { status: "error", message: failed, values, reason: "resend" }
+  }
+
+  // Short confirmation to the practice, without repeating what they wrote.
+  await resend.emails
+    .send({
+      from,
+      to: d.email,
+      subject:
+        kind === "check"
+          ? "Ihr Website-Check bei Praxis digital gemacht"
+          : "Ihre Anfrage als Pilotpraxis bei Praxis digital gemacht",
+      text: [
+        `Guten Tag ${d.name},`,
+        "",
+        kind === "check"
+          ? `vielen Dank. Wir schauen uns Ihre Praxis-Website an und schicken Ihnen den Bericht ${websiteCheck.turnaround}.`
+          : "vielen Dank für Ihr Interesse. Wir melden uns bei Ihnen, um ein kurzes Gespräch zu vereinbaren.",
+        "",
+        "Viele Grüße",
+        "Praxis digital gemacht – ein Angebot von Studio Fi, Lage",
+      ].join("\n"),
+    })
+    .catch((err) => console.error("Offer request: confirmation failed", err))
+
+  logOutcome(kind, "sent", { phone: !!d.phone, callOk: !!d.callOk, profession: d.profession ?? "-" })
+  return { status: "success" }
+}
