@@ -51,9 +51,6 @@ const schema = z
     path: ["einwilligung"],
   })
   .refine((data) => !(data.newsletter || data.einwilligung || data.verlosung) || !!data.email, { path: ["email"] })
-  .refine((data) => !data.verlosung || ((data.name?.length ?? 0) >= 2 && (data.praxis?.length ?? 0) >= 2), {
-    path: ["name"],
-  })
   .refine((data) => !data.verlosung || !!data.bedingungen, { path: ["bedingungen"] })
 
 /**
@@ -107,13 +104,11 @@ export async function sendSurvey(_prev: SurveyState, formData: FormData): Promis
       reason: `invalid:${fields}`,
       message: has("email")
         ? "Bitte prüfen Sie Ihre E-Mail-Adresse. Wir brauchen sie für das, was Sie angekreuzt haben."
-        : has("name")
-          ? "Für die Verlosung brauchen wir Ihren Namen und Ihre Praxis mit Ort."
-          : has("bedingungen")
-            ? "Für die Verlosung bestätigen Sie bitte noch die Teilnahmebedingungen."
-            : has("einwilligung")
-              ? "Wofür dürfen wir Ihre E-Mail-Adresse nutzen? Setzen Sie bitte ein Häkchen, oder lassen Sie das Feld leer."
-              : "Bitte beantworten Sie die ersten beiden Fragen. Gehen Sie dafür mit „Zurück“ zu ihnen.",
+        : has("bedingungen")
+          ? "Für die Verlosung bestätigen Sie bitte noch die Teilnahmebedingungen."
+          : has("einwilligung")
+            ? "Wofür dürfen wir Ihre E-Mail-Adresse nutzen? Setzen Sie bitte ein Häkchen, oder lassen Sie das Feld leer."
+            : "Bitte beantworten Sie die ersten beiden Fragen. Gehen Sie dafür mit „Zurück“ zu ihnen.",
     }
   }
 
@@ -137,12 +132,12 @@ export async function sendSurvey(_prev: SurveyState, formData: FormData): Promis
       from,
       to,
       replyTo: d.email,
-      subject: `Verlosung: ${d.praxis}`,
+      subject: `Verlosung: ${d.praxis ?? d.email}`,
       text: [
         `Teilnahme an der Verlosung „${campaign.name}“`,
         "",
-        `Name: ${d.name}`,
-        `Praxis und Ort: ${d.praxis}`,
+        `Name: ${d.name ?? "– (freiwillig, nicht angegeben)"}`,
+        `Praxis und Ort: ${d.praxis ?? "– (freiwillig, nicht angegeben; beim Gewinn erfragen)"}`,
         `E-Mail: ${d.email}`,
         "",
         "Teilnahmebedingungen bestätigt.",

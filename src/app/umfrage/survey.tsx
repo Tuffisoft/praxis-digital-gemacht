@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { GiftIcon, HeartHandshakeIcon } from "lucide-react"
+import { GiftIcon, HeartHandshakeIcon, ShieldCheckIcon } from "lucide-react"
 import { startTransition, useActionState, useEffect, useRef, useState } from "react"
 import { track } from "@vercel/analytics"
 
@@ -200,6 +200,13 @@ export function Survey() {
           </div>
         </div>
 
+        {index === 0 && (
+          <p className="flex items-center gap-2 rounded-lg bg-muted/60 px-3 py-2 text-sm text-muted-foreground">
+            <ShieldCheckIcon className="size-4 shrink-0 text-primary" aria-hidden />
+            Anonym. Wir fragen nicht nach Ihrem Namen oder Ihrer Praxis.
+          </p>
+        )}
+
         <QuestionnaireItem name="zeit" multiple required>
           <QuestionnaireTitle className={titleClass}>{surveyQuestionTitles.zeit}</QuestionnaireTitle>
           <QuestionnaireDescription className="text-base">Sie können mehrere Antworten wählen.</QuestionnaireDescription>
@@ -255,7 +262,7 @@ export function Survey() {
           </QuestionnaireTitle>
           <QuestionnaireDescription className="text-base">
             {drawOpen
-              ? "Ihre Antworten bleiben anonym. Für die Verlosung brauchen wir nur Name, Praxis und E-Mail, getrennt von Ihren Antworten."
+              ? "Ihre Antworten bleiben anonym. Für die Verlosung reicht eine E-Mail-Adresse, getrennt von Ihren Antworten gespeichert."
               : "Alle Angaben sind freiwillig."}
           </QuestionnaireDescription>
           {/* Every field on this step is optional; this marks the step as answered so it can be submitted. */}
@@ -291,13 +298,13 @@ export function Survey() {
                     <div className="grid gap-4 sm:grid-cols-2">
                       <Field>
                         <FieldLabel htmlFor="survey-name" className="text-base font-medium">
-                          Ihr Name
+                          Ihr Name <span className="font-normal text-muted-foreground">(freiwillig)</span>
                         </FieldLabel>
                         <Input id="survey-name" name="name" autoComplete="name" maxLength={200} className={inputClass} />
                       </Field>
                       <Field>
                         <FieldLabel htmlFor="survey-praxis" className="text-base font-medium">
-                          Praxis und Ort
+                          Praxis und Ort <span className="font-normal text-muted-foreground">(freiwillig)</span>
                         </FieldLabel>
                         <Input
                           id="survey-praxis"
@@ -321,8 +328,8 @@ export function Survey() {
                           >
                             Teilnahmebedingungen
                           </Link>{" "}
-                          gelesen. Name, Praxis und E-Mail-Adresse werden getrennt von meinen Antworten nur für die
-                          Verlosung genutzt und danach gelöscht.
+                          gelesen. Meine Angaben werden getrennt von meinen Antworten nur für die Verlosung genutzt und
+                          danach gelöscht.
                         </span>
                       </FieldLabel>
                     </Field>

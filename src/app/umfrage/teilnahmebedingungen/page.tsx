@@ -34,7 +34,8 @@ export default function TeilnahmebedingungenPage() {
           <h2>3. Wie nehme ich teil?</h2>
           <p>
             Sie beantworten unsere <Link href="/umfrage">Umfrage</Link>. Im letzten Schritt können Sie ankreuzen, dass Sie an
-            der Verlosung teilnehmen möchten, und dafür Ihren Namen, Ihre Praxis mit Ort und Ihre E-Mail-Adresse angeben. Die Teilnahme ist kostenlos und hängt nicht von
+            der Verlosung teilnehmen möchten, und dafür Ihre E-Mail-Adresse angeben. Name und Praxis sind freiwillig. Gewinnen
+            Sie, fragen wir beides ab, um zu prüfen, ob Sie teilnehmen durften (siehe Punkt 2). Die Teilnahme ist kostenlos und hängt nicht von
             einem Kauf oder Vertrag ab. Was Sie in der Umfrage antworten, hat keinen Einfluss auf Ihre Gewinnchance.
           </p>
 
