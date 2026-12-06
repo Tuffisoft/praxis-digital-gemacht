@@ -148,3 +148,26 @@ test("direct visits: links, /q redirects, other pages, prefetches and bots are n
   ];
   for (const request of cases) assert.equal(directVisitCode(request), undefined, `${request.method} ${request.url}`);
 });
+
+test("a slow first try is retried once with the same event id; a 404 is not retried", async () => {
+  const ids: string[] = [];
+  let calls = 0;
+  const slowThenOk = ((_url: string, init: RequestInit) => {
+    calls += 1;
+    ids.push(JSON.parse(String(init.body)).eventId);
+    return calls === 1 ? new Promise(() => {}) : Promise.resolve(new Response(null, { status: 202 }));
+  }) as unknown as typeof fetch;
+  assert.equal(await reportScan(config, {}, { fetchImpl: slowThenOk, timeoutMs: 30, log: silent }), true);
+  assert.equal(calls, 2);
+  assert.equal(ids[0], ids[1]);
+
+  let notFoundCalls = 0;
+  const notFound = (async () => {
+    notFoundCalls += 1;
+    return new Response(null, { status: 404 });
+  }) as unknown as typeof fetch;
+  const messages: string[] = [];
+  assert.equal(await reportScan(config, {}, { fetchImpl: notFound, log: (m) => messages.push(m) }), false);
+  assert.equal(notFoundCalls, 1);
+  assert.deepEqual(messages, ["[qr-scan] Studio Fi answered 404; scan not reported."]);
+});

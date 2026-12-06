@@ -14,7 +14,14 @@ export const SCAN_CAMPAIGN = "praxis-digital-gemacht-winter-aktion-2026";
 export const SCAN_SOURCE = "flyer";
 export const SCAN_LANDING_PATH = "/umfrage";
 export const SCAN_UTM = { utm_source: "flyer", utm_medium: "print", utm_campaign: "winter-aktion" } as const;
-export const SCAN_TIMEOUT_MS = 1500;
+/**
+ * The report runs after the visitor has been served (Next.js `after` / `waitUntil`), so a
+ * generous timeout costs the visitor nothing. Studio Fi's database can need a few seconds to
+ * wake up; 1.5 s lost scans.
+ */
+export const SCAN_TIMEOUT_MS = 8000;
+/** A timed-out or failed (5xx, network) report is tried once more with the same event id. */
+export const SCAN_ATTEMPTS = 2;
 
 const CODE = /^[A-Za-z0-9_-]{1,40}$/;
 
@@ -50,13 +57,21 @@ export type ScanReportConfig = { url?: string; apiKey?: string; campaign?: strin
 type Log = (message: string) => void;
 
 /**
- * Sends one scan to Studio Fi. Never throws and never takes longer than the timeout:
- * failures are logged on the server and the result is false.
+ * Sends one scan to Studio Fi. Never throws: failures are logged on the server and the result
+ * is false. Timeouts, 5xx answers and network errors are retried once with the same event id,
+ * which Studio Fi counts only once.
  */
 export async function reportScan(
   config: ScanReportConfig,
   scan: { code?: string },
-  options: { fetchImpl?: typeof fetch; timeoutMs?: number; now?: Date; eventId?: string; log?: Log } = {},
+  options: {
+    fetchImpl?: typeof fetch;
+    timeoutMs?: number;
+    attempts?: number;
+    now?: Date;
+    eventId?: string;
+    log?: Log;
+  } = {},
 ): Promise<boolean> {
   const log = options.log ?? ((message: string) => console.error(message));
   const { url, apiKey } = config;
@@ -72,42 +87,52 @@ export async function reportScan(
   if (scan.code) body.code = scan.code;
   const endpoint = `${url.replace(/\/+$/, "")}/api/campaigns/${encodeURIComponent(config.campaign?.trim() || SCAN_CAMPAIGN)}/scans`;
   const timeoutMs = options.timeoutMs ?? SCAN_TIMEOUT_MS;
-  const controller = new AbortController();
-  // Abort the request and also stop waiting, even if the fetch implementation ignores the signal.
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const timeout = new Promise<"timeout">((resolve) => {
-    timer = setTimeout(() => {
-      controller.abort();
-      resolve("timeout");
-    }, timeoutMs);
-  });
-  try {
-    const request = (options.fetchImpl ?? fetch)(endpoint, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-      signal: controller.signal,
-      cache: "no-store",
+  const attempts = Math.max(1, options.attempts ?? SCAN_ATTEMPTS);
+
+  /** One request. Returns "ok", or why it failed and whether another try makes sense. */
+  async function attempt(): Promise<{ ok: true } | { ok: false; reason: string; retry: boolean }> {
+    const controller = new AbortController();
+    // Abort the request and also stop waiting, even if the fetch implementation ignores the signal.
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const timeout = new Promise<"timeout">((resolve) => {
+      timer = setTimeout(() => {
+        controller.abort();
+        resolve("timeout");
+      }, timeoutMs);
     });
-    // A request that loses the race may still reject later; keep that from becoming unhandled.
-    request.catch(() => undefined);
-    const result = await Promise.race([request, timeout]);
-    if (result === "timeout") {
-      log(`[qr-scan] Studio Fi did not answer within ${timeoutMs} ms; scan not reported.`);
-      return false;
+    try {
+      const request = (options.fetchImpl ?? fetch)(endpoint, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+        signal: controller.signal,
+        cache: "no-store",
+      });
+      // A request that loses the race may still reject later; keep that from becoming unhandled.
+      request.catch(() => undefined);
+      const result = await Promise.race([request, timeout]);
+      if (result === "timeout") return { ok: false, reason: `did not answer within ${timeoutMs} ms`, retry: true };
+      if (!result.ok) return { ok: false, reason: `answered ${result.status}`, retry: result.status >= 500 };
+      return { ok: true };
+    } catch (error) {
+      const reason = error instanceof Error ? error.name : "unknown error";
+      return { ok: false, reason: `could not be reached (${reason})`, retry: true };
+    } finally {
+      clearTimeout(timer);
     }
-    if (!result.ok) {
-      log(`[qr-scan] Studio Fi answered ${result.status}; scan not reported.`);
-      return false;
-    }
-    return true;
-  } catch (error) {
-    const reason = error instanceof Error ? error.name : "unknown error";
-    log(`[qr-scan] Could not reach Studio Fi (${reason}); scan not reported.`);
-    return false;
-  } finally {
-    clearTimeout(timer);
   }
+
+  let last = { ok: false, reason: "not tried", retry: false } as Awaited<ReturnType<typeof attempt>>;
+  for (let i = 1; i <= attempts; i += 1) {
+    last = await attempt();
+    if (last.ok) {
+      if (i > 1) console.log(`[qr-scan] Reported on attempt ${i}.`);
+      return true;
+    }
+    if (!last.retry) break;
+  }
+  log(`[qr-scan] Studio Fi ${last.ok ? "" : last.reason}; scan not reported.`);
+  return false;
 }
 
 /**
