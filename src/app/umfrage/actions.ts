@@ -11,6 +11,19 @@ export type SurveyState = {
   message?: string
   /** True when the visitor also entered the prize draw. */
   draw?: boolean
+  /** Short reason for errors, for the funnel analytics (no personal data). */
+  reason?: string
+}
+
+/**
+ * One line per submission in the Vercel runtime logs, searchable with "[umfrage]".
+ * Never contains answers, names or addresses.
+ */
+function logOutcome(outcome: string, details: Record<string, string | number | boolean> = {}) {
+  const extra = Object.entries(details)
+    .map(([key, value]) => `${key}=${value}`)
+    .join(" ")
+  console.log(`[umfrage] ${outcome}${extra ? ` ${extra}` : ""}`)
 }
 
 const optional = (value: FormDataEntryValue | null) =>
@@ -38,24 +51,30 @@ const schema = z
     path: ["einwilligung"],
   })
   .refine((data) => !(data.newsletter || data.einwilligung || data.verlosung) || !!data.email, { path: ["email"] })
-  .refine((data) => !data.verlosung || ((data.name?.length ?? 0) >= 2 && (data.praxis?.length ?? 0) >= 2), {
-    path: ["name"],
-  })
   .refine((data) => !data.verlosung || !!data.bedingungen, { path: ["bedingungen"] })
 
-/** Bots fill hidden fields or submit within seconds. They get a fake success and nothing is sent. */
-function looksLikeSpam(formData: FormData) {
-  if (optional(formData.get("website"))) return true
+/**
+ * Bots fill hidden fields or submit within seconds. They get a fake success and nothing is sent.
+ * Returns the reason, so the logs show whether real people are caught by mistake (e.g. autofill).
+ */
+function spamReason(formData: FormData): string | null {
+  if (optional(formData.get("website"))) return "honeypot"
   const startedAt = Number(formData.get("startedAt"))
-  if (!startedAt || Number.isNaN(startedAt)) return true
-  return Date.now() - startedAt < 4000
+  if (!startedAt || Number.isNaN(startedAt)) return "no-start-time"
+  if (Date.now() - startedAt < 4000) return "too-fast"
+  return null
 }
 
 const errorMessage =
   "Ihre Antworten konnten gerade nicht gesendet werden. Bitte versuchen Sie es in einem Moment noch einmal."
 
 export async function sendSurvey(_prev: SurveyState, formData: FormData): Promise<SurveyState> {
-  if (looksLikeSpam(formData)) return { status: "success" }
+  const spam = spamReason(formData)
+  if (spam) {
+    const seconds = Math.round((Date.now() - Number(formData.get("startedAt"))) / 1000)
+    logOutcome("blocked-as-spam", { reason: spam, seconds: Number.isNaN(seconds) ? -1 : seconds })
+    return { status: "success" }
+  }
 
   const parsed = schema.safeParse({
     zeit: formData.getAll("zeit"),
@@ -78,17 +97,18 @@ export async function sendSurvey(_prev: SurveyState, formData: FormData): Promis
 
   if (!parsed.success) {
     const has = (field: string) => parsed.error.issues.some((issue) => issue.path[0] === field)
+    const fields = [...new Set(parsed.error.issues.map((issue) => String(issue.path[0])))].join(",")
+    logOutcome("invalid", { fields })
     return {
       status: "error",
+      reason: `invalid:${fields}`,
       message: has("email")
         ? "Bitte prüfen Sie Ihre E-Mail-Adresse. Wir brauchen sie für das, was Sie angekreuzt haben."
-        : has("name")
-          ? "Für die Verlosung brauchen wir Ihren Namen und Ihre Praxis mit Ort."
-          : has("bedingungen")
-            ? "Für die Verlosung bestätigen Sie bitte noch die Teilnahmebedingungen."
-            : has("einwilligung")
-              ? "Wofür dürfen wir Ihre E-Mail-Adresse nutzen? Setzen Sie bitte ein Häkchen, oder lassen Sie das Feld leer."
-              : "Bitte beantworten Sie die ersten beiden Fragen. Gehen Sie dafür mit „Zurück“ zu ihnen.",
+        : has("bedingungen")
+          ? "Für die Verlosung bestätigen Sie bitte noch die Teilnahmebedingungen."
+          : has("einwilligung")
+            ? "Wofür dürfen wir Ihre E-Mail-Adresse nutzen? Setzen Sie bitte ein Häkchen, oder lassen Sie das Feld leer."
+            : "Bitte beantworten Sie die ersten beiden Fragen. Gehen Sie dafür mit „Zurück“ zu ihnen.",
     }
   }
 
@@ -97,7 +117,8 @@ export async function sendSurvey(_prev: SurveyState, formData: FormData): Promis
   const from = process.env.CONTACT_FROM_EMAIL
   if (!apiKey || !to || !from) {
     console.error("Survey: RESEND_API_KEY, CONTACT_TO_EMAIL or CONTACT_FROM_EMAIL is missing.")
-    return { status: "error", message: errorMessage }
+    logOutcome("not-sent", { reason: "missing-env", resend: !!apiKey, to: !!to, from: !!from })
+    return { status: "error", message: errorMessage, reason: "missing-env" }
   }
 
   const d = parsed.data
@@ -111,12 +132,12 @@ export async function sendSurvey(_prev: SurveyState, formData: FormData): Promis
       from,
       to,
       replyTo: d.email,
-      subject: `Verlosung: ${d.praxis}`,
+      subject: `Verlosung: ${d.praxis ?? d.email}`,
       text: [
         `Teilnahme an der Verlosung „${campaign.name}“`,
         "",
-        `Name: ${d.name}`,
-        `Praxis und Ort: ${d.praxis}`,
+        `Name: ${d.name ?? "– (freiwillig, nicht angegeben)"}`,
+        `Praxis und Ort: ${d.praxis ?? "– (freiwillig, nicht angegeben; beim Gewinn erfragen)"}`,
         `E-Mail: ${d.email}`,
         "",
         "Teilnahmebedingungen bestätigt.",
@@ -126,7 +147,8 @@ export async function sendSurvey(_prev: SurveyState, formData: FormData): Promis
     })
     if (error) {
       console.error("Draw: Resend error", error)
-      return { status: "error", message: errorMessage }
+      logOutcome("not-sent", { reason: "resend-draw", error: error.name })
+      return { status: "error", message: errorMessage, reason: "resend-draw" }
     }
   }
 
@@ -158,8 +180,15 @@ export async function sendSurvey(_prev: SurveyState, formData: FormData): Promis
 
   if (error) {
     console.error("Survey: Resend error", error)
-    return { status: "error", message: errorMessage }
+    logOutcome("not-sent", { reason: "resend-survey", error: error.name, draw: !!d.verlosung })
+    return { status: "error", message: errorMessage, reason: "resend-survey" }
   }
 
+  logOutcome("sent", {
+    draw: !!d.verlosung,
+    email: !!d.email,
+    fachrichtung: d.fachrichtung ?? "-",
+    seconds: Math.round((Date.now() - Number(formData.get("startedAt"))) / 1000),
+  })
   return { status: "success", draw: !!d.verlosung }
 }
