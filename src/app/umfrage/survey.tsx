@@ -6,7 +6,6 @@ import { startTransition, useActionState, useEffect, useRef, useState } from "re
 import { track } from "@vercel/analytics"
 
 import { Alert, AlertTitle } from "@/components/ui/alert"
-import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel, FieldTitle } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
@@ -29,10 +28,13 @@ import {
 } from "@/components/ui/questionnaire"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Spinner } from "@/components/ui/spinner"
+import { Textarea } from "@/components/ui/textarea"
 import { sendSurvey, type SurveyState } from "./actions"
 import { fachrichtungOptions, groesseOptions, otherOption, sorgenOptions, surveyQuestionTitles, zeitOptions } from "./questions"
 
-const steps = ["zeit", "sorgen", "wunsch", "details"] as const
+const steps = ["zeit", "sorgen", "wunschSchritt", "details"] as const
+/** The ads promise three questions; the fourth step is the draw and optional details. */
+const QUESTIONS = 3
 const initialState: SurveyState = { status: "idle" }
 
 // The title is a <legend>, which the flex gap skips, so it needs its own margin.
@@ -84,12 +86,23 @@ export function Survey() {
   const [drawOpen, setDrawOpen] = useState(false)
   const [startedAt, setStartedAt] = useState<number | null>(null)
   const started = startedAt !== null
+  const [wantsResults, setWantsResults] = useState(false)
+  const [wantsNewsletter, setWantsNewsletter] = useState(false)
   const [current, setCurrent] = useState<string>(steps[0])
   const [state, formAction, pending] = useActionState(sendSurvey, initialState)
   const area = useRef<HTMLDivElement>(null)
 
   const index = Math.max(0, steps.indexOf(current as (typeof steps)[number]))
-  const progress = `Frage ${index + 1} von ${steps.length}`
+  const lastStep = index >= QUESTIONS
+  const progress = lastStep
+    ? drawOpen
+      ? "Letzter Schritt: Verlosung"
+      : "Letzter Schritt"
+    : `Frage ${index + 1} von ${QUESTIONS}`
+  const needsEmail = draw || wantsResults || wantsNewsletter
+
+  // The questions show straight away (no start button): people from an ad expect the first question.
+  // The first answer starts the clock for the spam check and decides whether the draw is still open.
 
   useEffect(() => {
     if (state.status !== "idle") area.current?.focus()
@@ -141,28 +154,6 @@ export function Survey() {
     )
   }
 
-  if (!started) {
-    return (
-      <div className="rounded-2xl border bg-card p-6 sm:p-10">
-        <p className="text-lg">Mitmachen und eine neue Website für Ihre Praxis gewinnen.</p>
-        <ul className="mt-4 space-y-2 text-base text-muted-foreground">
-          <li>Es gibt keine falschen Antworten.</li>
-          <li>Sie können jederzeit zurückgehen.</li>
-        </ul>
-        <Button
-          className="mt-8 h-14 w-full px-6 text-base sm:w-auto"
-          onClick={() => {
-            setStartedAt(Date.now())
-            setDrawOpen(campaignOpen())
-            track("Umfrage gestartet")
-          }}
-        >
-          Jetzt Umfrage starten
-        </Button>
-      </div>
-    )
-  }
-
   return (
     <div ref={area} tabIndex={-1} className="scroll-mt-32 rounded-2xl border bg-card p-6 outline-none sm:scroll-mt-36 sm:p-10" data-no-read>
       {state.status === "error" && (
@@ -182,6 +173,13 @@ export function Survey() {
           startTransition(() => formAction(data))
         }}
         className="gap-6"
+        onChange={() => {
+          if (!started) {
+            setStartedAt(Date.now())
+            setDrawOpen(campaignOpen())
+            track("Umfrage gestartet")
+          }
+        }}
       >
         {/* Spam protection without a captcha: a field people don't see, and the time it took to answer. */}
         <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
@@ -197,7 +195,7 @@ export function Survey() {
           <div className="h-2 w-full overflow-hidden rounded-full bg-muted" aria-hidden>
             <div
               className="h-full rounded-full bg-primary transition-[width] duration-300 motion-reduce:transition-none"
-              style={{ width: `${((index + 1) / steps.length) * 100}%` }}
+              style={{ width: `${(Math.min(index + 1, steps.length) / steps.length) * 100}%` }}
             />
           </div>
         </div>
@@ -234,97 +232,63 @@ export function Survey() {
           <QuestionnaireError className="text-base">Bitte wählen Sie mindestens eine Antwort aus.</QuestionnaireError>
         </QuestionnaireItem>
 
-        <QuestionnaireItem name="wunsch">
+        <QuestionnaireItem name="wunschSchritt" required>
           <QuestionnaireTitle className={titleClass}>{surveyQuestionTitles.wunsch}</QuestionnaireTitle>
-          <QuestionnaireDescription className="text-base">Ein Satz reicht.</QuestionnaireDescription>
-          <QuestionnaireInput
-            aria-label="Ihre Antwort"
-            render={<textarea rows={4} />}
-            className="h-36 min-h-36 resize-y px-3 py-3 text-base leading-relaxed sm:min-h-36 md:text-base"
+          <QuestionnaireDescription className="text-base">
+            Ein Satz reicht. Gern auch leer lassen und einfach auf „Weiter“ tippen.
+          </QuestionnaireDescription>
+          {/* The text is optional: this marks the step as answered, so "Weiter" always works. */}
+          <QuestionnaireInput render={<input type="hidden" />} defaultValue="ja" />
+          <Textarea
+            name="wunsch"
+            aria-label="Ihre Antwort (freiwillig)"
+            rows={4}
+            maxLength={3000}
+            className="h-36 min-h-36 resize-y px-3 py-3 text-base leading-relaxed md:text-base"
             placeholder="Zum Beispiel: die ständigen Rückrufe wegen Terminen"
           />
         </QuestionnaireItem>
 
-        <QuestionnaireItem name="details">
-          <QuestionnaireTitle className={titleClass}>Kurz zu Ihrer Praxis</QuestionnaireTitle>
-          <QuestionnaireDescription className="text-base">Alle Angaben sind freiwillig.</QuestionnaireDescription>
+        <QuestionnaireItem name="details" required>
+          <QuestionnaireTitle className={titleClass}>
+            {drawOpen ? "Geschafft! Jetzt noch bei der Verlosung mitmachen?" : "Geschafft! Kurz zu Ihrer Praxis"}
+          </QuestionnaireTitle>
+          <QuestionnaireDescription className="text-base">
+            {drawOpen
+              ? "Ihre Antworten bleiben anonym. Für die Verlosung brauchen wir nur Name, Praxis und E-Mail, getrennt von Ihren Antworten."
+              : "Alle Angaben sind freiwillig."}
+          </QuestionnaireDescription>
           {/* Every field on this step is optional; this marks the step as answered so it can be submitted. */}
           <QuestionnaireInput render={<input type="hidden" />} defaultValue="ja" />
 
           <FieldGroup className="gap-8">
-            <fieldset className="space-y-3">
-              <legend className="mb-3 text-lg font-medium">Ihre Fachrichtung</legend>
-              <RadioGroup
-                name="fachrichtung"
-                className="gap-3 sm:grid-cols-2"
-                onValueChange={(value) => setFachrichtung(String(value))}
-              >
-                {fachrichtungOptions.map((option, i) => (
-                  <ChoiceCard key={option} value={option} id={`fachrichtung-${i}`} />
-                ))}
-              </RadioGroup>
-              <OtherText name="fachrichtungAndere" show={fachrichtung === "Andere"} label="Welche Fachrichtung?" />
-            </fieldset>
-
-            <fieldset className="space-y-3">
-              <legend className="mb-3 text-lg font-medium">Wie groß ist Ihr Praxisteam?</legend>
-              <RadioGroup name="groesse" className="gap-3 sm:grid-cols-3">
-                {groesseOptions.map((option, i) => (
-                  <ChoiceCard key={option} value={option} id={`groesse-${i}`} />
-                ))}
-              </RadioGroup>
-            </fieldset>
-
-            <Field>
-              <FieldLabel htmlFor="survey-email" className="text-lg font-medium">
-                Ihre E-Mail-Adresse
-              </FieldLabel>
-              <FieldDescription className="text-base">
-                Nur nötig, wenn Sie unten etwas ankreuzen. Sonst lassen Sie das Feld einfach leer.
-              </FieldDescription>
-              <Input id="survey-email" name="email" type="email" autoComplete="email" className={inputClass} />
-            </Field>
-
-            <Field orientation="horizontal" className="items-start">
-              <Checkbox id="survey-consent" name="einwilligung" value="ja" className="mt-1 size-5" />
-              <FieldLabel htmlFor="survey-consent" className="text-base leading-snug font-normal">
-                <span>
-                  Schicken Sie mir die Ergebnisse der Umfrage. Mehr dazu im{" "}
-                  <Link href="/datenschutz" className="text-primary underline underline-offset-4">
-                    Hinweis zum Datenschutz
-                  </Link>
-                  .
-                </span>
-              </FieldLabel>
-            </Field>
-
             {drawOpen && (
-              <div className="rounded-xl border bg-muted/30 p-5">
+              <div className="rounded-xl border-2 border-primary/40 bg-primary/5 p-4 sm:p-5">
                 <Field orientation="horizontal" className="items-start">
                   <Checkbox
                     id="survey-draw"
                     name="verlosung"
                     value="ja"
-                    className="mt-1 size-5"
                     checked={draw}
                     onCheckedChange={(checked) => setDraw(checked === true)}
+                    className="mt-1 size-6"
                   />
                   <FieldLabel htmlFor="survey-draw" className="text-base leading-snug font-normal">
                     <span>
-                      <span className="flex items-center gap-2 font-medium">
-                        <GiftIcon className="size-4 text-primary" aria-hidden />
-                        Ich möchte an der Verlosung teilnehmen.
+                      <span className="flex items-center gap-2 text-lg font-semibold">
+                        <GiftIcon className="size-5 shrink-0 text-primary" aria-hidden />
+                        Ja, ich mache bei der Verlosung mit.
                       </span>
                       <span className="mt-1 block text-muted-foreground">
-                        Zu gewinnen: {campaign.prize.title} (Wert {campaign.prize.value}).
+                        Zu gewinnen: {campaign.prize.title} (Wert {campaign.prize.value}). Auslosung am{" "}
+                        {campaign.drawLabel}.
                       </span>
                     </span>
                   </FieldLabel>
                 </Field>
-
                 {draw && (
-                  <div className="mt-5 space-y-5">
-                    <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="mt-5 space-y-4">
+                    <div className="grid gap-4 sm:grid-cols-2">
                       <Field>
                         <FieldLabel htmlFor="survey-name" className="text-base font-medium">
                           Ihr Name
@@ -368,7 +332,34 @@ export function Survey() {
             )}
 
             <Field orientation="horizontal" className="items-start">
-              <Checkbox id="survey-newsletter" name="newsletter" value="ja" className="mt-1 size-5" />
+              <Checkbox
+                id="survey-consent"
+                name="einwilligung"
+                value="ja"
+                checked={wantsResults}
+                onCheckedChange={(checked) => setWantsResults(checked === true)}
+                className="mt-1 size-5"
+              />
+              <FieldLabel htmlFor="survey-consent" className="text-base leading-snug font-normal">
+                <span>
+                  Schicken Sie mir die Ergebnisse der Umfrage. Mehr dazu im{" "}
+                  <Link href="/datenschutz" className="text-primary underline underline-offset-4">
+                    Hinweis zum Datenschutz
+                  </Link>
+                  .
+                </span>
+              </FieldLabel>
+            </Field>
+
+            <Field orientation="horizontal" className="items-start">
+              <Checkbox
+                id="survey-newsletter"
+                name="newsletter"
+                value="ja"
+                checked={wantsNewsletter}
+                onCheckedChange={(checked) => setWantsNewsletter(checked === true)}
+                className="mt-1 size-5"
+              />
               <FieldLabel htmlFor="survey-newsletter" className="text-base leading-snug font-normal">
                 <span>
                   <a
@@ -384,6 +375,45 @@ export function Survey() {
                 </span>
               </FieldLabel>
             </Field>
+
+            {/* Only asked when something above needs it, so nobody is asked for an address for no reason. */}
+            {needsEmail && (
+              <Field>
+                <FieldLabel htmlFor="survey-email" className="text-lg font-medium">
+                  Ihre E-Mail-Adresse
+                </FieldLabel>
+                <FieldDescription className="text-base">
+                  Nur für das, was Sie oben angekreuzt haben.
+                </FieldDescription>
+                <Input id="survey-email" name="email" type="email" autoComplete="email" className={inputClass} />
+              </Field>
+            )}
+
+            <div className="space-y-6 border-t pt-6">
+              <p className="text-base text-muted-foreground">Freiwillig, hilft uns bei der Auswertung:</p>
+            <fieldset className="space-y-3">
+              <legend className="mb-3 text-lg font-medium">Ihre Fachrichtung</legend>
+              <RadioGroup
+                name="fachrichtung"
+                className="gap-3 sm:grid-cols-2"
+                onValueChange={(value) => setFachrichtung(String(value))}
+              >
+                {fachrichtungOptions.map((option, i) => (
+                  <ChoiceCard key={option} value={option} id={`fachrichtung-${i}`} />
+                ))}
+              </RadioGroup>
+              <OtherText name="fachrichtungAndere" show={fachrichtung === "Andere"} label="Welche Fachrichtung?" />
+            </fieldset>
+
+            <fieldset className="space-y-3">
+              <legend className="mb-3 text-lg font-medium">Wie groß ist Ihr Praxisteam?</legend>
+              <RadioGroup name="groesse" className="gap-3 sm:grid-cols-3">
+                {groesseOptions.map((option, i) => (
+                  <ChoiceCard key={option} value={option} id={`groesse-${i}`} />
+                ))}
+              </RadioGroup>
+            </fieldset>
+            </div>
           </FieldGroup>
         </QuestionnaireItem>
 
