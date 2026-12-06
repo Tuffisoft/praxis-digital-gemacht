@@ -4,9 +4,9 @@ import { GiftIcon } from "lucide-react"
 
 import { campaign } from "@/content/campaign"
 
-import { PrimaryLink, SecondaryLink } from "./blocks"
+import { PrimaryLink } from "./blocks"
 
-/** December campaign on the homepage: survey, prize, and a pointer to the demo practice. */
+/** December campaign on the homepage: survey and prize, one button (the survey). */
 export function CampaignTeaser() {
   if (!campaign.active) return null
   return (
@@ -23,12 +23,8 @@ export function CampaignTeaser() {
           Beantworten Sie drei kurze Fragen zu Ihrem Praxisalltag. Unter allen Praxen, die mitmachen, verlosen wir{" "}
           {campaign.prize.short}. {campaign.prize.sentence}
         </p>
-        <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
-          Wie einfach Ihr Alltag damit werden kann, sehen Sie in unserer Beispielpraxis.
-        </p>
         <div className="mt-7 flex flex-wrap gap-3">
           <PrimaryLink href="/umfrage">Zur Umfrage, 2 Minuten</PrimaryLink>
-          <SecondaryLink href="/beispielpraxis">Beispielpraxis ausprobieren</SecondaryLink>
         </div>
         <p className="mt-4 text-sm text-muted-foreground">
           Teilnahme kostenlos.{" "}

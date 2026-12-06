@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CheckIcon } from "lucide-react";
+import { ArrowRightIcon, CheckIcon, GiftIcon } from "lucide-react";
 
 import {
   Container,
@@ -79,6 +79,19 @@ export default function HomePage() {
       <div className="border-b bg-muted/40">
         <Container className="py-14 sm:py-20">
           <HomeHero>
+            {campaign.active && (
+              <Link
+                href="/umfrage"
+                className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary/15 sm:text-base"
+              >
+                <GiftIcon className="size-4 shrink-0" aria-hidden />
+                <span>
+                  Winter-Aktion: Praxis-Website im Wert von{" "}
+                  {campaign.prize.value} gewinnen
+                </span>
+                <ArrowRightIcon className="size-4 shrink-0" aria-hidden />
+              </Link>
+            )}
             <h1 className="font-heading text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
               Ihre Praxis,{" "}
               <span className="text-primary">digital gemacht.</span>
@@ -98,14 +111,39 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <PrimaryLink href="/kontakt">Erstgespräch anfragen</PrimaryLink>
-              <SecondaryLink href="/beispielpraxis">Beispielpraxis ansehen</SecondaryLink>
-            </div>
-            <p className="mt-4 max-w-xl text-sm text-muted-foreground">
-              Wir melden uns {site.replyTime} und hören erst einmal zu.
-              Ein Angebot von Studio Fi aus Lage.
-            </p>
+            {campaign.active ? (
+              <>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <PrimaryLink href="/umfrage">
+                    <GiftIcon className="size-5" aria-hidden />
+                    Mitmachen: 3 Fragen, 2 Minuten
+                  </PrimaryLink>
+                  <SecondaryLink href="/kontakt">Erstgespräch anfragen</SecondaryLink>
+                </div>
+                <p className="mt-4 max-w-xl text-sm text-muted-foreground">
+                  Unter allen Praxen, die bis {campaign.endsLabel} mitmachen,
+                  verlosen wir {campaign.prize.short}. Teilnahme kostenlos.{" "}
+                  <Link
+                    href="/umfrage/teilnahmebedingungen"
+                    className="underline underline-offset-4 hover:text-foreground"
+                  >
+                    Teilnahmebedingungen
+                  </Link>
+                  . Ein Angebot von Studio Fi aus Lage.
+                </p>
+              </>
+            ) : (
+              <>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <PrimaryLink href="/kontakt">Erstgespräch anfragen</PrimaryLink>
+                  <SecondaryLink href="/beispielpraxis">Beispielpraxis ansehen</SecondaryLink>
+                </div>
+                <p className="mt-4 max-w-xl text-sm text-muted-foreground">
+                  Wir melden uns {site.replyTime} und hören erst einmal zu.
+                  Ein Angebot von Studio Fi aus Lage.
+                </p>
+              </>
+            )}
           </HomeHero>
         </Container>
       </div>
