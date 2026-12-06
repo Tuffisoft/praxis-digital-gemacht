@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { GiftIcon, HeartHandshakeIcon } from "lucide-react"
 import { startTransition, useActionState, useEffect, useRef, useState } from "react"
+import { track } from "@vercel/analytics"
 
 import { Alert, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
@@ -92,7 +93,15 @@ export function Survey() {
 
   useEffect(() => {
     if (state.status !== "idle") area.current?.focus()
+    // Funnel analytics (Vercel → Analytics → Events). No answers or personal data.
+    if (state.status === "success") track("Umfrage gesendet", { verlosung: state.draw ? "ja" : "nein" })
+    if (state.status === "error") track("Umfrage Fehler", { grund: state.reason ?? "unbekannt" })
   }, [state])
+
+  // Which question people reach, to see where they stop.
+  useEffect(() => {
+    if (started) track("Umfrage Schritt", { schritt: `${index + 1} ${current}` })
+  }, [current, started, index])
 
   // On a new step, bring the top of the survey back into view if the visitor had scrolled down.
   useEffect(() => {
@@ -145,6 +154,7 @@ export function Survey() {
           onClick={() => {
             setStartedAt(Date.now())
             setDrawOpen(campaignOpen())
+            track("Umfrage gestartet")
           }}
         >
           Jetzt Umfrage starten
@@ -168,6 +178,7 @@ export function Survey() {
           // The questionnaire validates every step first and only then lets the submit through.
           event.preventDefault()
           const data = new FormData(event.currentTarget)
+          track("Umfrage abgeschickt", { verlosung: data.get("verlosung") ? "ja" : "nein" })
           startTransition(() => formAction(data))
         }}
         className="gap-6"
