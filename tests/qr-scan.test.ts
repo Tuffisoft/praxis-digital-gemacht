@@ -34,6 +34,21 @@ test("the target is the survey with UTM parameters on the same site", () => {
   );
 });
 
+test("door-card codes lead to their own page; other codes to the survey", () => {
+  assert.equal(
+    scanTarget("https://praxis-digital-gemacht.de/q/CHECK-LAGE", "CHECK-LAGE"),
+    "https://praxis-digital-gemacht.de/website-check?utm_source=flyer&utm_medium=print&utm_campaign=website-check",
+  );
+  assert.equal(
+    scanTarget("https://praxis-digital-gemacht.de/q/pilot-01", "pilot-01"),
+    "https://praxis-digital-gemacht.de/pilotpraxen?utm_source=flyer&utm_medium=print&utm_campaign=pilotpraxen",
+  );
+  assert.equal(
+    scanTarget("https://praxis-digital-gemacht.de/q/FACEBOOK", "FACEBOOK"),
+    "https://praxis-digital-gemacht.de/umfrage?utm_source=flyer&utm_medium=print&utm_campaign=winter-aktion",
+  );
+});
+
 test("report: sends only eventId, source, code and scannedAt, with the bearer key", async () => {
   let sent: { url: string; init: RequestInit } | undefined;
   const fetchImpl = (async (url: string, init: RequestInit) => {

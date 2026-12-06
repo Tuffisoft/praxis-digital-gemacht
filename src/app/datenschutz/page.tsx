@@ -112,6 +112,17 @@ export default function DatenschutzPage() {
             wie Sie sich abmelden.
           </p>
 
+          <h2>Website-Check und Pilotpraxen</h2>
+          <p>
+            Wenn Sie einen kostenlosen Website-Check anfragen oder sich als Pilotpraxis melden, verarbeiten wir Ihre
+            Angaben, um Ihre Anfrage zu bearbeiten (Art. 6 Abs. 1 lit. b DSGVO). Nötig sind beim Website-Check nur die
+            Adresse Ihrer Website (oder, ohne Website, Praxis und Ort) und eine E-Mail-Adresse, bei den Pilotpraxen
+            Praxis und Ort sowie eine E-Mail-Adresse oder Telefonnummer. Alles andere ist freiwillig. Anrufen dürfen wir
+            Sie nur, wenn Sie das gesondert ankreuzen (Art. 6 Abs. 1 lit. a DSGVO). Die E-Mails verschicken wir ebenfalls
+            über Resend (siehe oben). Wir geben Ihre Angaben nicht weiter und schicken Ihnen keinen Newsletter. Wird aus
+            Ihrer Anfrage kein Auftrag, löschen wir Ihre Angaben spätestens 3 Monate nach Ihrer Anfrage.
+          </p>
+
           <h2>Blog und Ratgeber</h2>
           <p>
             Beiträge, Bilder und Ratgeber liegen als Dateien auf unserem eigenen Server und werden über unsere eigene

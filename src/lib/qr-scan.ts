@@ -45,10 +45,21 @@ export function isBotOrPreview(method: string, userAgent: string | null | undefi
   return BOT.test(userAgent ?? "");
 }
 
+/**
+ * Door cards for the two offers carry their own codes: CHECK-… goes to the website check,
+ * PILOT-… to the pilot practices page. Every other code goes to the survey, as before.
+ */
+export const SCAN_OFFER_PATHS: ReadonlyArray<{ prefix: string; path: string; campaign: string }> = [
+  { prefix: "CHECK", path: "/website-check", campaign: "website-check" },
+  { prefix: "PILOT", path: "/pilotpraxen", campaign: "pilotpraxen" },
+];
+
 /** The landing page with UTM parameters, on the same site as the request. */
-export function scanTarget(requestUrl: string): string {
-  const target = new URL(SCAN_LANDING_PATH, requestUrl);
+export function scanTarget(requestUrl: string, code?: string): string {
+  const offer = code ? SCAN_OFFER_PATHS.find((o) => code.toUpperCase().startsWith(o.prefix)) : undefined;
+  const target = new URL(offer?.path ?? SCAN_LANDING_PATH, requestUrl);
   for (const [key, value] of Object.entries(SCAN_UTM)) target.searchParams.set(key, value);
+  if (offer) target.searchParams.set("utm_campaign", offer.campaign);
   return target.toString();
 }
 
@@ -144,9 +155,9 @@ export function handleScan(
   rawCode: string | null | undefined,
   deps: { schedule: (task: () => Promise<unknown>) => void; report: (scan: { code?: string }) => Promise<unknown> },
 ): Response {
-  const location = scanTarget(request.url);
+  const code = parseScanCode(rawCode);
+  const location = scanTarget(request.url, code);
   if (!isBotOrPreview(request.method, request.headers.get("user-agent"))) {
-    const code = parseScanCode(rawCode);
     try {
       deps.schedule(async () => {
         try {
