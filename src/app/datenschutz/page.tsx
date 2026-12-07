@@ -90,9 +90,13 @@ export default function DatenschutzPage() {
             Resend ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). Damit wir Ihre Anfrage
             bearbeiten können, speichern wir sie außerdem in unserer Kundenverwaltung bei Studio Fi, zusammen mit dem
             Kanal, über den Sie uns gefunden haben: aus dem Link, über den Sie gekommen sind, oder aus Ihrer
-            freiwilligen Angabe im Formular. Wir löschen Ihre Anfrage,
-            sobald sie erledigt ist, es sei denn, gesetzliche Aufbewahrungspflichten gelten, zum Beispiel weil daraus
-            ein Auftrag wird.
+            freiwilligen Angabe im Formular. Die Kundenverwaltung läuft ebenfalls bei Vercel (siehe „Hosting“); die
+            Daten liegen in einer Datenbank der Neon, LLC, einem Unternehmen der Databricks, Inc., San Francisco, USA,
+            in einem Rechenzentrum in Frankfurt am Main. Mit dem Anbieter besteht ein Vertrag zur Auftragsverarbeitung.
+            Ein Zugriff aus den USA ist möglich. Databricks ist nach dem EU-US Data Privacy Framework zertifiziert
+            (Art. 45 DSGVO). Wird aus Ihrer Anfrage kein Auftrag, löschen wir sie spätestens 3 Monate nach Ihrer
+            letzten Anfrage automatisch. Wird daraus ein Auftrag, bewahren wir die Angaben so lange auf, wie
+            gesetzliche Aufbewahrungspflichten es verlangen.
           </p>
 
           <h2>Umfrage</h2>
@@ -129,7 +133,8 @@ export default function DatenschutzPage() {
             Praxis und Ort sowie eine E-Mail-Adresse oder Telefonnummer. Alles andere ist freiwillig. Anrufen dürfen wir
             Sie nur, wenn Sie das gesondert ankreuzen (Art. 6 Abs. 1 lit. a DSGVO). Die E-Mails verschicken wir ebenfalls
             über Resend und speichern die Anfrage in unserer Kundenverwaltung (siehe oben). Wir geben Ihre Angaben nicht weiter und schicken Ihnen keinen Newsletter. Wird aus
-            Ihrer Anfrage kein Auftrag, löschen wir Ihre Angaben spätestens 3 Monate nach Ihrer Anfrage.
+            Ihrer Anfrage kein Auftrag, löschen wir Ihre Angaben spätestens 3 Monate nach Ihrer Anfrage, auch in
+            unserer Kundenverwaltung.
           </p>
 
           <h2>Blog und Ratgeber</h2>
