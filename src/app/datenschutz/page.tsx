@@ -69,6 +69,12 @@ export default function DatenschutzPage() {
             Kürzel für die aufgerufene Seite übermittelt, keine Cookies gesetzt und keine Angaben zu Ihrer Person, Ihrem
             Gerät oder Browser weitergegeben.
           </p>
+          <p>
+            Kommen Sie über einen Link aus einer unserer Anzeigen oder Beiträge auf die Website, etwa auf Instagram oder
+            Facebook, zählen wir den Aufruf auf dieselbe Weise. Übermittelt werden nur der Zeitpunkt, der Kanal (zum
+            Beispiel „instagram“) und der Name der Anzeige aus dem Link. Kennungen der Werbenetzwerke, Cookies und
+            Angaben zu Ihrem Gerät oder Browser werden nicht weitergegeben.
+          </p>
 
           <h2>Vorlesefunktion</h2>
           <p>
@@ -81,7 +87,10 @@ export default function DatenschutzPage() {
             Wenn Sie uns über das Formular schreiben, verarbeiten wir Ihre Angaben, um Ihre Anfrage zu beantworten
             (Art. 6 Abs. 1 lit. b DSGVO). Für den Versand der E-Mails nutzen wir den Dienst Resend der Plus Five Five, Inc., San Francisco, USA. Mit
             Resend besteht ein Vertrag zur Auftragsverarbeitung. Eine Übermittlung von Daten in die USA ist möglich.
-            Resend ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). Wir löschen Ihre Anfrage,
+            Resend ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). Damit wir Ihre Anfrage
+            bearbeiten können, speichern wir sie außerdem in unserer Kundenverwaltung bei Studio Fi, zusammen mit dem
+            Kanal, über den Sie uns gefunden haben: aus dem Link, über den Sie gekommen sind, oder aus Ihrer
+            freiwilligen Angabe im Formular. Wir löschen Ihre Anfrage,
             sobald sie erledigt ist, es sei denn, gesetzliche Aufbewahrungspflichten gelten, zum Beispiel weil daraus
             ein Auftrag wird.
           </p>
@@ -119,7 +128,7 @@ export default function DatenschutzPage() {
             Adresse Ihrer Website (oder, ohne Website, Praxis und Ort) und eine E-Mail-Adresse, bei den Pilotpraxen
             Praxis und Ort sowie eine E-Mail-Adresse oder Telefonnummer. Alles andere ist freiwillig. Anrufen dürfen wir
             Sie nur, wenn Sie das gesondert ankreuzen (Art. 6 Abs. 1 lit. a DSGVO). Die E-Mails verschicken wir ebenfalls
-            über Resend (siehe oben). Wir geben Ihre Angaben nicht weiter und schicken Ihnen keinen Newsletter. Wird aus
+            über Resend und speichern die Anfrage in unserer Kundenverwaltung (siehe oben). Wir geben Ihre Angaben nicht weiter und schicken Ihnen keinen Newsletter. Wird aus
             Ihrer Anfrage kein Auftrag, löschen wir Ihre Angaben spätestens 3 Monate nach Ihrer Anfrage.
           </p>
 
