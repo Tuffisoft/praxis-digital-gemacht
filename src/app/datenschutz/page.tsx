@@ -87,16 +87,11 @@ export default function DatenschutzPage() {
             Wenn Sie uns über das Formular schreiben, verarbeiten wir Ihre Angaben, um Ihre Anfrage zu beantworten
             (Art. 6 Abs. 1 lit. b DSGVO). Für den Versand der E-Mails nutzen wir den Dienst Resend der Plus Five Five, Inc., San Francisco, USA. Mit
             Resend besteht ein Vertrag zur Auftragsverarbeitung. Eine Übermittlung von Daten in die USA ist möglich.
-            Resend ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). Damit wir Ihre Anfrage
-            bearbeiten können, speichern wir sie außerdem in unserer Kundenverwaltung bei Studio Fi, zusammen mit dem
-            Kanal, über den Sie uns gefunden haben: aus dem Link, über den Sie gekommen sind, oder aus Ihrer
-            freiwilligen Angabe im Formular. Die Kundenverwaltung läuft ebenfalls bei Vercel (siehe „Hosting“); die
-            Daten liegen in einer Datenbank der Neon, LLC, einem Unternehmen der Databricks, Inc., San Francisco, USA,
-            in einem Rechenzentrum in Frankfurt am Main. Mit dem Anbieter besteht ein Vertrag zur Auftragsverarbeitung.
-            Ein Zugriff aus den USA ist möglich. Databricks ist nach dem EU-US Data Privacy Framework zertifiziert
-            (Art. 45 DSGVO). Wird aus Ihrer Anfrage kein Auftrag, löschen wir sie spätestens 3 Monate nach Ihrer
-            letzten Anfrage automatisch. Wird daraus ein Auftrag, bewahren wir die Angaben so lange auf, wie
-            gesetzliche Aufbewahrungspflichten es verlangen.
+            Resend ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). Wir löschen Ihre Anfrage,
+            sobald sie erledigt ist, es sei denn, gesetzliche Aufbewahrungspflichten gelten, zum Beispiel weil daraus
+            ein Auftrag wird. Ihre Anfrage speichern wir außerdem in unserer Kundenverwaltung bei Studio Fi, damit wir
+            sie beantworten und nachverfolgen können. Auch dort gilt: Wird aus Ihrer Anfrage kein Auftrag, löschen wir
+            sie spätestens 3 Monate nach Ihrer Anfrage.
           </p>
 
           <h2>Umfrage</h2>
@@ -133,9 +128,8 @@ export default function DatenschutzPage() {
             Adresse Ihrer Website (oder, ohne Website, Praxis und Ort) und eine E-Mail-Adresse, bei den Pilotpraxen
             Praxis und Ort sowie eine E-Mail-Adresse oder Telefonnummer. Alles andere ist freiwillig. Anrufen dürfen wir
             Sie nur, wenn Sie das gesondert ankreuzen (Art. 6 Abs. 1 lit. a DSGVO). Die E-Mails verschicken wir ebenfalls
-            über Resend und speichern die Anfrage in unserer Kundenverwaltung (siehe oben). Wir geben Ihre Angaben nicht weiter und schicken Ihnen keinen Newsletter. Wird aus
-            Ihrer Anfrage kein Auftrag, löschen wir Ihre Angaben spätestens 3 Monate nach Ihrer Anfrage, auch in
-            unserer Kundenverwaltung.
+            über Resend (siehe oben) und speichern die Anfrage in unserer Kundenverwaltung bei Studio Fi. Wir geben Ihre Angaben nicht weiter und schicken Ihnen keinen Newsletter. Wird aus
+            Ihrer Anfrage kein Auftrag, löschen wir Ihre Angaben spätestens 3 Monate nach Ihrer Anfrage.
           </p>
 
           <h2>Blog und Ratgeber</h2>
