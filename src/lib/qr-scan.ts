@@ -74,7 +74,7 @@ type Log = (message: string) => void;
  */
 export async function reportScan(
   config: ScanReportConfig,
-  scan: { code?: string },
+  scan: { code?: string; source?: string },
   options: {
     fetchImpl?: typeof fetch;
     timeoutMs?: number;
@@ -92,7 +92,7 @@ export async function reportScan(
   }
   const body: Record<string, string> = {
     eventId: options.eventId ?? crypto.randomUUID(),
-    source: SCAN_SOURCE,
+    source: scan.source ?? SCAN_SOURCE,
     scannedAt: (options.now ?? new Date()).toISOString(),
   };
   if (scan.code) body.code = scan.code;
@@ -211,4 +211,45 @@ export function directVisitCode(request: DirectVisitRequest): string | undefined
   if (header("next-router-prefetch") || header("rsc")) return undefined;
   if (isBotOrPreview(request.method, header("user-agent"))) return undefined;
   return code;
+}
+
+/** utm_source values from ad and post links, and how Studio Fi names the channel. */
+const AD_SOURCES: Record<string, string> = {
+  instagram: "instagram",
+  ig: "instagram",
+  facebook: "facebook",
+  fb: "facebook",
+  meta: "facebook",
+  google: "google",
+  email: "email",
+  newsletter: "email",
+  linkedin: "linkedin",
+  tiktok: "tiktok",
+};
+
+/** The channel for a utm_source value, or undefined for unknown ones and for flyers (counted on /q). */
+export function adSource(raw: string | null | undefined): string | undefined {
+  if (!raw) return undefined;
+  return AD_SOURCES[raw.trim().toLowerCase()];
+}
+
+/**
+ * A visit that arrives through a tracked ad or post link (utm_source=instagram …), counted in
+ * Studio Fi under that channel with the ad name (utm_content) as its code. Only the channel, the
+ * ad name and the time are sent; never the visitor's address, device or the ad network's click id.
+ */
+export function adVisit(request: DirectVisitRequest): { source: string; code?: string } | undefined {
+  if (request.method.toUpperCase() !== "GET") return undefined;
+  const url = new URL(request.url);
+  const source = adSource(url.searchParams.get("utm_source"));
+  if (!source) return undefined;
+  if (url.searchParams.get("utm_medium")?.toLowerCase() === "print") return undefined;
+  const header = (name: string) => request.headers.get(name);
+  const dest = header("sec-fetch-dest");
+  if (dest && dest !== "document") return undefined;
+  if (/prefetch|prerender/i.test(`${header("sec-purpose") ?? ""} ${header("purpose") ?? ""}`)) return undefined;
+  if (header("next-router-prefetch") || header("rsc")) return undefined;
+  if (isBotOrPreview(request.method, header("user-agent"))) return undefined;
+  const code = parseScanCode(url.searchParams.get("utm_content"));
+  return code ? { source, code } : { source };
 }

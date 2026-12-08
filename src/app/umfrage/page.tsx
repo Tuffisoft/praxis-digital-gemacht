@@ -1,11 +1,11 @@
 import type { Metadata } from "next"
-import { ClockIcon, GiftIcon, HeartIcon, LayoutGridIcon } from "lucide-react"
+import { ClockIcon, HeartIcon, LayoutGridIcon } from "lucide-react"
 
 import { Container, PageHeader } from "@/components/site/blocks"
 import { campaign } from "@/content/campaign"
 
 import { PrizeCard } from "./prize-card"
-import { Survey } from "./survey"
+import { UmfrageFlow } from "./umfrage-flow"
 
 export const metadata: Metadata = {
   title: "Umfrage für Heilmittelpraxen",
@@ -36,24 +36,23 @@ const points = [
 export default function UmfragePage() {
   return (
     <>
-      <PageHeader
-        title="Was macht Ihren Praxisalltag schwer?"
-        lead="Ihre Erfahrung zählt. Drei kurze Fragen, etwa eine Minute – auf Wunsch anonym."
-      >
-        {campaign.active && (
-          <p className="mt-3 flex max-w-xs items-start gap-2 text-sm font-semibold text-primary sm:max-w-none sm:text-base">
-            <GiftIcon className="mt-0.5 size-5 shrink-0" aria-hidden />
-            <span>
-              Mit etwas Glück gewinnen Sie eine Praxis-Website im Wert von {campaign.prize.value}.
-            </span>
-          </p>
-        )}
-      </PageHeader>
+      {campaign.active ? (
+        <PageHeader
+          // Non-breaking space, so "1.890 €" stays on one line.
+          title={`Website im Wert von ${campaign.prize.value.replace(" ", "\u00a0")} gewinnen`}
+          lead="Praxisname und E-Mail eintragen, fertig. Die drei Fragen darunter sind freiwillig."
+        />
+      ) : (
+        <PageHeader
+          title="Was macht Ihren Praxisalltag schwer?"
+          lead="Ihre Erfahrung zählt. Drei kurze Fragen, etwa eine Minute – auf Wunsch anonym."
+        />
+      )}
 
       <Container className="py-8 sm:py-12">
         <div className="grid min-w-0 gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
           <div className="self-start min-w-0">
-            <Survey />
+            <UmfrageFlow />
           </div>
 
           <div className="min-w-0">

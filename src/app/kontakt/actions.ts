@@ -38,6 +38,16 @@ const text = (formData: FormData, key: string) => {
   return typeof value === "string" && value.trim() !== "" ? value : undefined
 }
 
+/** Sends the enquiry to the Studio Fi CRM after the visitor has their answer. Server env only. */
+function sendToCrm(enquiry: Enquiry) {
+  after(() =>
+    reportEnquiry(
+      { url: process.env.STUDIO_FI_URL, apiKey: process.env.STUDIO_FI_CAMPAIGNS_API_KEY, campaign: process.env.STUDIO_FI_CAMPAIGN },
+      enquiry,
+    ),
+  )
+}
+
 export async function sendContact(_prev: ContactState, formData: FormData): Promise<ContactState> {
   const values = {
     name: text(formData, "name") ?? "",
@@ -46,6 +56,7 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
     email: text(formData, "email") ?? "",
     phone: text(formData, "phone") ?? "",
     message: text(formData, "message") ?? "",
+    heardFrom: text(formData, "heardFrom") ?? "",
   }
 
   if (looksLikeSpam(formData)) {
@@ -145,6 +156,22 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
       ].join("\n"),
     })
     .catch((err) => console.error("Contact form: confirmation failed", err))
+
+  sendToCrm({
+    form: "kontakt",
+    name: data.name,
+    practice: data.practice,
+    profession: data.profession,
+    email: data.email,
+    phone: data.phone,
+    message: data.message,
+    ...enquiryChannel({
+      utmSource: text(formData, "utmSource"),
+      utmMedium: text(formData, "utmMedium"),
+      utmContent: text(formData, "utmContent"),
+      heardFrom: values.heardFrom,
+    }),
+  })
 
   return { status: "success" }
 }
