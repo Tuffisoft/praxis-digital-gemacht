@@ -29,6 +29,7 @@ export function CampaignTeaser() {
             label="Verlosung"
             title="Eine neue Website für Ihre Praxis"
             value={campaign.prize.value.replace(" ", " ")}
+            amount={campaign.prize.amount}
             footer={`Auslosung am ${campaign.drawLabel}`}
             className="mx-auto w-full max-w-md"
           />
