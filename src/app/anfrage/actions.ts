@@ -1,9 +1,11 @@
 "use server"
 
+import { after } from "next/server"
 import { Resend } from "resend"
 import { z } from "zod"
 
 import { pilotPractices, websiteCheck } from "@/content/offers"
+import { enquiryChannel, reportEnquiry, type Enquiry } from "@/lib/crm-enquiry"
 
 export type OfferKind = "check" | "pilot"
 
@@ -86,10 +88,20 @@ const text = (formData: FormData, key: string) => {
 
 const failed = "Ihre Anfrage konnte gerade nicht gesendet werden. Bitte versuchen Sie es in einem Moment noch einmal, oder rufen Sie uns an."
 
+/** Sends the enquiry to the Studio Fi CRM after the visitor has their answer. Server env only. */
+function sendToCrm(enquiry: Enquiry) {
+  after(() =>
+    reportEnquiry(
+      { url: process.env.STUDIO_FI_URL, apiKey: process.env.STUDIO_FI_CAMPAIGNS_API_KEY, campaign: process.env.STUDIO_FI_CAMPAIGN },
+      enquiry,
+    ),
+  )
+}
+
 export async function sendOfferRequest(_prev: OfferState, formData: FormData): Promise<OfferState> {
   const kind: OfferKind = formData.get("kind") === "pilot" ? "pilot" : "check"
   const values: Record<string, string> = {}
-  for (const key of ["name", "practice", "profession", "email", "phone", "website", "note"]) {
+  for (const key of ["name", "practice", "profession", "email", "phone", "website", "note", "heardFrom"]) {
     values[key] = text(formData, key) ?? ""
   }
 
@@ -196,6 +208,29 @@ export async function sendOfferRequest(_prev: OfferState, formData: FormData): P
       })
       .catch((err) => console.error("Offer request: confirmation failed", err))
   }
+
+  sendToCrm({
+    form: kind,
+    name: d.name,
+    practice: d.practice,
+    profession: d.profession,
+    email: d.email,
+    // Only with permission to call; otherwise the CRM must not suggest a call.
+    phone: d.phone && d.callOk ? d.phone : undefined,
+    message: [
+      kind === "check" ? `Website: ${d.noWebsite ? "noch keine Website" : d.website}` : "Bewerbung als Pilotpraxis",
+      d.phone && !d.callOk ? `Telefon ${d.phone} angegeben, aber KEIN Anruf erlaubt.` : "",
+      d.note ?? "",
+    ]
+      .filter(Boolean)
+      .join("\n\n"),
+    ...enquiryChannel({
+      utmSource: text(formData, "utmSource"),
+      utmMedium: text(formData, "utmMedium"),
+      utmContent: text(formData, "utmContent"),
+      heardFrom: values.heardFrom,
+    }),
+  })
 
   logOutcome(kind, "sent", { phone: !!d.phone, callOk: !!d.callOk, profession: d.profession ?? "-" })
   return { status: "success" }

@@ -13,6 +13,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import { HeardFromField } from "@/components/site/heard-from-field"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
 import { site } from "@/lib/site"
@@ -310,6 +311,8 @@ export function OfferForm({ kind, successText }: { kind: OfferKind; successText:
             className="min-h-24 px-3 py-2 text-base md:text-base"
           />
         </Field>
+
+        <HeardFromField id={`${kind}-heard-from`} defaultValue={v.heardFrom} />
 
         <Field orientation="horizontal" className="items-start" data-invalid={!!errors.privacy || undefined}>
           <Checkbox id={`${kind}-privacy`} name="privacy" value="ja" aria-invalid={!!errors.privacy} className="mt-1 size-5" />

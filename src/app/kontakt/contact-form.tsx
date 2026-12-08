@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
+import { HeardFromField } from "@/components/site/heard-from-field"
 import { site } from "@/lib/site"
 
 import { sendContact, type ContactState } from "./actions"
@@ -130,6 +131,8 @@ export function ContactForm() {
           />
           <FieldError>{errors.message}</FieldError>
         </Field>
+
+        <HeardFromField id="heard-from" defaultValue={v.heardFrom} />
 
         <Field orientation="horizontal" className="items-start" data-invalid={!!errors.privacy || undefined}>
           <Checkbox id="privacy" name="privacy" value="ja" aria-invalid={!!errors.privacy} className="mt-1 size-5" />
