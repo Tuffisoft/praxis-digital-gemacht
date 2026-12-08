@@ -5,8 +5,7 @@ import { Resend } from "resend"
 import { z } from "zod"
 
 import { pilotPractices, websiteCheck } from "@/content/offers"
-import { reportEnquiry } from "@/lib/crm-enquiry"
-import { SCAN_CAMPAIGN } from "@/lib/qr-scan"
+import { enquiryChannel, reportEnquiry, type Enquiry } from "@/lib/crm-enquiry"
 
 export type OfferKind = "check" | "pilot"
 
@@ -136,34 +135,6 @@ export async function sendOfferRequest(_prev: OfferState, formData: FormData): P
     logOutcome(kind, "invalid", { fields })
     return { status: "error", message: "Bitte prüfen Sie die markierten Felder.", errors, values, reason: `invalid:${fields}` }
   }
-
-  // Also store the request in the Studio Fi CRM, after the response. The email below stays the backup.
-  // Whether we may call goes into the message, so nobody calls without permission.
-  const valid = parsed.data as z.infer<typeof checkSchema>
-  after(() =>
-    reportEnquiry(
-      { url: process.env.STUDIO_FI_URL, apiKey: process.env.STUDIO_FI_CAMPAIGNS_API_KEY },
-      {
-        form: kind === "check" ? "website-check" : "pilotpraxis",
-        // The door cards for both offers belong to the winter campaign, like their QR scans.
-        campaign: process.env.STUDIO_FI_CAMPAIGN?.trim() || SCAN_CAMPAIGN,
-        name: valid.name,
-        company: valid.practice,
-        email: valid.email,
-        phone: valid.phone,
-        industry: valid.profession,
-        source: "website",
-        message: [
-          kind === "check" ? "Anfrage Website-Check" : "Bewerbung als Pilotpraxis",
-          ...(kind === "check" ? [`Website: ${valid.noWebsite ? "noch keine Website" : (valid.website ?? "–")}`] : []),
-          valid.phone ? `Anruf erlaubt: ${valid.callOk ? "ja (Einwilligung auf der Website)" : "NEIN, nur E-Mail"}` : "",
-          valid.note ? `Nachricht: ${valid.note}` : "",
-        ]
-          .filter(Boolean)
-          .join("\n"),
-      },
-    ),
-  )
 
   const apiKey = process.env.RESEND_API_KEY
   const to = process.env.CONTACT_TO_EMAIL
