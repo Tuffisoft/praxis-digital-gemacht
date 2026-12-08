@@ -1,0 +1,111 @@
+# digital gemacht – template plan
+
+Status: proposal for review (8 Dec 2026). No code changed yet.
+Goal: one code base, one config per industry. praxis-digital-gemacht.de stays exactly as it is.
+
+---
+
+## 1. What the repo looks like today
+
+- Next.js 16, App Router, content in `src/content/*.ts` (personas, professions, patients, packages, faq, offers, campaign) and Markdown in `content/blog` and `content/ratgeber` (edited with Pages CMS, `.pages.yml`).
+- Brand data in `src/lib/site.ts` (name, tagline, contact, nav).
+- **61 files** in `src/` use Praxis vocabulary (Praxis, Patient, Heilmittel, Therapie). The most: `personas.ts` (15), `e-rechnung/page.tsx` (13), `professions.ts` (12), `website-check/page.tsx` (12), `pakete/page.tsx` (11), `barrierefreiheit/page.tsx` (10), the homepage, the survey and the form actions.
+- Profession pages are four static folders (`/ergotherapie` …) that all render `<ProfessionPage slug=…>`.
+- The demo `/beispielpraxis` is about 2,000 lines of practice-specific code.
+- Colours are oklch tokens in `globals.css`.
+- **Enquiries currently go out by email via Resend** (`anfrage`, `kontakt`, `umfrage` actions). Only QR scans are reported to Studio Fi (`/api/campaigns/{id}/scans`). The brief says enquiries go to `POST /api/enquiries` with a brand key; I found no such call in this repo. See open question A.
+
+---
+
+## 2. Target structure
+
+```
+src/industries/
+  types.ts                 IndustryConfig type (+ zod schema, checked at build)
+  index.ts                 picks the industry from env INDUSTRY (default "praxis")
+  praxis/
+    site.ts                name, domain, tagline, brand key, contact, nav labels
+    wording.ts             vocabulary: Praxis/Betrieb, Patienten/Kunden, Behandlung/Auftrag …
+    segments.ts            today's professions.ts (sub-industries)
+    personas.ts
+    audience.ts            today's patients.ts (customers' view)
+    replaces.ts            „Das brauchen Sie nicht mehr" (empty for Praxis = section hidden)
+    packages.ts
+    faq.ts
+    offers.ts, campaign.ts
+    theme.css              colour tokens
+  handwerk/
+    …same files…
+content/
+  praxis/blog, praxis/ratgeber      (moved from content/blog, content/ratgeber)
+  handwerk/blog, handwerk/ratgeber
+public/
+  shared/                  Fi mascot, icons
+  praxis/team, praxis/patients …
+  handwerk/team …
+src/app/[segment]/page.tsx       one dynamic route; generateStaticParams from segments → same URLs as today
+src/app/beispielpraxis/          stays for Praxis
+src/app/beispielbetrieb/         Handwerk demo, smaller (see §5)
+```
+
+**How an industry is chosen:** one Vercel project per domain, all pointing at this repo, each with `INDUSTRY=praxis|handwerk|…`. The value is read at build time, so each deploy is fully static for its industry and unused industries are not shipped. `next.config.ts` uses it to set redirects (e.g. a `/beispielpraxis` request on handwerk → 404) and to pick the content folder.
+
+**Why not one multi-domain deployment with middleware?** Possible, but every page becomes host-dependent, which complicates caching, sitemaps and analytics, and a bug can leak Praxis wording onto Handwerk. Separate projects are simpler and the failure is contained. Cost: one more Vercel project per domain.
+
+---
+
+## 3. Steps (each one its own pull request)
+
+1. **Freeze Praxis.** Build today's site and save the rendered HTML of every route from the sitemap as a baseline. Add a test that rebuilds and compares (ignoring build IDs and timestamps). This is the safety net for everything that follows.
+2. **Move Praxis content into `src/industries/praxis/`** without changing a word. Components read from the active config. Baseline diff must be empty.
+3. **Extract hard-coded wording** from the 61 files into `wording.ts` and per-page copy blocks, file by file. Baseline diff empty after each batch.
+4. **Dynamic segment route** replacing the four folders; same URLs, same output.
+5. **Theme and assets per industry**; move Markdown into `content/praxis/`, update `.pages.yml`.
+6. **New optional sections:** `ReplacesSection` („Das brauchen Sie nicht mehr") with date and sources per row, and the CRM brand key in forms. Hidden for Praxis unless you want it there too.
+7. **Add `handwerk/`** with the content from `handwerk-inhalt.md`, second Vercel project, preview URL for review.
+8. **Handwerk demo** (`/beispielbetrieb`).
+
+Steps 1–6 change nothing visible on Praxis. Step 7 is the first thing you'll see.
+
+---
+
+## 4. What goes into an industry config
+
+| Field | Praxis | Handwerk |
+|---|---|---|
+| `site.name` / domain | Praxis digital gemacht | Handwerk digital gemacht |
+| `brandKey` | PRAXIS_DIGITAL_GEMACHT | HANDWERK_DIGITAL_GEMACHT |
+| `wording.business` | Praxis | Betrieb |
+| `wording.audience` | Patientinnen und Patienten | Kundinnen und Kunden |
+| `wording.request` | Terminanfrage | Anfrage mit Fotos |
+| `segments` | Ergo, Logo, Physio, Podo | Elektro, SHK, Tischlerei, Maler, Garten, Dach, Reinigung |
+| `personas` | Anna, Kalli, Hektor, Thea | Jonas, Mira, Otto, Lene, Bruno |
+| `audience` | patients | customers' view |
+| `replaces` | – | portals, builder, reviews, Excel |
+| `packages` | Schaufenster / Praxis / Komplett | Schaufenster / Werkstatt / Komplett |
+| `formFields` | Verordnung, Wunschzeiten | Gewerk, Ort, Fotos, Maße, Dringlichkeit |
+| `demo` | /beispielpraxis | /beispielbetrieb |
+| `legalPages` | HWG notes | DL-InfoV notes |
+| `theme` | teal | to choose |
+
+Prices (€1,290 + 50/100/150) and terms live in one shared file, so a change applies to every brand at once.
+
+---
+
+## 5. Handwerk demo
+
+The Praxis demo is large and specific. For Handwerk I suggest a smaller first version: an invented firm („Elektro Brinkmann, Lage") with home page, services, references, the enquiry form with photo upload (nothing is sent), and a read-only view of the office side (list of enquiries with status). Built from shared demo components so later industries reuse them.
+
+---
+
+## 6. Open questions (your decision)
+
+**A. Enquiries to the CRM.** This repo sends enquiries by email (Resend). Should step 6 add `POST /api/enquiries` with the brand key (keeping the email as a fallback), and is that endpoint already live in Studio Fi?
+
+**B. Backend features.** Which of these exist in the Studio Fi CRM today: enquiry list with status, customer list, reminders, review requests, mobile job sheet? This decides what the Werkstatt and Komplett packages may promise.
+
+**C. Package names.** Keep Schaufenster and Komplett everywhere and rename only the middle package (Werkstatt for Handwerk)?
+
+**D. One repo or a new one.** This plan keeps everything in `praxis-digital-gemacht` (maybe renamed `digital-gemacht` later). Alternative: a new repo, with Praxis migrated into it. One repo is less work; a new name reads better as the family grows.
+
+**E. Colour for Handwerk.** A suggestion follows with the first preview, unless you already have one in mind.
