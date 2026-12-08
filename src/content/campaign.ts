@@ -18,6 +18,8 @@ export const campaign = {
     sentence: "Sie bekommen das Paket Schaufenster mit Einrichtung und den ersten 12 Monaten kostenlos, im Wert von 1.890 €.",
     title: "Paket Schaufenster: Einrichtung und die ersten 12 Monate kostenlos",
     value: "1.890 €",
+    /** Same value as a number, for the rolling counter */
+    amount: 1890,
     detail:
       "Die Einrichtung (1.290 €) und der Monatspreis für die ersten 12 Monate (zusammen 600 €) entfallen. Danach entscheiden Sie selbst, ob Sie zum normalen Preis weitermachen. Es entsteht kein Vertrag, den Sie kündigen müssten.",
   },
