@@ -243,7 +243,7 @@ Naming competitors with prices is comparative advertising (§ 6 UWG). It is allo
 - Seite für Ausbildung und Stellen
 - Einführung für Ihr Team, im Büro und auf der Baustelle
 
-**Open question for you:** Werkstatt and Komplett depend on backend features that I can't see in this repo (the CRM lives in Studio Fi). Which of the **[to build]** items exist today? Until they do, the copy needs a „kommt im Frühjahr 2027" label or the item comes off the list.
+**Decided 8 Dec:** no client backend exists yet, so every item marked **[to build]** or **[check CRM]** above is still to build. It can only go live with a „kommt" label and a realistic date, or not at all. The package names Schaufenster / Werkstatt / Komplett are confirmed.
 
 ---
 

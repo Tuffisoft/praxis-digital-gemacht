@@ -105,14 +105,17 @@ The Praxis demo is large and specific. For Handwerk I suggest a smaller first ve
 
 ---
 
-## 6. Open questions (your decision)
+## 6. Decisions (8 Dec 2026)
 
-**A. Enquiries to the CRM.** This repo sends enquiries by email (Resend). Should step 6 add `POST /api/enquiries` with the brand key (keeping the email as a fallback), and is that endpoint already live in Studio Fi?
+**A. Enquiries to the CRM: yes, CRM and email.** Done for Praxis in PR #29 (contact form and both offer forms; the survey stays email-only). In the template, the brand key comes from the industry config. Before Handwerk launches, `HANDWERK_DIGITAL_GEMACHT` must be added to the `Brand` enum in the Studio Fi repo (Prisma migration + `brands.ts`).
 
-**B. Backend features.** Which of these exist in the Studio Fi CRM today: enquiry list with status, customer list, reminders, review requests, mobile job sheet? This decides what the Werkstatt and Komplett packages may promise.
+**B. Client backend: nothing exists yet.** The "Praxisbüro" is a demo with invented data. The Studio Fi CRM is for Studio Fi's own sales, not for clients. Consequences:
+- The client backend (enquiries, customers, job status, reminders, review requests) is a separate product that serves **all** industries. It needs its own plan and is the largest piece of work in the whole project.
+- Until it exists, Werkstatt and Komplett may only promise what can be delivered without it. Everything else is labelled "kommt" with a realistic date, or left out.
+- "Alles an einem Ort" stays the core message, but on the page it only ticks parts that exist.
 
-**C. Package names.** Keep Schaufenster and Komplett everywhere and rename only the middle package (Werkstatt for Handwerk)?
+**C. Package names: confirmed.** Schaufenster and Komplett everywhere; only the middle package changes per industry (Praxis, Werkstatt, …).
 
-**D. One repo or a new one.** This plan keeps everything in `praxis-digital-gemacht` (maybe renamed `digital-gemacht` later). Alternative: a new repo, with Praxis migrated into it. One repo is less work; a new name reads better as the family grows.
+**D. Repo: new `Tuffisoft/digital-gemacht` repo.** Praxis is moved into it with its full Git history. praxis-digital-gemacht.de keeps deploying from the old repo until the new one passes the baseline test (step 1); then the Vercel project is switched over, and the old repo is archived. The steps in §3 then happen in the new repo.
 
-**E. Colour for Handwerk.** A suggestion follows with the first preview, unless you already have one in mind.
+**E. Colour for Handwerk:** still open; a suggestion follows with the first preview.
