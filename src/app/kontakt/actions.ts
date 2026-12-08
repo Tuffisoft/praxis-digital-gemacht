@@ -1,7 +1,10 @@
 "use server"
 
+import { after } from "next/server"
 import { Resend } from "resend"
 import { z } from "zod"
+
+import { reportEnquiry } from "@/lib/crm-enquiry"
 
 export type ContactState = {
   status: "idle" | "success" | "error"
@@ -67,6 +70,24 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
     }
     return { status: "error", message: "Bitte prüfen Sie die markierten Felder.", errors, values }
   }
+
+  // Also store the enquiry in the Studio Fi CRM, after the response. The email below stays the backup.
+  const valid = parsed.data
+  after(() =>
+    reportEnquiry(
+      { url: process.env.STUDIO_FI_URL, apiKey: process.env.STUDIO_FI_CAMPAIGNS_API_KEY },
+      {
+        form: "kontakt",
+        name: valid.name,
+        company: valid.practice,
+        email: valid.email,
+        phone: valid.phone,
+        industry: valid.profession,
+        message: valid.message,
+        source: "website",
+      },
+    ),
+  )
 
   const apiKey = process.env.RESEND_API_KEY
   const to = process.env.CONTACT_TO_EMAIL

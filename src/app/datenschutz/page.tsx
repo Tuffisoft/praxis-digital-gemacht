@@ -83,7 +83,9 @@ export default function DatenschutzPage() {
             Resend besteht ein Vertrag zur Auftragsverarbeitung. Eine Übermittlung von Daten in die USA ist möglich.
             Resend ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). Wir löschen Ihre Anfrage,
             sobald sie erledigt ist, es sei denn, gesetzliche Aufbewahrungspflichten gelten, zum Beispiel weil daraus
-            ein Auftrag wird.
+            ein Auftrag wird. Ihre Anfrage speichern wir außerdem in unserer Kundenverwaltung bei Studio Fi, damit wir
+            sie beantworten und nachverfolgen können. Auch dort gilt: Wird aus Ihrer Anfrage kein Auftrag, löschen wir
+            sie spätestens 3 Monate nach Ihrer Anfrage.
           </p>
 
           <h2>Umfrage</h2>
@@ -119,7 +121,7 @@ export default function DatenschutzPage() {
             Adresse Ihrer Website (oder, ohne Website, Praxis und Ort) und eine E-Mail-Adresse, bei den Pilotpraxen
             Praxis und Ort sowie eine E-Mail-Adresse oder Telefonnummer. Alles andere ist freiwillig. Anrufen dürfen wir
             Sie nur, wenn Sie das gesondert ankreuzen (Art. 6 Abs. 1 lit. a DSGVO). Die E-Mails verschicken wir ebenfalls
-            über Resend (siehe oben). Wir geben Ihre Angaben nicht weiter und schicken Ihnen keinen Newsletter. Wird aus
+            über Resend (siehe oben) und speichern die Anfrage in unserer Kundenverwaltung bei Studio Fi. Wir geben Ihre Angaben nicht weiter und schicken Ihnen keinen Newsletter. Wird aus
             Ihrer Anfrage kein Auftrag, löschen wir Ihre Angaben spätestens 3 Monate nach Ihrer Anfrage.
           </p>
 
