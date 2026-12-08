@@ -1,81 +1,119 @@
 /**
- * Enquiries from the website's forms are also stored in the Studio Fi CRM (POST /api/enquiries),
- * with this site's brand key. The email to Studio Fi is still sent as before, so nothing is lost
- * if the CRM can't be reached.
+ * Enquiries from the contact and offer forms also go to the Studio Fi CRM, with the channel they
+ * came through, so every campaign shows which channel brought which practice. The email to
+ * fi@studio-fi.com is still sent first; this report runs after the visitor has their answer.
  *
- * Only what the person typed into the form is sent: no IP address, user agent or cookie.
- * The CRM deletes enquiries that lead to nothing after 3 months, the same promise as on the forms.
+ * The channel comes from the page's own address (utm_source of an ad or flyer link the form was
+ * reached through) or, failing that, from the optional question "Wie sind Sie auf uns aufmerksam
+ * geworden?". No cookie or browser storage is used to remember it.
  *
  * This file has no Next.js imports, so it can be tested with Node alone.
  */
+import { SCAN_CAMPAIGN, adSource, parseScanCode } from "./qr-scan.ts";
 
-export const CRM_BRAND = "PRAXIS_DIGITAL_GEMACHT";
-/** The CRM's database can need a few seconds to wake up. The report runs after the response, so this costs the visitor nothing. */
-export const CRM_TIMEOUT_MS = 8000;
-export const CRM_ATTEMPTS = 2;
+export const ENQUIRY_BRAND = "PRAXIS_DIGITAL_GEMACHT";
+export const ENQUIRY_TIMEOUT_MS = 8000;
+export const ENQUIRY_ATTEMPTS = 2;
 
-export type CrmConfig = { url?: string; apiKey?: string };
+/** Answers to "Wie sind Sie auf uns aufmerksam geworden?" (value → label). */
+export const HEARD_FROM = [
+  { value: "flyer", label: "Flyer oder Postkarte" },
+  { value: "instagram", label: "Instagram" },
+  { value: "facebook", label: "Facebook" },
+  { value: "google", label: "Google-Suche" },
+  { value: "referral", label: "Empfehlung" },
+  { value: "other", label: "Anders" },
+] as const;
 
-export type CrmEnquiry = {
-  /** Which form: "kontakt", "website-check" or "pilotpraxis". */
-  form: string;
+const HEARD_FROM_VALUES = new Set<string>(HEARD_FROM.map((option) => option.value));
+
+/** The channel: a tracked link the form was reached through wins over the visitor's own answer. */
+export function enquiryChannel(input: {
+  utmSource?: string | null;
+  utmMedium?: string | null;
+  utmContent?: string | null;
+  heardFrom?: string | null;
+}): { source?: string; code?: string } {
+  const utm = input.utmSource?.trim().toLowerCase();
+  // Flyer links from /q carry utm_source=flyer, utm_medium=print.
+  const fromLink = utm === "flyer" ? "flyer" : adSource(utm);
+  if (fromLink) {
+    const code = parseScanCode(input.utmContent);
+    return code ? { source: fromLink, code } : { source: fromLink };
+  }
+  const answer = input.heardFrom?.trim().toLowerCase();
+  if (answer && HEARD_FROM_VALUES.has(answer)) return { source: answer };
+  return {};
+}
+
+export type Enquiry = {
+  form: "kontakt" | "check" | "pilot";
   name?: string;
-  company?: string;
+  practice?: string;
+  profession?: string;
   email?: string;
   phone?: string;
-  industry?: string;
   message?: string;
-  /** Campaign id or slug in Studio Fi; without one the lead is stored with the brand only. */
-  campaign?: string;
-  /** Channel, e.g. "website" or "flyer". */
   source?: string;
+  code?: string;
 };
 
-type Log = (message: string) => void;
+export type EnquiryConfig = { url?: string; apiKey?: string; campaign?: string };
 
-/** The body for /api/enquiries. Empty fields are left out; the CRM needs a name and an email or phone. */
-export function enquiryBody(enquiry: CrmEnquiry, eventId: string): Record<string, string> {
+/** The JSON body for Studio Fi's POST /api/enquiries. */
+export function enquiryBody(enquiry: Enquiry, config: EnquiryConfig, eventId: string) {
   const body: Record<string, string> = {
     eventId,
-    brand: CRM_BRAND,
+    brand: ENQUIRY_BRAND,
+    campaign: config.campaign?.trim() || SCAN_CAMPAIGN,
     form: enquiry.form,
-    // The CRM requires a name; the offer forms make it optional.
-    name: enquiry.name?.trim() || enquiry.company?.trim() || "ohne Namen",
+    // The CRM needs a name; the offer forms leave it optional.
+    name: enquiry.name || enquiry.practice || enquiry.email || enquiry.phone || "Ohne Namen",
   };
-  const optional: (keyof CrmEnquiry)[] = ["company", "email", "phone", "industry", "message", "campaign", "source"];
-  for (const key of optional) {
-    const value = enquiry[key]?.trim();
-    if (value) body[key] = key === "message" ? value.slice(0, 5000) : value;
+  const optional: [string, string | undefined][] = [
+    ["company", enquiry.practice],
+    ["email", enquiry.email],
+    ["phone", enquiry.phone],
+    ["industry", enquiry.profession],
+    ["message", enquiry.message],
+    ["source", enquiry.source],
+    ["code", enquiry.code],
+  ];
+  for (const [key, value] of optional) {
+    if (value?.trim()) body[key] = value.trim().slice(0, key === "message" ? 5000 : 200);
   }
+  body.country = "Germany";
   return body;
 }
 
 /**
- * Sends one enquiry to Studio Fi. Never throws: failures are logged and the result is false.
- * Timeouts, 5xx answers and network errors are tried once more with the same event id,
- * which the CRM stores only once.
+ * Sends one enquiry to Studio Fi. Never throws: failures are logged without personal data and the
+ * result is false. Timeouts, 5xx answers and network errors are retried once with the same event
+ * id, which Studio Fi stores only once.
  */
 export async function reportEnquiry(
-  config: CrmConfig,
-  enquiry: CrmEnquiry,
-  options: { fetchImpl?: typeof fetch; timeoutMs?: number; attempts?: number; eventId?: string; log?: Log } = {},
+  config: EnquiryConfig,
+  enquiry: Enquiry,
+  options: { fetchImpl?: typeof fetch; timeoutMs?: number; attempts?: number; eventId?: string; log?: (message: string) => void } = {},
 ): Promise<boolean> {
   const log = options.log ?? ((message: string) => console.error(message));
   const { url, apiKey } = config;
   if (!url || !apiKey) {
-    log("[crm-enquiry] STUDIO_FI_URL or STUDIO_FI_CAMPAIGNS_API_KEY is not set; enquiry not stored in the CRM (email still sent).");
+    log("[crm] STUDIO_FI_URL or STUDIO_FI_CAMPAIGNS_API_KEY is not set; enquiry not sent to the CRM.");
     return false;
   }
+  // The CRM rejects an enquiry without any way to reach the person (e.g. phone given without permission to call).
   if (!enquiry.email?.trim() && !enquiry.phone?.trim()) {
-    log(`[crm-enquiry] ${enquiry.form}: no email or phone, not sent to the CRM.`);
+    log(`[crm] ${enquiry.form}: no email or phone to store; enquiry not sent to the CRM (email still sent).`);
     return false;
   }
-  const body = enquiryBody(enquiry, options.eventId ?? crypto.randomUUID());
+  const body = JSON.stringify(enquiryBody(enquiry, config, options.eventId ?? crypto.randomUUID()));
   const endpoint = `${url.replace(/\/+$/, "")}/api/enquiries`;
-  const timeoutMs = options.timeoutMs ?? CRM_TIMEOUT_MS;
-  const attempts = Math.max(1, options.attempts ?? CRM_ATTEMPTS);
+  const timeoutMs = options.timeoutMs ?? ENQUIRY_TIMEOUT_MS;
+  const attempts = Math.max(1, options.attempts ?? ENQUIRY_ATTEMPTS);
 
-  async function attempt(): Promise<{ ok: true } | { ok: false; reason: string; retry: boolean }> {
+  let reason = "not tried";
+  for (let i = 1; i <= attempts; i += 1) {
     const controller = new AbortController();
     let timer: ReturnType<typeof setTimeout> | undefined;
     const timeout = new Promise<"timeout">((resolve) => {
@@ -84,36 +122,34 @@ export async function reportEnquiry(
         resolve("timeout");
       }, timeoutMs);
     });
+    let retry = false;
     try {
       const request = (options.fetchImpl ?? fetch)(endpoint, {
         method: "POST",
         headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-        body: JSON.stringify(body),
+        body,
         signal: controller.signal,
         cache: "no-store",
       });
       request.catch(() => undefined);
       const result = await Promise.race([request, timeout]);
-      if (result === "timeout") return { ok: false, reason: `did not answer within ${timeoutMs} ms`, retry: true };
-      if (!result.ok) return { ok: false, reason: `answered ${result.status}`, retry: result.status >= 500 };
-      return { ok: true };
+      if (result === "timeout") {
+        reason = `did not answer within ${timeoutMs} ms`;
+        retry = true;
+      } else if (result.ok) {
+        return true;
+      } else {
+        reason = `answered ${result.status}`;
+        retry = result.status >= 500;
+      }
     } catch (error) {
-      const reason = error instanceof Error ? error.name : "unknown error";
-      return { ok: false, reason: `could not be reached (${reason})`, retry: true };
+      reason = `could not be reached (${error instanceof Error ? error.name : "unknown error"})`;
+      retry = true;
     } finally {
       clearTimeout(timer);
     }
+    if (!retry) break;
   }
-
-  let last: Awaited<ReturnType<typeof attempt>> = { ok: false, reason: "not tried", retry: false };
-  for (let i = 1; i <= attempts; i += 1) {
-    last = await attempt();
-    if (last.ok) {
-      console.log(`[crm-enquiry] ${enquiry.form} stored${i > 1 ? ` on attempt ${i}` : ""}.`);
-      return true;
-    }
-    if (!last.retry) break;
-  }
-  log(`[crm-enquiry] ${enquiry.form}: Studio Fi ${last.reason}; enquiry not stored in the CRM (email still sent).`);
+  log(`[crm] Studio Fi ${reason}; enquiry not sent to the CRM (the email was sent).`);
   return false;
 }
