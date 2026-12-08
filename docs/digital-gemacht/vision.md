@@ -1,7 +1,7 @@
 # Studio Fi family – vision, bigger picture and template
 
 Status: draft for discussion (8 Dec 2026). Proposals are marked as such. Decisions already taken are marked ✅.
-Companion documents: `template-plan.md` (how the code gets there) and `handwerk-inhalt.md` (the first new industry).
+Companion documents: `marken.md` (storyline, faces and messages per brand), `template-plan.md` (how the code gets there) and `handwerk-inhalt.md` (the first new industry).
 
 ---
 
@@ -150,18 +150,9 @@ A proposal with one developer and interns for marketing and content. Dates are t
 
 ---
 
-## 6. Money and tax
+## 6. Money
 
-**Per client, at an average of €100 a month:** €2,490 in the first year (€1,290 + 12 × €100), then €1,200 a year. 50 clients on the middle package would be €5,000 a month in recurring revenue.
-
-**The Kleinunternehmer limit will be reached.** Under § 19 UStG, the regulation applies only if the previous year's turnover was no more than €25,000 and the current year's stays under €100,000. Twenty setups alone are €25,800. If the €100,000 is crossed during a year, the sale that crosses it is already taxable.
-
-What that means for the brands:
-- **Handwerk, Salon, Gastro, Laden** can usually reclaim VAT, so +19 % costs them nothing in the end, as long as they aren't Kleinunternehmer themselves.
-- **Heilmittel practices generally can't reclaim it**, because their treatments are VAT-exempt. For them a switch is a real 19 % price increase, unless we absorb it.
-- **Proposal:** decide now how prices will be shown after the switch (e.g. „Endpreis" for Praxis, „zzgl. USt." for B2B industries), and keep the § 19 wording in one shared file so the change is one line. Please check this with your tax advisor; I am not one.
-
----
+**Per client, at an average of €100 a month:** €2,490 in the first year (€1,290 + 12 × €100), then €1,200 a year. 50 clients on the middle package would be €5,000 a month in recurring revenue. Tax status is not a concern for the brand plan ✅ (8 Dec).
 
 ## 7. Principles every brand follows
 
@@ -184,7 +175,6 @@ What that means for the brands:
 | Thin SEO pages across 8 domains | Google treats them as near-duplicates | at least ~600 words of industry-specific text per page; interns write real content |
 | Brands compete with each other | lost rankings, confused leads | one owner per search intent (§2.3) |
 | Client data, especially from practices | data protection, trust | Büro as its own app (§3.2), processing contracts, deletion rules |
-| Leaving the Kleinunternehmer rules | price change for practices | decide price display now (§6) |
 | Support load | every client calls the same person | self-editing in the Büro, short guides, clear „what we change for you" per package |
 
 ---
@@ -197,5 +187,4 @@ What that means for the brands:
 4. **Brand roles and overlap:** OK with the tailor's-shop roles and one owner per search intent? That means changing the Websitebauer Handwerk page and Studio Fi's `/pricing`.
 5. **Upgrade credit:** credit Websitebauer prices against the €1,290 setup?
 6. **Rollout order** after Handwerk: Salon → Gastro → Laden → Verein → Kurs → Event, as in the brief?
-7. **Prices after the Kleinunternehmer switch:** shown as final prices for Praxis, net prices for business industries?
-8. **Ireland:** when, and is the price the same in euro?
+7. **Ireland:** when, and is the price the same in euro?
