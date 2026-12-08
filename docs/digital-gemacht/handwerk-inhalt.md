@@ -15,14 +15,51 @@ Conventions carried over from Praxis:
 
 **Hero:** „Ihr Betrieb, digital gemacht."
 
-**Subline (draft):** Wir bauen Websites für Handwerksbetriebe, bei denen Anfragen mit Fotos direkt bei Ihnen ankommen, ohne Gebühr pro Kontakt. Dahinter steht ein einfaches Büro für Kunden, Aufträge und Termine. Alles an einem Ort, eingerichtet von Studio Fi aus Lage.
+**Core message (carries the whole site): everything in one place.** Website, enquiries, customers, jobs, reminders, reviews and e-invoice receipt sit behind one login, run by one contact person. Every section of the homepage should come back to this point.
+
+**Subline (draft):** Website, Anfragen, Kunden und Aufträge: alles an einem Ort, mit einem Login. Wir richten es ein und kümmern uns darum. Sie arbeiten weiter.
 
 **Highlights (4 ticks, like Praxis):**
 
-- Anfragen mit Fotos, direkt bei Ihnen
-- Keine Gebühr pro Kontakt
-- Kunden und Aufträge an einem Ort
+- Alles an einem Ort statt fünf Programme
+- Anfragen mit Fotos, direkt bei Ihnen, ohne Gebühr pro Kontakt
+- Fertig eingerichtet, nicht selbst gebaut
 - Auch auf dem Handy, auch auf der Baustelle
+
+### 1.1 Section „Alles an einem Ort" (new, right after „Wir kennen Ihren Alltag")
+
+A simple picture: on the left the pile of today (WhatsApp, an Excel sheet, a paper job sheet, the portal, a homepage builder, a review service, the e-mail inbox), on the right one screen with the business's name on it.
+
+> **Heute:** fünf Programme, fünf Logins, fünf Rechnungen. Und keins weiß vom anderen.
+> **Mit uns:** ein Ort für alles, was Ihr Betrieb digital braucht. Die Anfrage von der Website landet beim Kunden, der Kunde beim Auftrag, der Auftrag bei der Erinnerung im nächsten Jahr. Sie sehen alles auf einen Blick, im Büro und auf dem Handy.
+
+Below it, a row of the parts with a tick or **[to build]** label (website, enquiries, customers, job status, reminders, review requests, e-invoice receipt). Only parts that exist get a tick; the rest say „kommt im Frühjahr 2027" (see open question in §4).
+
+### 1.2 Section „Selbst gebaut ist nicht gespart" (new)
+
+The angle: a craftsman knows better than anyone that DIY looks cheap and isn't. Turn their own experience into the argument.
+
+> **Würden Sie Ihrem Kunden raten, sein Bad selbst zu fliesen?**
+> Wahrscheinlich nicht. Sie wissen, wie das aussieht, wenn es fertig ist, und was es am Ende kostet, wenn Sie es danach richten müssen.
+>
+> Mit einer Website ist es genauso. „Website für 1 €" heißt: Sie bekommen einen Baukasten, kein fertiges Ergebnis. Texte schreiben, Fotos aussuchen, Impressum und Datenschutz, Google-Eintrag, Anfrageformular, Updates: Das machen Sie selbst, abends nach Feierabend. Und nach zwölf Monaten gilt der normale Preis.
+>
+> Sie schneiden sich die Haare ja auch nicht selbst, um 20 € zu sparen. Wir bauen Ihre Website so, wie Sie ein Bad fliesen: einmal richtig, und danach kümmern wir uns darum.
+
+The figures behind it (Stand Dezember 2026, net, plus VAT):
+
+| | Year 1 | From year 2 | Two years | What you get |
+|---|---|---|---|---|
+| IONOS MyWebsite Now Plus | €1/month | €18/month | €228 | a builder, domain; you build and maintain it |
+| STRATO SmartWebsite Plus | €1/month | €12/month | €156 | a builder with 5 sub-pages, domain; you build and maintain it |
+| Our Schaufenster | €50/month + €1,290 setup | €50/month | €2,490 | finished website, enquiry form with photos, Google profile, care |
+
+Be honest on the page: in money, the builder is cheaper. The argument is **time and result**, not price. Example to make it concrete: 30 evening hours to build it yourself plus 1 hour a month to keep it current is about 54 hours over two years. At a Handwerk hourly rate of about €60, that's around €3,200 of the owner's time, before the site has brought in a single enquiry. Label the hourly rate and hours as an example („Rechnen Sie mit Ihrem eigenen Stundensatz"). Even better: a small calculator on the page where they enter their own hourly rate and hours.
+
+Notes:
+- Both providers also sell a done-for-you service themselves (STRATO „Homepage Design & Pflege", €30 to €70 a month). That supports our point: building it yourself is not what most businesses want. Mention it neutrally in the guide article, not on the homepage.
+- **Wording:** internally we call it the 1-euro trap; on the page we don't use „Falle", „Abzocke" or anything like that. Naming IONOS and STRATO with prices is comparative advertising (§ 6 UWG): factual, dated, sourced, like with like. The bathroom and haircut comparisons are fine because they make no claim about the competitor.
+- Put the section after „Alles an einem Ort" and before the packages, so the price makes sense by the time they see it.
 
 **„Wir kennen Ihren Alltag" (draft):** Tagsüber sind Sie auf der Baustelle. Abends schreiben Sie Angebote, suchen Fotos in WhatsApp und rufen zurück, wer angerufen hat. Dazu kommt ein Portal, das pro Kontakt kassiert, eine Website, die keiner pflegt, und eine Excel-Liste, die nur einer versteht. Wir räumen das auf. Aus einer Hand, mit einem Ansprechpartner.
 
@@ -143,7 +180,7 @@ Prices checked on the web on 8 Dec 2026. All prices are net, plus VAT. **For a K
 |---|---|---|
 | **MyHammer** (portal) | Contact fee per „bestätigtem Kontakt", reported at roughly €8 to €100 depending on the trade. Optional plans reported at €59.90 to €149.90/month. MyHammer shows exact prices only after login. | Own website + Google profile: enquiries arrive directly, no fee per contact |
 | **Check24 Profis / Blauarbeit** (portals) | Pay per contact or subscription. Published figures vary widely, so no number on the page. | same |
-| **Homepage builder** (Jimdo, Wix) | Jimdo €11 to €45/month, Wix Light about €17/month | Website, hosting, updates included |
+| **Homepage builder** (IONOS, STRATO, Jimdo, Wix) | IONOS Plus €1/month for 12 months, then €18; STRATO SmartWebsite Plus €1 for 12 months, then €12; Jimdo €11 to €45; Wix Light about €17. You build it yourself. | Finished website, hosting, updates and care included (see §1.2) |
 | **ProvenExpert** (reviews) | Paid plans from about €25 to €30/month, Premium about €80 | Direct link to Google reviews + review request after each job |
 | **WhatsApp photos, paper job sheets, Excel job list** | €0, but evenings of searching | Enquiries with photos, customers and jobs in one place |
 
@@ -225,6 +262,7 @@ URLs in German, short, one page per search intent. The sub-industry slugs follow
 /gebaeudereinigung              Website für Reinigungsfirmen           (no character yet)
 /das-brauchen-sie-nicht-mehr    full comparison with dated prices and sources
 /handwerkerportale              „Handwerkerportale: Was Kontakte kosten" (captures „MyHammer Alternative" searches without the brand in the URL)
+/homepage-baukasten             „Website für 1 €? Was der Baukasten wirklich kostet" with the time calculator (captures „IONOS / STRATO Baukasten Erfahrungen", „Homepage selbst erstellen Handwerker")
 /pakete                         Schaufenster / Werkstatt / Komplett
 /beispielbetrieb                demo (invented business, e.g. „Elektro Brinkmann, Lage")
 /kundensicht                    like the patients' view: what the business's customers see and need
@@ -248,6 +286,8 @@ Each sub-industry page: H1 „Website für [Gewerk]", lead, character, 3 needs (
 Ordered by likely demand and how close they are to a sale.
 
 1. Was kostet eine Website für Handwerker? (prices, what's included, what to avoid)
+1a. Website für 1 €: Was IONOS, STRATO & Co. nach dem ersten Jahr kosten, und was Sie selbst machen müssen (with the time calculator; mentions neutrally that both also sell done-for-you services)
+1b. Alles an einem Ort: Warum fünf Programme mehr kosten als eins (Excel, WhatsApp, portal, builder, review service; time spent switching, data that gets lost between them)
 2. Handwerkerportale: Was MyHammer, Check24 & Co. wirklich kosten – und wie Anfragen direkt zu Ihnen kommen
 3. Google-Unternehmensprofil für Handwerksbetriebe: Schritt für Schritt
 4. Mehr Google-Bewertungen bekommen, ohne Bewertungs-Abo
@@ -262,7 +302,7 @@ Ordered by likely demand and how close they are to a sale.
 
 Legal and date-sensitive topics (5, 6, 10, 12) must be checked against current sources before publishing.
 
-**Launch blog posts (5, like Praxis):** „Das Telefon klingelt immer auf der Leiter", „Womit fangen Handwerksbetriebe an?", „Was kostet eine Handwerker-Website?", „Was Handwerkerportale pro Kontakt kosten", „E-Rechnung empfangen als Handwerksbetrieb".
+**Launch blog posts (5, like Praxis):** „Das Telefon klingelt immer auf der Leiter", „Würden Sie Ihr Bad selbst fliesen? Warum die 1-Euro-Website teuer wird", „Was kostet eine Handwerker-Website?", „Was Handwerkerportale pro Kontakt kosten", „E-Rechnung empfangen als Handwerksbetrieb".
 
 ---
 
@@ -277,5 +317,7 @@ Legal and date-sensitive topics (5, 6, 10, 12) must be checked against current s
 - Lexware Office: lexware.de/preise
 - ProvenExpert: omr.com (Trustpilot vs ProvenExpert); ecom-tools.de/provenexpert
 - Jimdo/Wix: experte.de/homepage-baukasten/jimdo-kosten; de.wix.com blog
+- IONOS: sevdesk.de/integrationen/ionos (quoting ionos.de: €1 for 12 months, then €18); fuer-gruender.de IONOS test
+- STRATO: strato.de/homepage-baukasten/homepage-baukasten-eigene-domain (SmartWebsite Plus €1 for 12 months, then €12, 5 sub-pages); strato.de/homepage-baukasten/homepage-erstellen-lassen (Design & Pflege €30 to €70)
 
 Sources disagree for MyHammer, HERO and ProvenExpert, so the page shows ranges. Before launch, check the providers' own price pages once more; MyHammer shows exact prices only in a logged-in account.

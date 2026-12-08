@@ -61,7 +61,12 @@ src/app/beispielbetrieb/         Handwerk demo, smaller (see §5)
 3. **Extract hard-coded wording** from the 61 files into `wording.ts` and per-page copy blocks, file by file. Baseline diff empty after each batch.
 4. **Dynamic segment route** replacing the four folders; same URLs, same output.
 5. **Theme and assets per industry**; move Markdown into `content/praxis/`, update `.pages.yml`.
-6. **New optional sections:** `ReplacesSection` („Das brauchen Sie nicht mehr") with date and sources per row, and the CRM brand key in forms. Hidden for Praxis unless you want it there too.
+6. **New shared sections**, each fed by the industry config:
+   - `AllInOneSection` („Alles an einem Ort"): today's pile of tools vs. one screen. This is the core message for every brand.
+   - `DiySection` („Selbst gebaut ist nicht gespart"): the 1-euro builder comparison plus a time calculator (own hourly rate × hours). The comparison comes from the industry's own trade: Handwerk „Bad selbst fliesen", Salon „Haare selbst schneiden", Gastro „zu Hause kochen statt essen gehen", Laden „Brot selbst backen". IONOS/STRATO figures live in one shared, dated file.
+   - `ReplacesSection` („Das brauchen Sie nicht mehr") with date and sources per row.
+   - The CRM brand key in forms.
+   Hidden for Praxis unless you want them there too.
 7. **Add `handwerk/`** with the content from `handwerk-inhalt.md`, second Vercel project, preview URL for review.
 8. **Handwerk demo** (`/beispielbetrieb`).
 
@@ -82,6 +87,8 @@ Steps 1–6 change nothing visible on Praxis. Step 7 is the first thing you'll s
 | `personas` | Anna, Kalli, Hektor, Thea | Jonas, Mira, Otto, Lene, Bruno |
 | `audience` | patients | customers' view |
 | `replaces` | – | portals, builder, reviews, Excel |
+| `allInOne` | – | the pile (WhatsApp, Excel, paper, portal, builder, reviews) and the parts of the one screen |
+| `diyAnalogy` | – | „Würden Sie Ihrem Kunden raten, sein Bad selbst zu fliesen?" + example hourly rate |
 | `packages` | Schaufenster / Praxis / Komplett | Schaufenster / Werkstatt / Komplett |
 | `formFields` | Verordnung, Wunschzeiten | Gewerk, Ort, Fotos, Maße, Dringlichkeit |
 | `demo` | /beispielpraxis | /beispielbetrieb |
