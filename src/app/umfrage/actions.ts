@@ -57,11 +57,11 @@ const schema = z
  * Bots fill hidden fields or submit within seconds. They get a fake success and nothing is sent.
  * Returns the reason, so the logs show whether real people are caught by mistake (e.g. autofill).
  */
-function spamReason(formData: FormData): string | null {
+function spamReason(formData: FormData, minMs = 4000): string | null {
   if (optional(formData.get("website"))) return "honeypot"
   const startedAt = Number(formData.get("startedAt"))
   if (!startedAt || Number.isNaN(startedAt)) return "no-start-time"
-  if (Date.now() - startedAt < 4000) return "too-fast"
+  if (Date.now() - startedAt < minMs) return "too-fast"
   return null
 }
 
@@ -191,4 +191,88 @@ export async function sendSurvey(_prev: SurveyState, formData: FormData): Promis
     seconds: Math.round((Date.now() - Number(formData.get("startedAt"))) / 1000),
   })
   return { status: "success", draw: !!d.verlosung }
+}
+
+export type DrawState = {
+  status: "idle" | "success" | "error"
+  message?: string
+  errors?: Partial<Record<"praxis" | "email" | "bedingungen", string>>
+  values?: { praxis?: string; email?: string }
+  reason?: string
+}
+
+const drawSchema = z.object({
+  praxis: z
+    .string({ error: "Bitte geben Sie den Namen Ihrer Praxis an." })
+    .trim()
+    .min(2, { error: "Bitte geben Sie den Namen Ihrer Praxis an." })
+    .max(200),
+  email: z.email({ error: "Bitte geben Sie eine gültige E-Mail-Adresse an." }).max(200),
+  bedingungen: z.string({ error: "Bitte bestätigen Sie die Teilnahmebedingungen." }).min(1),
+})
+
+/**
+ * Quick entry at the top of /umfrage: practice name and email, nothing else. The survey stays
+ * optional and has no influence on the chance to win. Sent as its own email, like the draw
+ * entry at the end of the survey.
+ */
+export async function enterDraw(_prev: DrawState, formData: FormData): Promise<DrawState> {
+  const values = { praxis: optional(formData.get("praxis")), email: optional(formData.get("email")) }
+
+  // Two fields and a tick can be done quickly with autofill, so a shorter minimum time here.
+  const spam = spamReason(formData, 2000)
+  if (spam) {
+    logOutcome("draw-only blocked-as-spam", { reason: spam })
+    return { status: "success" }
+  }
+  if (!campaignOpen()) {
+    logOutcome("draw-only closed")
+    return { status: "error", message: "Die Verlosung ist beendet. Vielen Dank für Ihr Interesse.", values, reason: "closed" }
+  }
+
+  const parsed = drawSchema.safeParse({ ...values, bedingungen: optional(formData.get("bedingungen")) })
+  if (!parsed.success) {
+    const errors: DrawState["errors"] = {}
+    for (const issue of parsed.error.issues) {
+      const key = issue.path[0] as keyof NonNullable<DrawState["errors"]>
+      if (!errors[key]) errors[key] = issue.message
+    }
+    const fields = Object.keys(errors).join(",")
+    logOutcome("draw-only invalid", { fields })
+    return { status: "error", message: "Bitte prüfen Sie die markierten Felder.", errors, values, reason: `invalid:${fields}` }
+  }
+
+  const apiKey = process.env.RESEND_API_KEY
+  const to = process.env.CONTACT_TO_EMAIL
+  const from = process.env.CONTACT_FROM_EMAIL
+  if (!apiKey || !to || !from) {
+    console.error("Draw: RESEND_API_KEY, CONTACT_TO_EMAIL or CONTACT_FROM_EMAIL is missing.")
+    logOutcome("draw-only not-sent", { reason: "missing-env" })
+    return { status: "error", message: errorMessage, values, reason: "missing-env" }
+  }
+
+  const d = parsed.data
+  const { error } = await new Resend(apiKey).emails.send({
+    from,
+    to,
+    replyTo: d.email,
+    subject: `Verlosung (Schnellteilnahme): ${d.praxis}`,
+    text: [
+      `Teilnahme an der Verlosung „${campaign.name}“ – direkt oben auf /umfrage, ohne Umfrage.`,
+      "",
+      `Praxis: ${d.praxis}`,
+      `E-Mail: ${d.email}`,
+      "",
+      "Teilnahmebedingungen bestätigt. Keine Werbe-E-Mails erlaubt.",
+      `Diese Daten nur für die Verlosung verwenden. Nach der Auslosung am ${campaign.drawLabel} löschen, außer beim Gewinner.`,
+    ].join("\n"),
+  })
+  if (error) {
+    console.error("Draw: Resend error", error)
+    logOutcome("draw-only not-sent", { reason: "resend", error: error.name })
+    return { status: "error", message: errorMessage, values, reason: "resend" }
+  }
+
+  logOutcome("draw-only sent")
+  return { status: "success" }
 }

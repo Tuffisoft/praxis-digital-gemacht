@@ -116,7 +116,7 @@ export default function HomePage() {
                 <div className="mt-8 flex flex-wrap gap-3">
                   <PrimaryLink href="/umfrage">
                     <GiftIcon className="size-5" aria-hidden />
-                    Mitmachen: 3 Fragen, 2 Minuten
+                    Jetzt teilnehmen: 30 Sekunden
                   </PrimaryLink>
                   <SecondaryLink href="/kontakt">Erstgespräch anfragen</SecondaryLink>
                 </div>

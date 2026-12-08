@@ -96,8 +96,9 @@ export default function DatenschutzPage() {
 
           <h2>Verlosung</h2>
           <p>
-            Am Ende der Umfrage können Sie freiwillig an unserer Verlosung teilnehmen. Dafür brauchen wir nur Ihre
-            E-Mail-Adresse; Name und Praxis mit Ort können Sie freiwillig angeben. Gewinnen Sie, fragen wir sie ab. Diese Angaben schicken wir getrennt von Ihren
+            Sie können freiwillig an unserer Verlosung teilnehmen: oben auf der Umfrage-Seite mit dem Namen Ihrer Praxis
+            und Ihrer E-Mail-Adresse, oder am Ende der Umfrage, wo die E-Mail-Adresse genügt und Name und Praxis
+            freiwillig sind. Gewinnen Sie, fragen wir fehlende Angaben ab. Diese Angaben schicken wir getrennt von Ihren
             Umfrage-Antworten per E-Mail an uns, ebenfalls über Resend. Wir nutzen sie nur, um die Verlosung durchzuführen
             und den Gewinner zu benachrichtigen (Art. 6 Abs. 1 lit. b DSGVO). Nach der Auslosung löschen wir die Angaben
             aller Teilnehmenden, die nicht gewonnen haben. Mehr dazu in den{" "}
