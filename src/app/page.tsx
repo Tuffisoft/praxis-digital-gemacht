@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRightIcon, CheckIcon, GiftIcon } from "lucide-react";
+import { GiftIcon } from "lucide-react";
 
 import {
   Container,
@@ -59,13 +59,6 @@ const homepageStructuredData = {
   ],
 };
 
-const highlights = [
-  "Gut lesbar für alle Altersgruppen",
-  "Vorlesefunktion auf jeder Seite",
-  "Terminanfrage statt Telefonschleife",
-  "E-Rechnungs-Empfang eingerichtet",
-];
-
 export default function HomePage() {
   const faqItems = faqsById([
     "technik",
@@ -79,70 +72,29 @@ export default function HomePage() {
       <div className="border-b bg-muted/40">
         <Container className="py-14 sm:py-20">
           <HomeHero>
-            {campaign.active && (
-              <Link
-                href="/umfrage"
-                className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary/15 sm:text-base"
-              >
-                <GiftIcon className="size-4 shrink-0" aria-hidden />
-                <span>
-                  Winter-Aktion: Praxis-Website im Wert von{" "}
-                  {campaign.prize.value} gewinnen
-                </span>
-                <ArrowRightIcon className="size-4 shrink-0" aria-hidden />
-              </Link>
-            )}
             <h1 className="font-heading text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
               Ihre Praxis,{" "}
               <span className="text-primary">digital gemacht.</span>
             </h1>
-            <p className="mt-6 max-w-2xl text-lg text-muted-foreground sm:text-xl">
-              Wir bauen Websites für Heilmittelpraxen: gut lesbar, mit
-              Vorlesefunktion und Terminanfrage. Und wir richten ein, was in
-              Ihrer Praxis sonst digital anfällt. Sie behandeln weiter.
+            <p className="mt-6 max-w-xl text-lg text-muted-foreground sm:text-xl">
+              Websites für Heilmittelpraxen: gut lesbar, mit Vorlesefunktion
+              und Terminanfrage. Sie behandeln weiter.
             </p>
-            <ul className="mt-6 grid max-w-2xl gap-x-6 gap-y-2 sm:grid-cols-2">
-              {highlights.map((item) => (
-                <li key={item} className="flex items-start gap-2.5">
-                  <span className="mt-1 flex size-5 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                    <CheckIcon className="size-3.5" aria-hidden />
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-            {campaign.active ? (
-              <>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <PrimaryLink href="/umfrage">
-                    <GiftIcon className="size-5" aria-hidden />
-                    Jetzt teilnehmen: 30 Sekunden
-                  </PrimaryLink>
-                  <SecondaryLink href="/kontakt">Erstgespräch anfragen</SecondaryLink>
-                </div>
-                <p className="mt-4 max-w-xl text-sm text-muted-foreground">
-                  Unter allen Praxen, die bis {campaign.endsLabel} mitmachen,
-                  verlosen wir {campaign.prize.short}. Teilnahme kostenlos.{" "}
-                  <Link
-                    href="/umfrage/teilnahmebedingungen"
-                    className="underline underline-offset-4 hover:text-foreground"
-                  >
-                    Teilnahmebedingungen
-                  </Link>
-                  . Ein Angebot von Studio Fi aus Lage.
-                </p>
-              </>
-            ) : (
-              <>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <PrimaryLink href="/kontakt">Erstgespräch anfragen</PrimaryLink>
-                  <SecondaryLink href="/beispielpraxis">Beispielpraxis ansehen</SecondaryLink>
-                </div>
-                <p className="mt-4 max-w-xl text-sm text-muted-foreground">
-                  Wir melden uns {site.replyTime} und hören erst einmal zu.
-                  Ein Angebot von Studio Fi aus Lage.
-                </p>
-              </>
+            <div className="mt-8">
+              {campaign.active ? (
+                <PrimaryLink href="/verlosung">
+                  <GiftIcon className="size-5" aria-hidden />
+                  Website gewinnen
+                </PrimaryLink>
+              ) : (
+                <PrimaryLink href="/beispielpraxis">Beispielpraxis ansehen</PrimaryLink>
+              )}
+            </div>
+            {campaign.active && (
+              <p className="mt-4 text-sm text-muted-foreground">
+                Winter-Aktion 2026: Wert {campaign.prize.value.replace(" ", "\u00a0")}, Teilnahme
+                kostenlos.
+              </p>
             )}
           </HomeHero>
         </Container>
