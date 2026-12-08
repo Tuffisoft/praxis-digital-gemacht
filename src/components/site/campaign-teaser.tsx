@@ -20,11 +20,11 @@ export function CampaignTeaser() {
           {campaign.name}
         </h2>
         <p className="mt-4 max-w-2xl text-lg">
-          Beantworten Sie drei kurze Fragen zu Ihrem Praxisalltag. Unter allen Praxen, die mitmachen, verlosen wir{" "}
-          {campaign.prize.short}. {campaign.prize.sentence}
+          Tragen Sie den Namen Ihrer Praxis und Ihre E-Mail-Adresse ein. Unter allen Praxen, die mitmachen, verlosen
+          wir {campaign.prize.short}. {campaign.prize.sentence}
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
-          <PrimaryLink href="/umfrage">Zur Umfrage, 2 Minuten</PrimaryLink>
+          <PrimaryLink href="/umfrage">Jetzt teilnehmen: 30 Sekunden</PrimaryLink>
         </div>
         <p className="mt-4 text-sm text-muted-foreground">
           Teilnahme kostenlos.{" "}

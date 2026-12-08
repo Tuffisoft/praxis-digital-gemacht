@@ -71,7 +71,8 @@ function OtherText({ name, show, label = "Was ist es?" }: { name: string; show: 
   )
 }
 
-export function Survey() {
+/** `drawEntered`: the visitor already entered the draw above (quick entry), so it is not offered again. */
+export function Survey({ drawEntered = false }: { drawEntered?: boolean } = {}) {
   // Which questions have "Etwas anderes" ticked, so the text field shows.
   const [other, setOther] = useState<Record<string, boolean>>({})
   const trackOther = (event: React.ChangeEvent<HTMLDivElement>) => {
@@ -83,7 +84,8 @@ export function Survey() {
   const [fachrichtung, setFachrichtung] = useState<string>("")
   const [draw, setDraw] = useState(false)
   // Checked when the survey starts, not at build time, so the draw closes on the right day.
-  const [drawOpen, setDrawOpen] = useState(false)
+  const [drawWindow, setDrawOpen] = useState(false)
+  const drawOpen = drawWindow && !drawEntered
   const [startedAt, setStartedAt] = useState<number | null>(null)
   const started = startedAt !== null
   const [wantsResults, setWantsResults] = useState(false)
