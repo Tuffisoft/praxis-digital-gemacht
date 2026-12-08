@@ -6,7 +6,7 @@ import { ArrowRightIcon, CalendarCheckIcon, GiftIcon, MailIcon, RocketIcon } fro
 import { Container, Eyebrow, Section, SectionTitle } from "@/components/site/blocks"
 import { DaysLeft } from "@/components/site/motion/days-left"
 import { GoldenCard } from "@/components/site/motion/golden-card"
-import { AnimateEuro } from "@/components/site/motion/animate-number"
+import Counter from "@/components/site/motion/counter"
 import { InfiniteSpiral } from "@/components/site/motion/infinite-spiral"
 import { Ticker } from "@/components/site/motion/ticker"
 import { DrawnCheck, Reveal, StaggerItem, StaggerList } from "@/components/site/reveal"
@@ -20,6 +20,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/verlosung" },
   openGraph: { images: ["/aktion/og-website-check.jpg"] },
 }
+
+const EURO: Intl.NumberFormatOptions = { style: "currency", currency: "EUR", maximumFractionDigits: 0 }
 
 /** The entry form in the hero of this page. */
 const ENTER = "#schnell-teilnehmen"
@@ -121,6 +123,7 @@ export default function VerlosungPage() {
             label="Goldenes Los"
             title="Paket Schaufenster: Einrichtung und 12 Monate kostenlos"
             value={campaign.prize.value.replace(" ", "\u00a0")}
+            amount={campaign.prize.amount}
             footer={`Auslosung am ${campaign.drawLabel}`}
             className="mx-auto w-full max-w-md lg:col-start-1 lg:row-start-2 lg:mx-0"
           />
@@ -210,7 +213,9 @@ export default function VerlosungPage() {
           </p>
           <Reveal delay={0.2} className="rounded-2xl bg-primary p-6 text-primary-foreground shadow-lg">
             <p className="opacity-90">Ihr Gewinn</p>
-            <AnimateEuro value={setup + monthly * 12} className="mt-1 block font-heading text-5xl font-semibold" />
+            <p className="mt-1 font-heading text-5xl font-semibold">
+              <Counter value={setup + monthly * 12} locale="de-DE" format={EURO} fontSize="inherit" duration={0.9} />
+            </p>
           </Reveal>
         </div>
         <p className="mt-6 max-w-3xl text-muted-foreground">{campaign.prize.detail}</p>

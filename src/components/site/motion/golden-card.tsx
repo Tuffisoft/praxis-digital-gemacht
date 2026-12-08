@@ -14,6 +14,8 @@ import {
 
 import { cn } from "@/lib/utils"
 
+import Counter from "./counter"
+
 /**
  * A golden prize ticket that tilts towards the mouse and catches the light, after the
  * ReflectiveCard idea (metal, glare, bevel, tilt, intro), built with motion and CSS:
@@ -25,6 +27,7 @@ export function GoldenCard({
   label,
   title,
   value,
+  amount,
   footer,
   tiltStrength = 12,
   radius = 24,
@@ -35,6 +38,8 @@ export function GoldenCard({
   label: string
   title: string
   value: string
+  /** The value as a number: then its digits roll into place when the card comes into view. */
+  amount?: number
   footer: string
   tiltStrength?: number
   radius?: number
@@ -136,7 +141,17 @@ export function GoldenCard({
                   className="mt-1 font-heading text-4xl font-bold tracking-tight sm:text-5xl"
                   style={{ textShadow: "0 1px 0 rgba(255,255,255,0.6), 0 -1px 0 rgba(0,0,0,0.15)" }}
                 >
-                  {value}
+                  {amount === undefined ? (
+                    value
+                  ) : (
+                    <Counter
+                      value={amount}
+                      locale="de-DE"
+                      format={{ style: "currency", currency: "EUR", maximumFractionDigits: 0 }}
+                      fontSize="inherit"
+                      duration={0.9}
+                    />
+                  )}
                 </p>
               </div>
 
