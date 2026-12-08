@@ -36,13 +36,8 @@ const points = [
 export default function UmfragePage() {
   return (
     <>
-      {campaign.active ? (
-        <PageHeader
-          // Non-breaking space, so "1.890 €" stays on one line.
-          title={`Website im Wert von ${campaign.prize.value.replace(" ", "\u00a0")} gewinnen`}
-          lead="Praxisname und E-Mail eintragen, fertig. Die drei Fragen darunter sind freiwillig."
-        />
-      ) : (
+      {/* During the campaign the entry box is the page header (its title is the h1). */}
+      {!campaign.active && (
         <PageHeader
           title="Was macht Ihren Praxisalltag schwer?"
           lead="Ihre Erfahrung zählt. Drei kurze Fragen, etwa eine Minute – auf Wunsch anonym."

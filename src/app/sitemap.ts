@@ -14,6 +14,7 @@ const staticRoutes = [
   { path: "/ratgeber", lastModified: "2026-11-26" },
   { path: "/blog", lastModified: "2026-11-26" },
   { path: "/pakete", lastModified: "2026-11-30" },
+  { path: "/verlosung", lastModified: "2026-12-08" },
   { path: "/faq", lastModified: "2026-11-27" },
   { path: "/kontakt", lastModified: "2026-11-30" },
   { path: "/barrierefreiheitserklaerung", lastModified: "2026-11-26" },

@@ -23,9 +23,7 @@ export function UmfrageFlow() {
       <div id="umfrage-fragen" className="scroll-mt-28 space-y-4">
         <div>
           <h2 className="font-heading text-2xl font-semibold tracking-tight">Freiwillig: drei kurze Fragen</h2>
-          <p className="mt-1 text-base text-muted-foreground">
-            Anonym und ohne Einfluss auf Ihre Gewinnchance. Sie helfen uns zu verstehen, was Praxen wirklich brauchen.
-          </p>
+          <p className="mt-1 text-base text-muted-foreground">Anonym, ohne Einfluss auf die Gewinnchance.</p>
         </div>
         <Survey drawEntered={entered} />
       </div>
