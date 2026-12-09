@@ -186,8 +186,8 @@ export function Survey({ drawEntered = false }: { drawEntered?: boolean } = {}) 
       >
         {/* Spam protection without a captcha: a field people don't see, and the time it took to answer. */}
         <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
-          <label htmlFor="survey-website">Website</label>
-          <input id="survey-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+          <label htmlFor="survey-leer">Bitte leer lassen</label>
+          <input id="survey-leer" name="leer_lassen" type="text" tabIndex={-1} autoComplete="off" data-1p-ignore data-lpignore="true" />
         </div>
         <input type="hidden" name="startedAt" value={startedAt ?? ""} />
 

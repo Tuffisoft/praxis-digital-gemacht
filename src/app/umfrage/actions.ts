@@ -57,8 +57,13 @@ const schema = z
  * Bots fill hidden fields or submit within seconds. They get a fake success and nothing is sent.
  * Returns the reason, so the logs show whether real people are caught by mistake (e.g. autofill).
  */
+/**
+ * Signs of a bot. These are never grounds to throw an entry away: autofill and password managers
+ * can fill the hidden field or finish the form within seconds. A suspected entry is still sent,
+ * with "[Spamverdacht: …]" in the subject, so you decide.
+ */
 function spamReason(formData: FormData, minMs = 4000): string | null {
-  if (optional(formData.get("website"))) return "honeypot"
+  if (optional(formData.get("leer_lassen"))) return "honeypot"
   const startedAt = Number(formData.get("startedAt"))
   if (!startedAt || Number.isNaN(startedAt)) return "no-start-time"
   if (Date.now() - startedAt < minMs) return "too-fast"
@@ -70,10 +75,10 @@ const errorMessage =
 
 export async function sendSurvey(_prev: SurveyState, formData: FormData): Promise<SurveyState> {
   const spam = spamReason(formData)
+  const flag = spam ? `[Spamverdacht: ${spam}] ` : ""
   if (spam) {
     const seconds = Math.round((Date.now() - Number(formData.get("startedAt"))) / 1000)
-    logOutcome("blocked-as-spam", { reason: spam, seconds: Number.isNaN(seconds) ? -1 : seconds })
-    return { status: "success" }
+    logOutcome("suspected-spam (still sent)", { reason: spam, seconds: Number.isNaN(seconds) ? -1 : seconds })
   }
 
   const parsed = schema.safeParse({
@@ -132,7 +137,7 @@ export async function sendSurvey(_prev: SurveyState, formData: FormData): Promis
       from,
       to,
       replyTo: d.email,
-      subject: `Verlosung: ${d.praxis ?? d.email}`,
+      subject: `${flag}Verlosung: ${d.praxis ?? d.email}`,
       text: [
         `Teilnahme an der Verlosung „${campaign.name}“`,
         "",
@@ -157,7 +162,7 @@ export async function sendSurvey(_prev: SurveyState, formData: FormData): Promis
     from,
     to,
     ...(d.email && (d.einwilligung || d.newsletter) ? { replyTo: d.email } : {}),
-    subject: `Umfrage: neue Antwort${d.fachrichtung ? ` (${d.fachrichtung})` : ""}`,
+    subject: `${flag}Umfrage: neue Antwort${d.fachrichtung ? ` (${d.fachrichtung})` : ""}`,
     text: [
       `1. ${surveyQuestionTitles.zeit}`,
       list(d.zeit),
@@ -221,9 +226,10 @@ export async function enterDraw(_prev: DrawState, formData: FormData): Promise<D
 
   // Two fields and a tick can be done quickly with autofill, so a shorter minimum time here.
   const spam = spamReason(formData, 2000)
+  const flag = spam ? `[Spamverdacht: ${spam}] ` : ""
   if (spam) {
-    logOutcome("draw-only blocked-as-spam", { reason: spam })
-    return { status: "success" }
+    const seconds = Math.round((Date.now() - Number(formData.get("startedAt"))) / 1000)
+    logOutcome("draw-only suspected-spam (still sent)", { reason: spam, seconds: Number.isNaN(seconds) ? -1 : seconds })
   }
   if (!campaignOpen()) {
     logOutcome("draw-only closed")
@@ -256,7 +262,7 @@ export async function enterDraw(_prev: DrawState, formData: FormData): Promise<D
     from,
     to,
     replyTo: d.email,
-    subject: `Verlosung (Schnellteilnahme): ${d.praxis}`,
+    subject: `${flag}Verlosung (Schnellteilnahme): ${d.praxis}`,
     text: [
       `Teilnahme an der Verlosung „${campaign.name}“ – direkt oben auf /umfrage, ohne Umfrage.`,
       "",

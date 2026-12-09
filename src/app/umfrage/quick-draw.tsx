@@ -127,8 +127,8 @@ export function QuickDraw({
 
         {/* Spam protection without a captcha: a field people don't see, and the time it took to fill in. */}
         <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
-          <label htmlFor="draw-website">Website</label>
-          <input id="draw-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+          <label htmlFor="draw-leer">Bitte leer lassen</label>
+          <input id="draw-leer" name="leer_lassen" type="text" tabIndex={-1} autoComplete="off" data-1p-ignore data-lpignore="true" />
         </div>
         <input type="hidden" name="startedAt" value={startedAt ?? ""} />
 
