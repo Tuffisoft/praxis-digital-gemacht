@@ -105,11 +105,11 @@ export async function sendOfferRequest(_prev: OfferState, formData: FormData): P
     values[key] = text(formData, key) ?? ""
   }
 
+  // Suspected spam is still sent to us, marked in the subject (autofill can trip the checks).
+  // It gets no confirmation email and does not go to the CRM, so a bot cannot use us to send mail.
   const spam = spamReason(formData)
-  if (spam) {
-    logOutcome(kind, "blocked-as-spam", { reason: spam })
-    return { status: "success" }
-  }
+  const flag = spam ? `[Spamverdacht: ${spam}] ` : ""
+  if (spam) logOutcome(kind, "suspected-spam (still sent)", { reason: spam })
 
   const input = {
     name: text(formData, "name"),
@@ -157,7 +157,7 @@ export async function sendOfferRequest(_prev: OfferState, formData: FormData): P
     from,
     to,
     ...(d.email ? { replyTo: d.email } : {}),
-    subject: `${title}: ${who}`,
+    subject: `${flag}${title}: ${who}`,
     text: [
       kind === "check"
         ? `Anfrage Website-Check (versprochen: ${websiteCheck.turnaround})`
@@ -184,7 +184,7 @@ export async function sendOfferRequest(_prev: OfferState, formData: FormData): P
   }
 
   // Short confirmation to the practice, without repeating what they wrote (only with an email address).
-  if (d.email) {
+  if (d.email && !spam) {
     await resend.emails
       .send({
         from,
@@ -209,7 +209,7 @@ export async function sendOfferRequest(_prev: OfferState, formData: FormData): P
       .catch((err) => console.error("Offer request: confirmation failed", err))
   }
 
-  sendToCrm({
+  if (!spam) sendToCrm({
     form: kind,
     name: d.name,
     practice: d.practice,
