@@ -52,7 +52,9 @@ export default function DatenschutzPage() {
             „Hosting“). Dabei wird nichts auf Ihrem Gerät gespeichert. Erfasst werden die aufgerufene Seite, die Seite,
             von der Sie kommen, Land und Region, Betriebssystem, Browser, Gerätetyp und die Uhrzeit. Damit ein Besuch
             nicht doppelt gezählt wird, bildet Vercel aus Ihrer Anfrage einen Prüfwert (Hash), der nach 24 Stunden
-            verworfen wird. Wir sehen nur zusammengefasste Zahlen und können niemanden einzeln erkennen.
+            verworfen wird. Auf den Seiten zur Umfrage und zur Verlosung zählen wir außerdem, welche Felder und
+            Schaltflächen benutzt werden und wie weit gescrollt wird. Was Sie eintippen, wird dabei nicht erfasst.
+            Wir sehen nur zusammengefasste Zahlen und können niemanden einzeln erkennen.
             Rechtsgrundlage ist unser berechtigtes Interesse, unsere Website zu verbessern (Art. 6 Abs. 1 lit. f
             DSGVO). Sie können dem jederzeit widersprechen, zum Beispiel per E-Mail an uns.
           </p>
