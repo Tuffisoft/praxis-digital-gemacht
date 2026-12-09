@@ -29,6 +29,7 @@ import {
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
+import { visitSource } from "@/lib/visit-source"
 import { sendSurvey, type SurveyState } from "./actions"
 import { fachrichtungOptions, groesseOptions, otherOption, sorgenOptions, surveyQuestionTitles, zeitOptions } from "./questions"
 
@@ -109,13 +110,13 @@ export function Survey({ drawEntered = false }: { drawEntered?: boolean } = {}) 
   useEffect(() => {
     if (state.status !== "idle") area.current?.focus()
     // Funnel analytics (Vercel → Analytics → Events). No answers or personal data.
-    if (state.status === "success") track("Umfrage gesendet", { verlosung: state.draw ? "ja" : "nein" })
-    if (state.status === "error") track("Umfrage Fehler", { grund: state.reason ?? "unbekannt" })
+    if (state.status === "success") track("Umfrage gesendet", { quelle: visitSource(), verlosung: state.draw ? "ja" : "nein" })
+    if (state.status === "error") track("Umfrage Fehler", { quelle: visitSource(), grund: state.reason ?? "unbekannt" })
   }, [state])
 
   // Which question people reach, to see where they stop.
   useEffect(() => {
-    if (started) track("Umfrage Schritt", { schritt: `${index + 1} ${current}` })
+    if (started) track("Umfrage Schritt", { quelle: visitSource(), schritt: `${index + 1} ${current}` })
   }, [current, started, index])
 
   // On a new step, bring the top of the survey back into view if the visitor had scrolled down.
@@ -171,7 +172,7 @@ export function Survey({ drawEntered = false }: { drawEntered?: boolean } = {}) 
           // The questionnaire validates every step first and only then lets the submit through.
           event.preventDefault()
           const data = new FormData(event.currentTarget)
-          track("Umfrage abgeschickt", { verlosung: data.get("verlosung") ? "ja" : "nein" })
+          track("Umfrage abgeschickt", { quelle: visitSource(), verlosung: data.get("verlosung") ? "ja" : "nein" })
           startTransition(() => formAction(data))
         }}
         className="gap-6"
@@ -179,7 +180,7 @@ export function Survey({ drawEntered = false }: { drawEntered?: boolean } = {}) 
           if (!started) {
             setStartedAt(Date.now())
             setDrawOpen(campaignOpen())
-            track("Umfrage gestartet")
+            track("Umfrage gestartet", { quelle: visitSource() })
           }
         }}
       >
