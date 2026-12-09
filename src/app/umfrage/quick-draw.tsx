@@ -12,6 +12,7 @@ import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field
 import { Input } from "@/components/ui/input"
 import { Spinner } from "@/components/ui/spinner"
 import { campaign } from "@/content/campaign"
+import { visitSource } from "@/lib/visit-source"
 
 import { enterDraw, type DrawState } from "./actions"
 
@@ -45,13 +46,11 @@ export function QuickDraw({
     if (state.status === "idle") return
     statusRef.current?.focus()
     if (state.status === "success") {
-      track("Verlosung Schnellteilnahme gesendet")
+      track("Verlosung Schnellteilnahme gesendet", { quelle: visitSource() })
       onEntered?.()
     }
     if (state.status === "error")
-      track("Verlosung Schnellteilnahme Fehler", {
-        grund: state.reason ?? "unbekannt",
-      })
+      track("Verlosung Schnellteilnahme Fehler", { quelle: visitSource(), grund: state.reason ?? "unbekannt" })
   }, [state, onEntered])
 
   if (state.status === "success") {
@@ -120,7 +119,7 @@ export function QuickDraw({
         onFocusCapture={() => {
           if (startedAt === null) setStartedAt(Date.now())
         }}
-        onSubmit={() => track("Verlosung Schnellteilnahme abgeschickt")}
+        onSubmit={() => track("Verlosung Schnellteilnahme abgeschickt", { quelle: visitSource() })}
       >
         <div ref={statusRef} tabIndex={-1} className="outline-none" aria-live="polite">
           {state.status === "error" && <p className="text-base font-medium text-destructive">{state.message}</p>}

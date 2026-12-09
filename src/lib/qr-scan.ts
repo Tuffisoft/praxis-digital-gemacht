@@ -54,12 +54,14 @@ export const SCAN_OFFER_PATHS: ReadonlyArray<{ prefix: string; path: string; cam
   { prefix: "PILOT", path: "/pilotpraxen", campaign: "pilotpraxen" },
 ];
 
-/** The landing page with UTM parameters, on the same site as the request. */
+/** The landing page with UTM parameters (and the code as utm_content), on the same site as the request. */
 export function scanTarget(requestUrl: string, code?: string): string {
   const offer = code ? SCAN_OFFER_PATHS.find((o) => code.toUpperCase().startsWith(o.prefix)) : undefined;
   const target = new URL(offer?.path ?? SCAN_LANDING_PATH, requestUrl);
   for (const [key, value] of Object.entries(SCAN_UTM)) target.searchParams.set(key, value);
   if (offer) target.searchParams.set("utm_campaign", offer.campaign);
+  // The code itself (e.g. FACEBOOK, LAGE-01), so the page can tell visitors from each link apart.
+  if (code) target.searchParams.set("utm_content", code);
   return target.toString();
 }
 
