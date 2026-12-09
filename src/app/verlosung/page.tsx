@@ -10,6 +10,7 @@ import Counter from "@/components/site/motion/counter"
 import { InfiniteSpiral } from "@/components/site/motion/infinite-spiral"
 import { Ticker } from "@/components/site/motion/ticker"
 import { DrawnCheck, Reveal, StaggerItem, StaggerList } from "@/components/site/reveal"
+import { FunnelTracker } from "@/components/site/funnel-tracker"
 import { campaign } from "@/content/campaign"
 import { QuickDraw } from "@/app/umfrage/quick-draw"
 import { featureGroups, formatEuro, packages } from "@/content/packages"
@@ -95,6 +96,7 @@ export default function VerlosungPage() {
 
   return (
     <>
+      <FunnelTracker page="verlosung" />
       {/* Hero: heading, the entry form right here, and the golden ticket */}
       <div className="relative overflow-hidden border-b bg-muted/40">
         <div

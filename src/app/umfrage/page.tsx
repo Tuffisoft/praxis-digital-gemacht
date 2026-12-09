@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { ClockIcon, HeartIcon, LayoutGridIcon } from "lucide-react"
 
 import { Container, PageHeader } from "@/components/site/blocks"
+import { FunnelTracker } from "@/components/site/funnel-tracker"
 import { campaign } from "@/content/campaign"
 
 import { PrizeCard } from "./prize-card"
@@ -36,6 +37,7 @@ const points = [
 export default function UmfragePage() {
   return (
     <>
+      <FunnelTracker page="umfrage" />
       {/* During the campaign the entry box is the page header (its title is the h1). */}
       {!campaign.active && (
         <PageHeader
