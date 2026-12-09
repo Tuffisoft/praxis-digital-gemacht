@@ -3,17 +3,21 @@
 import { useEffect } from "react"
 import { track } from "@vercel/analytics"
 
+import { visitSource } from "@/lib/visit-source"
+
 /**
  * Counts what people do on a page, as Vercel Analytics events, so we can see where they stop:
  * which fields they tap and fill in, which buttons and links they click, how far they scroll,
  * and whether they leave without sending anything.
  *
  * Never sends what anyone types: only which field it was. No cookies, nothing stored on the device.
- * Every event carries `seite`, so the pages can be told apart in Vercel (Analytics → Events).
+ * Every event carries `seite` and `quelle` (where the visit came from, see visit-source.ts),
+ * so pages and visitor groups can be told apart in Vercel (Analytics → Events).
  */
 export function FunnelTracker({ page }: { page: string }) {
   useEffect(() => {
     const startedAt = Date.now()
+    const quelle = visitSource()
     const once = new Set<string>()
     let submitted = false
     let last = "nichts"
@@ -25,7 +29,7 @@ export function FunnelTracker({ page }: { page: string }) {
       }
       const detail = props.ziel ?? props.feld ?? (props.prozent ? `${props.prozent} %` : "")
       last = detail ? `${name}: ${detail}` : name
-      track(name, { seite: page, ...props })
+      track(name, { seite: page, quelle, ...props })
     }
 
     /** "Schnellteilnahme · email": which form, which field. Never the value. */
@@ -101,8 +105,9 @@ export function FunnelTracker({ page }: { page: string }) {
       if (submitted || once.has("left")) return
       once.add("left")
       const seconds = Math.round((Date.now() - startedAt) / 1000)
-      const dauer = seconds < 10 ? "unter 10 s" : seconds < 30 ? "10–30 s" : seconds < 120 ? "30 s – 2 min" : "über 2 min"
-      track("Verlassen ohne Absenden", { seite: page, zuletzt: last, dauer })
+      const dauer =
+        seconds < 10 ? "unter 10 s" : seconds < 30 ? "10–30 s" : seconds < 120 ? "30 s – 2 min" : "über 2 min"
+      track("Verlassen ohne Absenden", { seite: page, quelle, zuletzt: last, dauer })
     }
     const onHidden = () => {
       if (document.visibilityState === "hidden") onLeave()

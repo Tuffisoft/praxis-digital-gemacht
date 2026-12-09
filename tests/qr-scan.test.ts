@@ -37,15 +37,15 @@ test("the target is the survey with UTM parameters on the same site", () => {
 test("door-card codes lead to their own page; other codes to the survey", () => {
   assert.equal(
     scanTarget("https://praxis-digital-gemacht.de/q/CHECK-LAGE", "CHECK-LAGE"),
-    "https://praxis-digital-gemacht.de/website-check?utm_source=flyer&utm_medium=print&utm_campaign=website-check",
+    "https://praxis-digital-gemacht.de/website-check?utm_source=flyer&utm_medium=print&utm_campaign=website-check&utm_content=CHECK-LAGE",
   );
   assert.equal(
     scanTarget("https://praxis-digital-gemacht.de/q/pilot-01", "pilot-01"),
-    "https://praxis-digital-gemacht.de/pilotpraxen?utm_source=flyer&utm_medium=print&utm_campaign=pilotpraxen",
+    "https://praxis-digital-gemacht.de/pilotpraxen?utm_source=flyer&utm_medium=print&utm_campaign=pilotpraxen&utm_content=pilot-01",
   );
   assert.equal(
     scanTarget("https://praxis-digital-gemacht.de/q/FACEBOOK", "FACEBOOK"),
-    "https://praxis-digital-gemacht.de/umfrage?utm_source=flyer&utm_medium=print&utm_campaign=winter-aktion",
+    "https://praxis-digital-gemacht.de/umfrage?utm_source=flyer&utm_medium=print&utm_campaign=winter-aktion&utm_content=FACEBOOK",
   );
 });
 
@@ -95,7 +95,7 @@ test("Studio Fi down: the redirect still works, without waiting for the report",
   });
   // The redirect exists before the report has even run.
   assert.equal(response.status, 302);
-  assert.equal(response.headers.get("location"), "https://praxis-digital-gemacht.de/umfrage?utm_source=flyer&utm_medium=print&utm_campaign=winter-aktion");
+  assert.equal(response.headers.get("location"), "https://praxis-digital-gemacht.de/umfrage?utm_source=flyer&utm_medium=print&utm_campaign=winter-aktion&utm_content=LAGE-01");
   assert.equal(response.headers.get("cache-control"), "no-store");
   assert.equal(response.headers.get("set-cookie"), null);
   assert.equal(tasks.length, 1);
