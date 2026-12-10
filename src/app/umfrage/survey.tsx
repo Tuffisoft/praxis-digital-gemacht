@@ -29,6 +29,7 @@ import {
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
+import { markSent } from "@/components/site/funnel-tracker"
 import { visitSource } from "@/lib/visit-source"
 import { sendSurvey, type SurveyState } from "./actions"
 import { fachrichtungOptions, groesseOptions, otherOption, sorgenOptions, surveyQuestionTitles, zeitOptions } from "./questions"
@@ -110,6 +111,7 @@ export function Survey({ drawEntered = false }: { drawEntered?: boolean } = {}) 
   useEffect(() => {
     if (state.status !== "idle") area.current?.focus()
     // Funnel analytics (Vercel → Analytics → Events). No answers or personal data.
+    if (state.status === "success") markSent()
     if (state.status === "success") track("Umfrage gesendet", { quelle: visitSource(), verlosung: state.draw ? "ja" : "nein" })
     if (state.status === "error") track("Umfrage Fehler", { quelle: visitSource(), grund: state.reason ?? "unbekannt" })
   }, [state])
