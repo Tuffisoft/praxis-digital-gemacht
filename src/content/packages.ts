@@ -34,7 +34,7 @@ export const packages: Package[] = [
     id: "praxis",
     name: "Praxis",
     forWhom: "Für Praxen mit vollem Telefon und langer Warteliste.",
-    summary: "Alles aus dem Schaufenster, dazu Online-Termine für ganze Behandlungsserien, eine Warteliste und Erinnerungen.",
+    summary: "Alles aus dem Schaufenster, dazu Terminanfragen für ganze Behandlungsserien und eine Warteliste, beides an einem Ort im Blick. Terminerinnerungen sind in Vorbereitung.",
     price: 100,
     setup: 1290,
     available: true,
@@ -57,7 +57,12 @@ export const terms = {
   priceNote: "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.",
 }
 
-export type Feature = { label: string; included: Record<PackageId, boolean> }
+export type Feature = {
+  label: string
+  included: Record<PackageId, boolean>
+  /** Planned but not built yet: the table shows "in Vorbereitung" instead of a tick. Only sell what exists. */
+  soon?: boolean
+}
 
 const all = { schaufenster: true, praxis: true, komplett: true }
 const fromPraxis = { schaufenster: false, praxis: true, komplett: true }
@@ -80,9 +85,9 @@ export const featureGroups: { title: string; features: Feature[] }[] = [
     features: [
       { label: "Öffnungszeiten, Urlaub und Team selbst ändern", included: all },
       { label: "Alle Terminanfragen an einem Ort", included: all },
-      { label: "Online-Termine für ganze Behandlungsserien", included: fromPraxis },
-      { label: "Warteliste mit Benachrichtigung, wenn ein Platz frei wird", included: fromPraxis },
-      { label: "Terminerinnerungen für Patientinnen und Patienten", included: fromPraxis },
+      { label: "Terminanfragen für ganze Behandlungsserien: alle Termine einer Verordnung auf einmal anfragen", included: fromPraxis },
+      { label: "Warteliste online: Sie sehen alle Wartenden und melden sich, wenn ein Platz frei wird", included: fromPraxis },
+      { label: "Automatische Terminerinnerungen für Patientinnen und Patienten", included: fromPraxis, soon: true },
     ],
   },
   {
