@@ -266,7 +266,7 @@ function Waitlist() {
 function Series() {
   const { series } = useDemo()
   return (
-    <Panel icon={CalendarRangeIcon} title="Online gebuchte Serien">
+    <Panel icon={CalendarRangeIcon} title="Angefragte Serien">
       {series.length === 0 ? (
         <p className="text-muted-foreground">
           Noch keine. <TextLink href={`${practice.base}/termin`}>Buchen Sie als Patientin eine Serie</TextLink>, dann
@@ -286,7 +286,7 @@ function Series() {
           ))}
         </ul>
       )}
-      <p className="mt-4 text-sm text-muted-foreground">Die Termine stehen automatisch im Kalender. Sie müssen nichts eintragen.</p>
+      <p className="mt-4 text-sm text-muted-foreground">Sie sehen jede Serie auf einen Blick und bestätigen sie mit einem Klick.</p>
     </Panel>
   )
 }
@@ -308,7 +308,7 @@ function Reminders() {
           </li>
         ))}
       </ul>
-      <p className="mt-4 text-sm text-muted-foreground">Die Erinnerungen gehen automatisch raus. Sie müssen nichts tun.</p>
+      <p className="mt-4 text-sm text-muted-foreground">Beispiel, wie Erinnerungen aussehen sollen. Diese Funktion ist in Vorbereitung.</p>
     </Panel>
   )
 }
@@ -353,7 +353,7 @@ export function Office() {
               <Locked
                 pkg="praxis"
                 title="Warteliste und Erinnerungen"
-                text="Ab dem Paket Praxis: Patientinnen und Patienten buchen ganze Serien selbst, die Warteliste meldet freie Plätze, und Erinnerungen gehen automatisch raus."
+                text="Ab dem Paket Praxis: Patientinnen und Patienten fragen ganze Serien online an, und Sie sehen die Warteliste auf einen Blick. Automatische Erinnerungen sind in Vorbereitung."
               />
             }
           >

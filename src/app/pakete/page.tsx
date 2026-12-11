@@ -51,7 +51,7 @@ const advantages = [
 
 const growth = [
   { step: "Heute", title: "Schaufenster", text: "Ihre Praxis ist gut zu finden. Patientinnen und Patienten fragen Termine online an. Der E-Rechnungs-Eingang ist eingerichtet." },
-  { step: "Wenn das Telefon zu oft klingelt", title: "Praxis", text: "Termine für ganze Behandlungsserien, Warteliste und Erinnerungen kommen dazu." },
+  { step: "Wenn das Telefon zu oft klingelt", title: "Praxis", text: "Terminanfragen für ganze Behandlungsserien und eine Warteliste kommen dazu. Terminerinnerungen sind in Vorbereitung." },
   { step: "Wenn Sie alles bündeln möchten", title: "Komplett", text: "Auch Ihr Team zieht mit ein: eine Seite für Team und Stellen und eine Einführung am Empfang." },
 ]
 
@@ -275,7 +275,9 @@ function FeatureGroupRows({ group }: { group: (typeof featureGroups)[number] }) 
           <TableCell className="py-3 whitespace-normal">{feature.label}</TableCell>
           {packages.map((pkg) => (
             <TableCell key={pkg.id} className="py-3 text-center">
-              {feature.included[pkg.id] ? (
+              {feature.included[pkg.id] && feature.soon ? (
+                <span className="text-sm text-muted-foreground">in Vorbereitung</span>
+              ) : feature.included[pkg.id] ? (
                 <>
                   <CheckIcon className="mx-auto size-5 text-primary" aria-hidden />
                   <span className="sr-only">enthalten</span>

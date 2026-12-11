@@ -70,7 +70,7 @@ export const faqs: Faq[] = [
     question: "Ist die Terminanfrage eine Online-Buchung?",
     answer: [
       "Im Paket Schaufenster nicht. Patientinnen und Patienten schicken eine Anfrage, zum Beispiel mit ihrer Verordnung und den Zeiten, die ihnen passen. Sie sehen alles auf einen Blick und entscheiden selbst, welcher Termin passt.",
-      "Ab dem Paket Praxis kommen Online-Termine für ganze Behandlungsserien dazu, außerdem eine Warteliste und Terminerinnerungen.",
+      "Ab dem Paket Praxis fragen Patientinnen und Patienten ganze Behandlungsserien auf einmal an oder tragen sich in die Warteliste ein. Sie bestätigen die Termine und melden sich, wenn ein Platz frei wird. Automatische Terminerinnerungen sind in Vorbereitung.",
     ],
   },
   {
