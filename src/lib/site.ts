@@ -9,6 +9,8 @@ if (parsedSiteUrl.hostname === "praxis-digital-gemacht.de") {
 export const site = {
   name: "Praxis digital gemacht",
   parent: "Studio Fi",
+  /** Studio Fi's German homepage, linked from the footer ("ein Angebot von Studio Fi"). */
+  parentUrl: "https://www.studio-fi.com/de",
   city: "Lage",
   url: parsedSiteUrl.toString().replace(/\/$/, ""),
   tagline: "Ihre Praxis, digital gemacht.",
