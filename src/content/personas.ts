@@ -86,7 +86,7 @@ export const personas: Persona[] = [
     alt: "Zeichnung von Hektor, Physiotherapeut, im Poloshirt mit Tape am Gürtel und einem Theraband in der Hand",
     tagline: "Leitet eine Praxis mit sechs Mitarbeitenden.",
     chatProblem: "Wenn jemand absagt, bleibt der Termin oft leer.",
-    chatAnswer: "Mit der Warteliste erfahren Wartende sofort, dass ein Platz frei ist.",
+    chatAnswer: "Mit der Warteliste sehen Sie sofort, wen Sie anrufen können, wenn ein Platz frei wird.",
     story: [
       "Hektor leitet eine Physiotherapie-Praxis mit sechs Mitarbeitenden. Seine Tage sind eng getaktet, eine Behandlung folgt auf die nächste.",
       "Fast jede Patientin und jeder Patient kommt mit einer Verordnung über mehrere Termine.",

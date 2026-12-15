@@ -39,9 +39,9 @@ export function Tour() {
     },
     {
       done: demo.series.length > 0,
-      title: "Mit dem Paket Praxis eine ganze Serie buchen",
+      title: "Mit dem Paket Praxis eine ganze Serie anfragen",
       href: `${practice.base}/termin`,
-      link: "Serie buchen",
+      link: "Serie anfragen",
       action: demo.pkg === "schaufenster" ? () => demo.setPkg("praxis") : undefined,
     },
   ]

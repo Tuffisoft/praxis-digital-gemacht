@@ -187,13 +187,13 @@ function SeriesBooking() {
       <Sent>
         {done === "booked" ? (
           <p>
-            Ihre {count} Termine sind gebucht, immer {chosen?.label}. Einen Tag vorher bekommen Sie eine Erinnerung.
+            Ihre Anfrage für {count} Termine, immer {chosen?.label}, ist bei der Praxis. Die Praxis bestätigt Ihnen die Termine.
           </p>
         ) : (
-          <p>Sie stehen auf der Warteliste. Sobald ein Platz frei wird, bekommen Sie eine Nachricht.</p>
+          <p>Sie stehen auf der Warteliste. Die Praxis meldet sich, sobald ein Platz frei wird.</p>
         )}
         <DemoNote>
-          Nichts wurde wirklich gebucht. <TextLink href={`${practice.base}/praxisbuero`}>So sieht die Praxis das</TextLink>
+          Nichts wurde wirklich gesendet. <TextLink href={`${practice.base}/praxisbuero`}>So sieht die Praxis das</TextLink>
         </DemoNote>
         <Button
           variant="outline"
@@ -269,7 +269,7 @@ function SeriesBooking() {
               setDone("booked")
             }}
           >
-            Alle {count} Termine buchen
+            Alle {count} Termine anfragen
           </Button>
         </div>
       )}
@@ -299,7 +299,7 @@ export function BookingArea() {
     <Tabs defaultValue="buchen">
       <TabsList className="h-12">
         <TabsTrigger value="buchen" className="px-4 text-base">
-          Termine direkt buchen
+          Termine anfragen
         </TabsTrigger>
         <TabsTrigger value="anfrage" className="px-4 text-base">
           Anfrage schicken
