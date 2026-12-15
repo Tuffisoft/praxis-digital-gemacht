@@ -17,7 +17,14 @@ export function Footer() {
             Websites für Heilmittelpraxen. Gut lesbar, verständlich, aus einer Hand.
           </p>
           <p className="mt-2 text-sm text-muted-foreground">
-            {site.name} ist ein Angebot von {site.parent}, {site.city}.
+            {site.name} ist ein Angebot von{" "}
+            <a
+              href={site.parentUrl}
+              className="underline underline-offset-4 hover:text-foreground"
+            >
+              {site.parent}, Webdesign aus {site.city}
+            </a>
+            .
           </p>
           <ContactLinks className="mt-4 text-muted-foreground" />
           <a
