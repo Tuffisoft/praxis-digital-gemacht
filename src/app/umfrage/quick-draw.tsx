@@ -12,6 +12,7 @@ import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field
 import { Input } from "@/components/ui/input"
 import { Spinner } from "@/components/ui/spinner"
 import { campaign } from "@/content/campaign"
+import { markSent } from "@/components/site/funnel-tracker"
 import { visitSource } from "@/lib/visit-source"
 
 import { enterDraw, type DrawState } from "./actions"
@@ -42,10 +43,14 @@ export function QuickDraw({
   const statusRef = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
 
+  // Each answer from the server is counted once, even if the effect runs again.
+  const counted = useRef<DrawState | null>(null)
   useEffect(() => {
-    if (state.status === "idle") return
+    if (state.status === "idle" || counted.current === state) return
+    counted.current = state
     statusRef.current?.focus()
     if (state.status === "success") {
+      markSent()
       track("Verlosung Schnellteilnahme gesendet", { quelle: visitSource() })
       onEntered?.()
     }
