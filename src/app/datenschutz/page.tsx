@@ -106,13 +106,22 @@ export default function DatenschutzPage() {
 
           <h2>Verlosung</h2>
           <p>
-            Sie können freiwillig an unserer Verlosung teilnehmen: oben auf der Umfrage-Seite mit dem Namen Ihrer Praxis
-            und Ihrer E-Mail-Adresse, oder am Ende der Umfrage, wo die E-Mail-Adresse genügt und Name und Praxis
+            Sie können freiwillig an unserer Verlosung teilnehmen: auf der Seite Verlosung oder oben auf der
+            Umfrage-Seite mit dem Namen Ihrer Praxis und Ihrer E-Mail-Adresse, oder am Ende der Umfrage, wo die E-Mail-Adresse genügt und Name und Praxis
             freiwillig sind. Gewinnen Sie, fragen wir fehlende Angaben ab. Diese Angaben schicken wir getrennt von Ihren
             Umfrage-Antworten per E-Mail an uns, ebenfalls über Resend. Wir nutzen sie nur, um die Verlosung durchzuführen
             und den Gewinner zu benachrichtigen (Art. 6 Abs. 1 lit. b DSGVO). Nach der Auslosung löschen wir die Angaben
             aller Teilnehmenden, die nicht gewonnen haben. Mehr dazu in den{" "}
             <Link href="/umfrage/teilnahmebedingungen">Teilnahmebedingungen</Link>.
+          </p>
+          <p>
+            Sie können auch über ein Formular in einer unserer Anzeigen auf Facebook oder Instagram teilnehmen
+            („Sofortformular“). Dann geben Sie Ihre E-Mail-Adresse, den Namen und die Art Ihrer Praxis direkt in Facebook
+            oder Instagram ein. Das Formular wird von Meta Platforms Ireland Ltd., Merrion Road, Dublin 4, Irland,
+            bereitgestellt; Meta erfährt dabei, dass Sie das Formular abgeschickt haben, und es gelten zusätzlich die
+            Datenschutzhinweise von Meta. Wir rufen die Angaben aus unserem Werbekonto ab und nutzen sie wie oben nur für
+            die Verlosung (Art. 6 Abs. 1 lit. b DSGVO). Nach der Auslosung löschen wir sie bei uns, außer bei der
+            Gewinnerpraxis.
           </p>
 
           <h2>E-Mails mit Tipps und Angeboten</h2>
