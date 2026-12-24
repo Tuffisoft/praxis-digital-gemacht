@@ -16,7 +16,7 @@ export function CampaignTeaser() {
   return (
     <div>
       <h2 id="aktion" className="font-heading text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-        Winter-Aktion 2026
+        Winter-Aktion
       </h2>
       <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
         {campaign.name}. Mitmachen bis {campaign.endsLabel}.

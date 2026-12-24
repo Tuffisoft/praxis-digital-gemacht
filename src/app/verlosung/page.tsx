@@ -16,7 +16,7 @@ import { QuickDraw } from "@/app/umfrage/quick-draw"
 import { featureGroups, formatEuro, packages } from "@/content/packages"
 
 export const metadata: Metadata = {
-  title: "Winter-Aktion 2026: Praxis-Website gewinnen",
+  title: "Winter-Aktion: Praxis-Website gewinnen",
   description: `Wir verlosen unter Heilmittelpraxen eine neue Website im Wert von ${campaign.prize.value}: Paket Schaufenster mit Einrichtung und den ersten 12 Monaten kostenlos. Teilnahme in 30 Sekunden.`,
   alternates: { canonical: "/verlosung" },
   openGraph: { images: ["/aktion/og-website-check.jpg"] },
@@ -107,13 +107,16 @@ export default function VerlosungPage() {
           <div className="lg:col-start-1 lg:row-start-1">
             <p className="inline-flex flex-wrap items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
               <GiftIcon className="size-4" aria-hidden />
-              Winter-Aktion 2026
+              Winter-Aktion
               <DaysLeft className="rounded-full bg-primary px-2 py-0.5 text-xs text-primary-foreground" />
             </p>
             <h1 className="mt-5 font-heading text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
               Gewinnen Sie eine neue Website für Ihre Praxis.
             </h1>
-            <p className="mt-4 text-lg text-muted-foreground">Für alle Heilmittelpraxen. Auslosung am {campaign.drawLabel}.</p>
+            <p className="mt-4 text-lg text-muted-foreground">
+              Für Inhaber:innen und Leitungen von Physio-, Ergo-, Logopädie- und Podologiepraxen. Auslosung am{" "}
+              {campaign.drawLabel}.
+            </p>
           </div>
 
           <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
