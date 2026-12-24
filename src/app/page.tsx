@@ -92,7 +92,7 @@ export default function HomePage() {
             </div>
             {campaign.active && (
               <p className="mt-4 text-sm text-muted-foreground">
-                Winter-Aktion 2026: Wert {campaign.prize.value.replace(" ", "\u00a0")}, Teilnahme
+                Winter-Aktion: Wert {campaign.prize.value.replace(" ", "\u00a0")}, Teilnahme
                 kostenlos.
               </p>
             )}
